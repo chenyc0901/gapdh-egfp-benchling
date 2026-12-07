@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAPDH-EGFP 融合質體 Benchling 實作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：單欄閱讀流，每步驟＝說明＋示意圖＋實機截圖；色彩語意化 vector=teal / insert=rust / EGFP=green */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --surface2:#e9edec;
+  --ink:#16211f; --muted:#5c6b68; --line:#d5dedb;
+  --accent:#0b6b5f; --insert:#a8441a; --egfp:#2c7a32; --warn:#8a5b00; --bad:#b3261e;
+  --display:"Noto Serif TC",Georgia,serif;
+  --body:"Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1513; --surface:#16201e; --surface2:#1d2826;
+  --ink:#e8eeec; --muted:#9aa8a4; --line:#28342f;
+  --accent:#4fb3a3; --insert:#e08a5a; --egfp:#62c168; --warn:#d6a441; --bad:#ff9d93;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --surface:#16201e; --surface2:#1d2826;
+  --ink:#e8eeec; --muted:#9aa8a4; --line:#28342f;
+  --accent:#4fb3a3; --insert:#e08a5a; --egfp:#62c168; --warn:#d6a441; --bad:#ff9d93;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.75;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+a{color:var(--accent)}
+code,kbd{font-family:var(--mono);font-size:.88em}
+img{max-width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 90px}
+.masthead{border-bottom:1px solid var(--line);padding:40px 0 26px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.masthead h1{font-size:clamp(27px,5vw,42px);font-weight:700;letter-spacing:-.01em}
+.masthead .sub{font-size:clamp(16px,2.3vw,19px);color:var(--muted);margin:14px 0 0;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:28px 0 0}
+.facts div{background:var(--surface);padding:13px 15px}
+.facts dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-weight:500;font-size:15px}
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">分子生物學實作 · In silico cloning</p>
+  <h1>把 GAPDH 接到 EGFP 上游：Benchling 一步一步做出融合質體</h1>
+  <p class="sub">用 Benchling 線上編輯器，把人類 GAPDH 的 CDS 以 in-frame 方式接到 pEGFP-N1 的 EGFP 前面，做出 GAPDH-EGFP 融合蛋白表現質體，並畫出最終的 plasmid map。本頁每張截圖都來自實際操作過的 Benchling 專案。</p>
+  <dl class="facts">
+    <div><dt>課程長度</dt><dd>90 分鐘</dd></div>
+    <div><dt>形式</dt><dd>純電腦模擬</dd></div>
+    <div><dt>載體</dt><dd>pEGFP-N1（公開序列）</dd></div>
+    <div><dt>最終產物</dt><dd>5,715 bp</dd></div>
+  </dl>
+</header>
+</div>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin-top:26px}
+nav.toc ol{display:flex;gap:5px;overflow-x:auto;list-style:none;margin:0 auto;padding:0 20px;max-width:900px;scrollbar-width:thin}
+nav.toc a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--surface)}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+<nav class="toc" aria-label="章節導覽">
+  <ol>
+    <li><a href="#goal">成果</a></li>
+    <li><a href="#concept">原理</a></li>
+    <li><a href="#s1">1 建專案</a></li>
+    <li><a href="#s2">2 找 GAPDH</a></li>
+    <li><a href="#s3">3 匯入載體</a></li>
+    <li><a href="#s4">4 選切位</a></li>
+    <li><a href="#s5">5 Frame</a></li>
+    <li><a href="#routes">6 兩條路線</a></li>
+    <li><a href="#s7">7 最終 map</a></li>
+    <li><a href="#trouble">排解</a></li>
+  </ol>
+</nav>
+
+<style>
+.wrap section{padding-top:42px;scroll-margin-top:58px}
+h2.sec{font-size:clamp(21px,3.3vw,26px);font-weight:700;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+h2.sec .num{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent);flex:none;padding-top:3px}
+h3.sub{font-size:18px;margin:28px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+p{max-width:68ch}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%}
+figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:var(--surface2)}
+figcaption b{color:var(--ink);font-weight:600}
+.diagram{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+.diagram svg{display:block;width:100%;height:auto;margin:0 auto}
+.diagram .dcap{font-size:13.5px;color:var(--muted);margin-top:12px;text-align:center}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 14px 38px;max-width:68ch}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:25px;height:25px;border-radius:50%;background:var(--surface2);color:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+ul.plain{padding-left:22px;max-width:68ch}
+ul.plain li{margin-bottom:6px}
+.ui{font-family:var(--mono);font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+.note strong{color:var(--warn)}
+.note p{margin:0;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.scroller{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.dt{font-size:14.5px;min-width:540px}
+table.dt th,table.dt td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.dt th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--surface2)}
+table.dt tr:last-child td{border-bottom:none}
+.ok{color:var(--egfp);font-weight:700}
+.no{color:var(--bad);font-weight:700}
+.seq{font-family:var(--mono);font-size:13px;line-height:2;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:16px 0}
+.tag-v{color:var(--accent);font-weight:700}
+.tag-i{color:var(--insert);font-weight:700}
+.tag-g{color:var(--egfp);font-weight:700}
+</style>
+
+<div class="wrap">
+
+<section id="goal">
+  <h2 class="sec"><span class="num">◆</span>先看最後要做出什麼</h2>
+  <p class="lead">這是整堂課的終點：一個 5,715 bp 的環狀質體，GAPDH 接在 EGFP 前面，共用同一個 reading frame。下面這張是在 Benchling 裡實際組裝出來的。</p>
+  <figure>
+    <img src="25-final-map.jpg" alt="Benchling 中 pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI 的環狀質體圖，5715 bp">
+    <figcaption><b>最終成果。</b>Benchling 的 Plasmid 檢視，construct 名稱 <code>pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI</code>，長度 5,715 bp。</figcaption>
+  </figure>
+  <p>5,715 這個數字不是湊出來的：載體用 EcoRI + AgeI 切開後保留 <b>4,696 bp</b> 的骨架，insert 片段是 <b>1,019 bp</b>，4,696 + 1,019 = 5,715。學生最後應該要能自己把這筆帳算出來。</p>
+</section>
+
+<section id="concept">
+  <h2 class="sec"><span class="num">◆</span>原理：為什麼插在 EGFP「前面」</h2>
+  <p class="lead">這一段不講清楚，學生就會把 insert 接到 EGFP 後面，做出永遠不會發光的東西。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 250" role="img" aria-label="pEGFP-N1 表現卡匣示意圖：CMV promoter、MCS、EGFP、polyA 依序排列，插入位置在 MCS">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="var(--muted)"/></marker>
+      </defs>
+      <text x="8" y="22" font-size="13" font-family="var(--mono)" fill="var(--muted)">插入前：pEGFP-N1</text>
+      <rect x="8" y="34" width="150" height="38" rx="5" fill="var(--accent)" opacity="0.9"/>
+      <text x="83" y="58" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">CMV promoter</text>
+      <rect x="162" y="34" width="110" height="38" rx="5" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="217" y="58" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">MCS</text>
+      <rect x="276" y="34" width="150" height="38" rx="5" fill="var(--egfp)" opacity="0.9"/>
+      <text x="351" y="58" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">EGFP</text>
+      <rect x="430" y="34" width="86" height="38" rx="5" fill="var(--muted)" opacity="0.4"/>
+      <text x="473" y="58" text-anchor="middle" font-size="12.5" fill="var(--ink)">polyA</text>
+      <text x="217" y="95" text-anchor="middle" font-size="12.5" fill="var(--insert)" font-weight="700">↑ GAPDH 插在這裡</text>
+
+      <line x1="380" y1="108" x2="380" y2="132" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <text x="8" y="160" font-size="13" font-family="var(--mono)" fill="var(--muted)">插入後：表現出的融合蛋白</text>
+      <rect x="8" y="172" width="150" height="38" rx="5" fill="var(--accent)" opacity="0.9"/>
+      <text x="83" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">CMV promoter</text>
+      <rect x="162" y="172" width="196" height="38" rx="5" fill="var(--insert)" opacity="0.92"/>
+      <text x="260" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">GAPDH（N 端）</text>
+      <rect x="362" y="172" width="150" height="38" rx="5" fill="var(--egfp)" opacity="0.9"/>
+      <text x="437" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">EGFP（C 端）</text>
+      <rect x="516" y="172" width="86" height="38" rx="5" fill="var(--muted)" opacity="0.4"/>
+      <text x="559" y="196" text-anchor="middle" font-size="12.5" fill="var(--ink)">polyA</text>
+      <text x="305" y="233" text-anchor="middle" font-size="12.5" fill="var(--muted)">一個 mRNA、一個 ORF、一條蛋白質</text>
+    </svg>
+    <p class="dcap">示意圖 1 — pEGFP-N1 的 MCS 夾在 CMV promoter 與 EGFP ORF 之間，所以插進去的基因會變成融合蛋白的 N 端。</p>
+  </div>
+
+  <h3 class="sub">N 端融合 vs C 端融合</h3>
+  <p>Clontech 的命名法是以 EGFP 的位置為準，很容易記反。兩種載體的差別只有 MCS 放在哪一邊：</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="pEGFP-N1 與 pEGFP-C1 的 MCS 位置比較">
+      <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">pEGFP-N1　MCS 在 EGFP 上游</text>
+      <rect x="8" y="30" width="78" height="32" rx="4" fill="var(--accent)" opacity="0.85"/><text x="47" y="51" text-anchor="middle" font-size="11.5" fill="#fff">CMV</text>
+      <rect x="90" y="30" width="118" height="32" rx="4" fill="none" stroke="var(--insert)" stroke-width="2.2"/><text x="149" y="51" text-anchor="middle" font-size="11.5" fill="var(--insert)" font-weight="700">MCS（放基因）</text>
+      <rect x="212" y="30" width="96" height="32" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="260" y="51" text-anchor="middle" font-size="11.5" fill="#fff">EGFP</text>
+      <text x="320" y="51" font-size="12.5" fill="var(--muted)">→ 產物 = 目標蛋白–EGFP</text>
+
+      <text x="8" y="100" font-size="13" font-weight="700" fill="var(--ink)">pEGFP-C1　MCS 在 EGFP 下游</text>
+      <rect x="8" y="110" width="78" height="32" rx="4" fill="var(--accent)" opacity="0.85"/><text x="47" y="131" text-anchor="middle" font-size="11.5" fill="#fff">CMV</text>
+      <rect x="90" y="110" width="96" height="32" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="138" y="131" text-anchor="middle" font-size="11.5" fill="#fff">EGFP</text>
+      <rect x="190" y="110" width="118" height="32" rx="4" fill="none" stroke="var(--insert)" stroke-width="2.2"/><text x="249" y="131" text-anchor="middle" font-size="11.5" fill="var(--insert)" font-weight="700">MCS（放基因）</text>
+      <text x="320" y="131" font-size="12.5" fill="var(--muted)">→ 產物 = EGFP–目標蛋白</text>
+    </svg>
+    <p class="dcap">示意圖 2 — 這堂課用 pEGFP-N1，所以做出來的是 GAPDH–EGFP。</p>
+  </div>
+
+  <div class="note"><p><strong>為什麼用 pEGFP-N1 而不是 Addgene 的質體：</strong>pEGFP-N1 的完整序列就是 GenBank <code>U55762</code>，公開、免登入、Benchling 兩個點擊就能匯入。Addgene 的質體要註冊帳號才能下載序列檔，對課堂來說是多餘的門檻。概念與操作完全一樣。</p></div>
+</section>
+
+<section id="s1">
+  <h2 class="sec"><span class="num">1</span>建立 Benchling 專案</h2>
+  <p class="lead">約 5 分鐘。目的是讓每個人的檔案都找得到、交得出來。</p>
+  <ol class="steps">
+    <li>到 <a href="https://benchling.com/editor" target="_blank" rel="noopener">benchling.com/editor</a> 註冊或登入。學術用途可申請免費方案。</li>
+    <li>左側 <span class="ui">Projects &amp; Templates</span> 面板右上角按 <span class="ui">+</span>。</li>
+  </ol>
+  <figure>
+    <img src="01-workspace.jpg" alt="Benchling 登入後的工作區，左側是專案清單">
+    <figcaption><b>登入後的畫面。</b>左欄是你的所有 project，右邊的工作區一開始是空的。</figcaption>
+  </figure>
+  <ol class="steps" start="3">
+    <li>在 <span class="ui">Create project</span> 對話框填入名稱與說明。建議命名格式 <code>GAPDH-EGFP_學號_姓名</code>。</li>
+  </ol>
+  <figure>
+    <img src="02-create-project.jpg" alt="Benchling 的 Create project 對話框，已填入名稱與說明">
+    <figcaption><b>建立專案。</b>Description 欄寫清楚載體、insert 與打算用的酶，三個月後的自己會感謝你。</figcaption>
+  </figure>
+  <figure>
+    <img src="03-project-created.jpg" alt="專案建立成功的提示訊息">
+    <figcaption><b>建立完成。</b>左下角出現 Successfully created project 的提示，麵包屑也換成新專案名稱。</figcaption>
+  </figure>
+</section>
+
+<section id="s2">
+  <h2 class="sec"><span class="num">2</span>找到並匯入 GAPDH 序列</h2>
+  <p class="lead">約 15 分鐘。學生要先學會「序列從哪裡來」，再學怎麼把它弄進 Benchling。</p>
+
+  <h3 class="sub">2-1　先到 NCBI 把 CDS 的範圍搞清楚</h3>
+  <p>人類 GAPDH 的 RefSeq mRNA 編號是 <code>NM_002046</code>。在 <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_002046.7" target="_blank" rel="noopener">NCBI Nucleotide</a> 打開它，捲到 <span class="ui">FEATURES</span> 區找 <code>CDS</code> 那一行。</p>
+  <figure>
+    <img src="07-ncbi-cds.jpg" alt="NCBI 上 NM_002046.7 的 FEATURES 區，CDS 標示為 77..1084，下方是 335 個胺基酸的轉譯結果">
+    <figcaption><b>關鍵資訊都在這一頁。</b><code>CDS　77..1084</code> 代表整條 1,285 bp 的 mRNA 裡，只有第 77 到 1084 這段是蛋白質編碼區。下面的 <code>/translation=</code> 可以數出 335 個胺基酸。</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4 style="font-size:16px;margin-bottom:8px">讓學生自己驗算</h4>
+    <p style="margin:0;font-size:15.5px">CDS 長度 = 1084 − 77 + 1 = <b>1,008 bp</b>。蛋白質 335 個胺基酸 × 3 = 1,005，再加 3 bp 的 stop codon = 1,008。兩邊對得起來，才代表你抓對了範圍。這個 1,005 / 1,008 的差別就是後面 reading frame 的關鍵。</p>
+  </div>
+
+  <h3 class="sub">2-2　用 Benchling 直接從 NCBI 匯入</h3>
+  <p>不需要手動下載檔案。Benchling 可以直接用 accession 抓序列。</p>
+  <ol class="steps">
+    <li>在專案裡按 <span class="ui">+</span>，選 <span class="ui">DNA / RNA sequence</span>。</li>
+  </ol>
+  <figure>
+    <img src="04-create-menu.jpg" alt="Benchling 的建立選單，含 Folder、File、Entry、DNA/RNA sequence 等選項">
+    <figcaption><b>建立選單。</b>這裡也看得到 Oligo、Assembly、CRISPR 等其他工具。</figcaption>
+  </figure>
+  <ol class="steps" start="2">
+    <li>在子選單選 <span class="ui">Import DNA / RNA sequences</span>。</li>
+  </ol>
+  <figure>
+    <img src="05-dna-submenu.jpg" alt="DNA/RNA sequence 的子選單，含 New、Import、Assemble DNA sequences by cloning 等">
+    <figcaption><b>子選單。</b>最底下的 <span class="ui">Assemble DNA sequences by cloning</span> 就是後面步驟 6 要用的組裝工具，先記住它在哪。</figcaption>
+  </figure>
+  <ol class="steps" start="3">
+    <li>切到 <span class="ui">IMPORT FROM DATABASE</span> 分頁。</li>
+  </ol>
+  <figure>
+    <img src="06-import-from-database.jpg" alt="Benchling 的 Import from database 分頁，列出可接受的搜尋格式">
+    <figcaption><b>可以直接吃 accession。</b>支援基因名稱、NCBI accession、ENSEMBL ID 等。注意黃色警告：iGEM 與 Addgene 的匯入目前可能失效，那兩個來源建議自己下載 GenBank 檔再上傳。</figcaption>
+  </figure>
+  <ol class="steps" start="4">
+    <li>輸入 <code>NM_002046.7</code>，按 <span class="ui">Search</span>。確認回傳的長度與描述正確後，把 Name 改成看得懂的名字，再按 <span class="ui">Import</span>。</li>
+  </ol>
+  <figure>
+    <img src="08-ncbi-result.jpg" alt="Benchling 搜尋 NM_002046.7 的結果：NCBI Nucleotide、長度 1285、GAPDH mRNA">
+    <figcaption><b>搜尋結果。</b>Length 1285、Description 是 <i>Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 1, mRNA</i>——跟剛才在 NCBI 看到的一致。</figcaption>
+  </figure>
+  <figure>
+    <img src="09-gapdh-imported.jpg" alt="匯入後的 GAPDH mRNA 序列，帶有 GAPDH CDS、exon、mat_peptide 等註解">
+    <figcaption><b>匯入完成。</b>GenBank 的註解一起帶進來了：<code>GAPDH CDS</code>、<code>GAPDH exon</code>、<code>mat_peptide</code> 都標好了，底部顯示 BASES 1285。</figcaption>
+  </figure>
+</section>
+
+<section id="s3">
+  <h2 class="sec"><span class="num">3</span>匯入載體 pEGFP-N1</h2>
+  <p class="lead">約 5 分鐘。同一套流程再做一次，換成載體的 accession。</p>
+  <p>pEGFP-N1 的完整序列在 GenBank 的編號是 <code>U55762</code>。重複步驟 2-2 的流程，把 accession 換掉即可。</p>
+  <figure>
+    <img src="10-u55762-result.jpg" alt="Benchling 搜尋 U55762 的結果：長度 4733，Cloning vector pEGFP-N1 complete sequence">
+    <figcaption><b>載體搜尋結果。</b>Length <b>4733</b>，描述是 <i>Cloning vector pEGFP-N1, complete sequence, enhanced green fluorescent protein (egfp) and neomycin phosphotransferase genes, complete cds</i>。</figcaption>
+  </figure>
+  <figure>
+    <img src="11-vector-imported.jpg" alt="匯入後的 pEGFP-N1，右側顯示 4733 bp 的環狀質體圖">
+    <figcaption><b>載體匯入完成。</b>右側 <span class="ui">PLASMID</span> 檢視已經畫出 4,733 bp 的環狀圖。注意 NCBI 版本的註解比較精簡，只有 egfp 與 neo 兩個基因。</figcaption>
+  </figure>
+  <div class="note"><p><strong>務必確認是 Circular。</strong>如果編輯器顯示 Linear，到 <span class="ui">METADATA</span> 改成 circular。否則後面跨原點的片段長度會算錯——這也是最常見的錯誤之一。</p></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec"><span class="num">4</span>分析 MCS、挑出能用的切位</h2>
+  <p class="lead">約 15 分鐘。整堂課最需要動腦的一段，不要直接把答案給學生。</p>
+
+  <h3 class="sub">4-1　打開 Digests 面板</h3>
+  <p>在編輯器最右側的直向工具列，點<b>剪刀圖示</b>。這是 Benchling 的限制酶分析面板。</p>
+  <figure>
+    <img src="12-digests-panel.jpg" alt="Benchling 的 Digests 面板，含 enzyme list、Cut sites visible on maps、Find enzyme 等設定">
+    <figcaption><b>Digests 面板。</b>把 <span class="ui">Cut sites visible on maps</span> 設成 <span class="ui">Single cutters</span>，地圖上就只會顯示全質體只切一刀的酶——這正是 cloning 要找的。</figcaption>
+  </figure>
+
+  <h3 class="sub">4-2　看 MCS 裡有哪些單切口</h3>
+  <p>把序列捲到 CMV promoter 結束、EGFP 開始之間的那一小段，就是 MCS。</p>
+  <figure>
+    <img src="13-mcs-sites.jpg" alt="Benchling 序列圖上 pEGFP-N1 的 MCS 區，標示 Eco53kI、SacI、HindIII、EcoRI、PstI、SalI、AccI、Acc65I、KpnI、SacII、PspOMI、XmaI、SmaI、ApaI、BamHI、AgeI 等切位">
+    <figcaption><b>pEGFP-N1 的 MCS 全貌。</b>短短 80 bp 內擠了十幾個切位，而且在這個載體上<b>全部都是單切口</b>。最右邊的 <code>AgeI</code> 緊貼著 EGFP 的起始密碼子，是做 N 端融合最理想的 3′ 切位。</figcaption>
+  </figure>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="pEGFP-N1 MCS 線性示意圖，標示 NheI 592 到 AgeI 666 之間的切位與 EGFP 起點 679">
+      <line x1="30" y1="86" x2="730" y2="86" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="30" y="76" width="36" height="20" fill="var(--accent)" opacity="0.85" rx="3"/>
+      <text x="48" y="112" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">CMV</text>
+      <rect x="640" y="70" width="90" height="32" fill="var(--egfp)" opacity="0.85" rx="4"/>
+      <text x="685" y="91" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">EGFP</text>
+      <text x="685" y="120" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">ATG 679</text>
+
+      <g font-family="var(--mono)" font-size="9.5" fill="var(--muted)">
+        <g stroke="var(--muted)" stroke-width="1">
+          <line x1="90" y1="70" x2="90" y2="50"/><line x1="150" y1="70" x2="150" y2="36"/>
+          <line x1="205" y1="70" x2="205" y2="50"/><line x1="265" y1="70" x2="265" y2="36"/>
+          <line x1="325" y1="70" x2="325" y2="50"/><line x1="385" y1="70" x2="385" y2="36"/>
+          <line x1="450" y1="70" x2="450" y2="50"/><line x1="510" y1="70" x2="510" y2="36"/>
+          <line x1="570" y1="70" x2="570" y2="50"/>
+        </g>
+        <text x="90" y="46" text-anchor="middle">NheI</text>
+        <text x="150" y="32" text-anchor="middle">BglII</text>
+        <text x="205" y="46" text-anchor="middle">XhoI</text>
+        <text x="265" y="32" text-anchor="middle">SacI</text>
+        <text x="325" y="46" text-anchor="middle">HindIII</text>
+        <text x="450" y="46" text-anchor="middle">PstI/SalI</text>
+        <text x="510" y="32" text-anchor="middle">KpnI</text>
+        <text x="570" y="46" text-anchor="middle">BamHI</text>
+      </g>
+      <g stroke="var(--insert)" stroke-width="2.2"><line x1="385" y1="70" x2="385" y2="36"/></g>
+      <text x="385" y="30" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--insert)" font-weight="700">EcoRI 629</text>
+      <g stroke="var(--insert)" stroke-width="2.2"><line x1="618" y1="70" x2="618" y2="50"/></g>
+      <text x="618" y="46" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--insert)" font-weight="700">AgeI 666</text>
+      <text x="380" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">選這兩個：都唯一、GAPDH 內部都沒有、而且 AgeI 緊鄰 EGFP</text>
+    </svg>
+    <p class="dcap">示意圖 3 — MCS 的切位排列與本課選用的組合（位置為 Benchling 實際算出的切點）。</p>
+  </div>
+
+  <h3 class="sub">4-3　四個篩選條件</h3>
+  <p>一個切位要能用，必須同時滿足四點。讓學生自己一個一個查，不要背答案：</p>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>條件</th><th>怎麼查</th><th>查不過會怎樣</th></tr></thead>
+      <tbody>
+        <tr><td>① 在載體上唯一</td><td>Digests 面板的 Cuts 欄位必須是 1</td><td>載體被切成碎片，接不回去</td></tr>
+        <tr><td>② 在 MCS 範圍內</td><td>位置要落在 CMV 與 EGFP 之間</td><td>切到 promoter 或 EGFP，構築失效</td></tr>
+        <tr><td>③ insert 內部沒有切點</td><td>對 GAPDH 序列也跑一次 Digests</td><td>PCR 產物被攔腰切斷</td></tr>
+        <tr><td>④ 5′ 與 3′ 用不同的酶</td><td>選兩個不同、黏性端不相容的酶</td><td>約一半的菌落會是反向插入</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>候選酶</th><th>pEGFP-N1 切幾刀</th><th>GAPDH CDS 內部</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td><code>EcoRI</code></td><td>1（位置 629）</td><td>0 處</td><td class="ok">✓ 當 5′ 切位</td></tr>
+        <tr><td><code>AgeI</code></td><td>1（位置 666）</td><td>0 處</td><td class="ok">✓ 當 3′ 切位</td></tr>
+        <tr><td><code>XhoI</code></td><td>1</td><td>0 處</td><td class="ok">✓ 可替代 EcoRI</td></tr>
+        <tr><td><code>BamHI</code></td><td>1</td><td>0 處</td><td class="ok">✓ 可用，但接點較長</td></tr>
+        <tr><td><code>HindIII</code></td><td>1</td><td><b>1 處</b></td><td class="no">✗ insert 會被切斷</td></tr>
+        <tr><td><code>ApaI</code> / <code>SacII</code></td><td>1</td><td><b>各 1 處</b></td><td class="no">✗ insert 會被切斷</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>換了骨架，答案就會變——這點值得花十分鐘討論。</strong>同樣是 CMV-EGFP 卡匣，Addgene #11153（pCMV-GFP）把它搬到了 pCAGEN 骨架上。切位排列一模一樣，但唯一性全變了：<code>BamHI</code> 在那裡切 <b>3 刀</b>（424、1897、2234），<code>BglII</code>、<code>HindIII</code>、<code>SalI</code>、<code>PstI</code> 各切 2 刀。換句話說，文獻上給 pEGFP-N1 用的標準組合，搬到 #11153 就不能用了。</p>
+  </div>
+  <figure>
+    <img src="26-addgene-single-cutters.jpg" alt="Addgene Sequence Analyzer 的酶列表，勾選 Single Cutters 後顯示 53 筆">
+    <figcaption><b>佐證。</b>Addgene 的 Sequence Analyzer（免登入可看）對 #11153 篩選 Single Cutters，136 個酶裡只剩 53 個；BamHI 不在其中。<b>永遠要對你手上那一條序列重跑一次分析。</b></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 class="sec"><span class="num">5</span>Reading frame：這堂課真正要學會的事</h2>
+  <p class="lead">約 15 分鐘。融合蛋白做失敗，九成是 frame 錯了或 stop codon 沒拿掉。</p>
+
+  <h3 class="sub">5-1　三條規則</h3>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>規則</th><th>怎麼做</th><th>做錯會怎樣</th></tr></thead>
+      <tbody>
+        <tr><td>① 拿掉 GAPDH 的 stop codon</td><td>reverse primer 停在第 335 個 codon，CDS 從 1,008 變成 <b>1,005 bp</b></td><td>轉譯在 GAPDH 就停了，EGFP 完全不會被做出來</td></tr>
+        <tr><td>② 補上 Kozak 序列</td><td>forward primer 在 GAPDH 的 ATG 前加 <code>GCCACC</code></td><td>轉譯效率低，表現量不足</td></tr>
+        <tr><td>③ 接點長度要是 3 的倍數</td><td>從 GAPDH 最後一個 codon 數到 EGFP 的 ATG，鹼基數必須能被 3 整除</td><td>frameshift，EGFP 被用錯的 codon 讀，變成亂碼</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">5-2　把接點一個 codon 一個 codon 排出來</h3>
+  <p>pEGFP-N1 在 AgeI 之後、EGFP 的 ATG 之前，固定有 <code>CGCCACC</code> 這 7 個鹼基。所以：</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 210" role="img" aria-label="融合接點的 codon 排列示意圖">
+      <text x="8" y="20" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">不補鹼基：6 + 7 = 13 bp，13 ÷ 3 餘 1 → frameshift</text>
+      <g font-family="var(--mono)" font-size="12">
+        <rect x="8" y="30" width="104" height="30" rx="4" fill="var(--insert)" opacity="0.85"/><text x="60" y="50" text-anchor="middle" fill="#fff" font-weight="700">…AAG GAG</text>
+        <rect x="116" y="30" width="72" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="152" y="50" text-anchor="middle" fill="var(--ink)">ACCGGT</text>
+        <rect x="192" y="30" width="80" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="232" y="50" text-anchor="middle" fill="var(--ink)">CGCCACC</text>
+        <rect x="276" y="30" width="96" height="30" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="324" y="50" text-anchor="middle" fill="#fff" font-weight="700">ATG GTG…</text>
+        <text x="390" y="50" fill="var(--bad)" font-weight="700" font-size="13">✗ 對不齊</text>
+      </g>
+
+      <text x="8" y="100" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">補 2 個鹼基 GC：2 + 6 + 7 = 15 bp，15 ÷ 3 = 5 → 同框</text>
+      <g font-family="var(--mono)" font-size="12">
+        <rect x="8" y="110" width="104" height="30" rx="4" fill="var(--insert)" opacity="0.85"/><text x="60" y="130" text-anchor="middle" fill="#fff" font-weight="700">…AAG GAG</text>
+        <rect x="116" y="110" width="30" height="30" rx="4" fill="var(--warn)" opacity="0.75"/><text x="131" y="130" text-anchor="middle" fill="#fff" font-weight="700">GC</text>
+        <rect x="150" y="110" width="72" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="186" y="130" text-anchor="middle" fill="var(--ink)">ACCGGT</text>
+        <rect x="226" y="110" width="80" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="266" y="130" text-anchor="middle" fill="var(--ink)">CGCCACC</text>
+        <rect x="310" y="110" width="96" height="30" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="358" y="130" text-anchor="middle" fill="#fff" font-weight="700">ATG GTG…</text>
+        <text x="424" y="130" fill="var(--egfp)" font-weight="700" font-size="13">✓ 同框</text>
+      </g>
+
+      <text x="8" y="175" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">轉譯結果</text>
+      <g font-family="var(--mono)" font-size="12.5">
+        <text x="8" y="196" fill="var(--insert)" font-weight="700">… Ser Lys Glu</text>
+        <text x="138" y="196" fill="var(--warn)" font-weight="700">Ala Pro Val Ala Thr</text>
+        <text x="320" y="196" fill="var(--egfp)" font-weight="700">Met Val Ser Lys Gly Glu Glu …</text>
+      </g>
+    </svg>
+    <p class="dcap">示意圖 4 — 接點的 codon 對齊。中間那 5 個胺基酸（Ala-Pro-Val-Ala-Thr）就是限制酶 cloning 留下的 scar。</p>
+  </div>
+
+  <h3 class="sub">5-3　primer 長什麼樣子</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 760 180" role="img" aria-label="forward 與 reverse primer 的組成示意圖">
+      <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">Forward primer（38 nt）</text>
+      <g font-family="var(--mono)" font-size="11.5">
+        <rect x="8" y="30" width="42" height="28" rx="3" fill="var(--muted)" opacity="0.35"/><text x="29" y="49" text-anchor="middle" fill="var(--ink)">GC</text>
+        <rect x="54" y="30" width="80" height="28" rx="3" fill="var(--insert)" opacity="0.8"/><text x="94" y="49" text-anchor="middle" fill="#fff">GAATTC</text>
+        <rect x="138" y="30" width="84" height="28" rx="3" fill="var(--warn)" opacity="0.75"/><text x="180" y="49" text-anchor="middle" fill="#fff">GCCACC</text>
+        <rect x="226" y="30" width="230" height="28" rx="3" fill="var(--accent)" opacity="0.8"/><text x="341" y="49" text-anchor="middle" fill="#fff">ATGGGGAAGGTGAAGGTCGGAGTC</text>
+      </g>
+      <g font-size="10.5" fill="var(--muted)" font-family="var(--body)">
+        <text x="29" y="74" text-anchor="middle">保護鹼基</text>
+        <text x="94" y="74" text-anchor="middle">EcoRI</text>
+        <text x="180" y="74" text-anchor="middle">Kozak</text>
+        <text x="341" y="74" text-anchor="middle">與 GAPDH 起始處黏合的 24 bp</text>
+      </g>
+
+      <text x="8" y="112" font-size="13" font-weight="700" fill="var(--ink)">Reverse primer（35 nt）</text>
+      <g font-family="var(--mono)" font-size="11.5">
+        <rect x="8" y="122" width="48" height="28" rx="3" fill="var(--muted)" opacity="0.35"/><text x="32" y="141" text-anchor="middle" fill="var(--ink)">TGC</text>
+        <rect x="60" y="122" width="76" height="28" rx="3" fill="var(--insert)" opacity="0.8"/><text x="98" y="141" text-anchor="middle" fill="#fff">ACCGGT</text>
+        <rect x="140" y="122" width="34" height="28" rx="3" fill="var(--warn)" opacity="0.75"/><text x="157" y="141" text-anchor="middle" fill="#fff">GC</text>
+        <rect x="178" y="122" width="250" height="28" rx="3" fill="var(--accent)" opacity="0.8"/><text x="303" y="141" text-anchor="middle" fill="#fff">CTCCTTGGAGGCCATGTGGGCCAT</text>
+      </g>
+      <g font-size="10.5" fill="var(--muted)" font-family="var(--body)">
+        <text x="32" y="166" text-anchor="middle">保護鹼基</text>
+        <text x="98" y="166" text-anchor="middle">AgeI</text>
+        <text x="157" y="166" text-anchor="middle">補框</text>
+        <text x="303" y="166" text-anchor="middle">GAPDH 末端 24 bp 的反向互補</text>
+      </g>
+    </svg>
+    <p class="dcap">示意圖 5 — primer 的四段結構。reverse primer 的所有 tail 都要取<b>反向互補</b>，這是學生最常寫錯的地方。</p>
+  </div>
+
+  <p>照這組 primer 做出來的 PCR 產物是 <b>1,030 bp</b>：14 bp 的 5′ tail ＋ 1,005 bp 的 GAPDH ＋ 11 bp 的 3′ tail。</p>
+</section>
+
+<section id="routes">
+  <h2 class="sec"><span class="num">6</span>兩條組裝路線</h2>
+  <p class="lead">Benchling 的組裝精靈一開始就要你選策略。這兩條路線達成同樣的目標，但限制與留下的痕跡不同。下面分頁對照。</p>
+
+  <figure>
+    <img src="16-strategy.jpg" alt="Benchling 的 Pick Assembly Strategy 對話框，三個選項：Digest and Ligate、Gibson、Golden Gate">
+    <figcaption><b>起點是同一個對話框。</b>從 <span class="ui">ASSEMBLY</span> → <span class="ui">Assembly wizard</span> 進來，<span class="ui">Pick Assembly Strategy</span> 讓你選 Digest and Ligate、Gibson 或 Golden Gate。</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="組裝路線">
+      <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">路線 A　限制酶 + Ligation</button>
+      <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">路線 B　Gibson Assembly</button>
+    </div>
+
+    <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+      <p class="lead">傳統路線。切位的限制與 frame 的妥協都看得見摸得到，最適合第一次學。</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-label="限制酶切接示意圖：環狀載體被雙切後與 insert 接合">
+          <circle cx="90" cy="100" r="52" fill="none" stroke="var(--accent)" stroke-width="11"/>
+          <text x="90" y="175" text-anchor="middle" font-size="12" fill="var(--muted)">pEGFP-N1 4,733 bp</text>
+          <g stroke="var(--bad)" stroke-width="2.5"><line x1="128" y1="70" x2="146" y2="58"/><line x1="140" y1="96" x2="160" y2="96"/></g>
+          <text x="160" y="58" font-size="10.5" font-family="var(--mono)" fill="var(--bad)">EcoRI</text>
+          <text x="164" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--bad)">AgeI</text>
+
+          <text x="215" y="104" font-size="20" fill="var(--muted)">→</text>
+
+          <rect x="248" y="88" width="150" height="22" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <text x="323" y="128" text-anchor="middle" font-size="11.5" fill="var(--muted)">骨架 4,696 bp</text>
+          <rect x="248" y="56" width="42" height="18" rx="3" fill="var(--muted)" opacity="0.3"/>
+          <text x="269" y="48" text-anchor="middle" font-size="10" fill="var(--muted)">37 bp 丟棄</text>
+
+          <rect x="248" y="150" width="150" height="22" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <text x="323" y="190" text-anchor="middle" font-size="11.5" fill="var(--muted)">insert 1,019 bp</text>
+
+          <text x="420" y="104" font-size="20" fill="var(--muted)">→</text>
+
+          <circle cx="560" cy="100" r="58" fill="none" stroke="var(--accent)" stroke-width="11"/>
+          <path d="M 560 42 A 58 58 0 0 1 612 132" fill="none" stroke="var(--insert)" stroke-width="11"/>
+          <text x="560" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">5,715 bp</text>
+          <text x="560" y="180" text-anchor="middle" font-size="12" fill="var(--muted)">GAPDH-EGFP construct</text>
+        </svg>
+        <p class="dcap">示意圖 6 — 雙切之後骨架與 insert 的黏性端互補，T4 ligase 接成環。</p>
+      </div>
+
+      <h3 class="sub">A-1　把 PCR 產物放進 Benchling</h3>
+      <p>模擬課裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。</p>
+      <figure>
+        <img src="15-upload-pcr.jpg" alt="Benchling 上傳 FASTA 檔完成，顯示 GAPDH_PCR_product_EcoRI_AgeI_1030bp">
+        <figcaption><b>上傳完成。</b>建立出 <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code>，型態是 linear DNA。注意這一列也有 <span class="ui">Auto-annotate</span> 按鈕可以自動標註。</figcaption>
+      </figure>
+
+      <h3 class="sub">A-2　開啟組裝精靈，選 Digest and Ligate</h3>
+      <p>編輯器右下角 <span class="ui">ASSEMBLY</span> → <span class="ui">Assembly wizard</span> → 選第一項 <span class="ui">Digest and Ligate</span> → <span class="ui">Start</span>。畫面下方會出現 <span class="ui">Backbone</span> 與 <span class="ui">Insert</span> 兩個空格。</p>
+      <figure>
+        <img src="17-wizard-bins.jpg" alt="Benchling 組裝精靈面板，底部有 Backbone 與 Insert 兩個 bin">
+        <figcaption><b>組裝面板。</b>左邊 <span class="ui">SET FRAGMENT</span> 提示「Select an assembly fragment below」，底部的 Backbone / Insert 就是要填的兩個欄位。</figcaption>
+      </figure>
+
+      <h3 class="sub">A-3　切載體，指定骨架片段</h3>
+      <ol class="steps">
+        <li>打開 pEGFP-N1，在 Digests 面板的 <span class="ui">Find enzyme</span> 搜尋並勾選 <code>EcoRI</code> 與 <code>AgeI</code>。</li>
+        <li>捲到面板底部按 <span class="ui">Run digest</span>。</li>
+      </ol>
+      <figure>
+        <img src="18-digest-table.jpg" alt="Benchling 的 digest 結果表，兩個片段：630-666 共 37 bp，667-629 共 4696 bp">
+        <figcaption><b>摘要結果。</b>EcoRI 切在 630、AgeI 切在 666，產生兩個片段：<b>37 bp</b> 的小片段與 <b>4,696 bp</b> 的骨架。兩端的 Overhang 都是 5′ 黏性端。</figcaption>
+      </figure>
+      <ol class="steps" start="3">
+        <li>先點一下底部的 <span class="ui">Backbone</span> 讓它變成作用中的空格，<b>再</b>點表格裡 4,696 bp 那一列，最後按 <span class="ui">Set from Selection</span>。</li>
+      </ol>
+      <div class="note"><p><strong>順序很重要。</strong>如果 Backbone 欄位裡已經有東西，再點表格是換不掉的。要先確定那個欄位是空的、而且處於作用中狀態。選錯會變成拿 37 bp 的小片段當骨架——那是做不出東西的。</p></div>
+      <figure>
+        <img src="19-backbone-set.jpg" alt="Benchling 組裝面板，Backbone 已設定為 pEGFP-N1_U55762 4.7 kb AgeI, EcoRI">
+        <figcaption><b>骨架設定成功。</b>左下角顯示 <code>pEGFP-N1_U55762　4.7 kb · AgeI, EcoRI</code>，右邊是 <span class="ui">0 ERRORS AND 0 WARNINGS</span>。</figcaption>
+      </figure>
+
+      <h3 class="sub">A-4　切 insert，指定插入片段</h3>
+      <p>點一下 <span class="ui">Insert</span> 欄位，開啟 PCR 產物那條序列，用同樣的兩個酶再跑一次 digest。</p>
+      <figure>
+        <img src="20-insert-digest.jpg" alt="PCR 產物的 digest 結果：3 bp、1019 bp、8 bp 三個片段">
+        <figcaption><b>insert 的摘要結果。</b>1,030 bp 的 PCR 產物被切成三段：兩端的保護鹼基（3 bp 與 8 bp）被切掉，中間 <b>1,019 bp</b> 就是要用的 insert，左端 EcoRI、右端 AgeI。</figcaption>
+      </figure>
+      <figure>
+        <img src="21-both-set.jpg" alt="兩個 bin 都填好：backbone 4.7 kb、insert 1.0 kb，顯示 0 errors">
+        <figcaption><b>兩格都填好了。</b>底部同時出現 <code>pEGFP-N1_U55762 4.7 kb</code> 與 <code>GAPDH_PCR_product… 1.0 kb</code>，中間預覽區顯示兩端黏性端互補，<span class="ui">Looks like everything checks out</span>。</figcaption>
+      </figure>
+
+      <h3 class="sub">A-5　執行組裝</h3>
+      <figure>
+        <img src="22-assemble-ready.jpg" alt="組裝面板右側顯示 Overall Assembly、名稱欄與藍色 Assemble 按鈕">
+        <figcaption><b>按下去之前。</b>右側 <span class="ui">Overall Assembly</span> 區塊有名稱欄與藍色的 <span class="ui">Assemble</span> 按鈕。如果看不到這一區，把瀏覽器視窗拉寬，或關掉會佔版面的瀏覽器外掛。</figcaption>
+      </figure>
+      <figure>
+        <img src="23-construct-5715.jpg" alt="組裝完成，新序列 pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI，底部顯示 BASES 5715">
+        <figcaption><b>組裝完成。</b>新分頁出現 <code>pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI</code>，底部 <span class="ui">BASES 5715</span>——和 4,696 + 1,019 的手算結果一致。</figcaption>
+      </figure>
+    </div>
+
+    <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+      <p class="lead">同樣的目標，不受切位限制。做完路線 A 再回頭看這一條，學生才會懂為什麼實驗室現在多半改用 Gibson。</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-label="Gibson assembly 示意圖：兩段 DNA 以同源末端重疊後接合">
+          <rect x="30" y="50" width="250" height="24" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <rect x="250" y="50" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <text x="140" y="42" text-anchor="middle" font-size="11.5" fill="var(--muted)">線性化載體</text>
+          <text x="265" y="42" text-anchor="middle" font-size="10" fill="var(--warn)" font-weight="700">overlap</text>
+
+          <rect x="250" y="96" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <rect x="280" y="96" width="230" height="24" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <rect x="480" y="96" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <text x="380" y="138" text-anchor="middle" font-size="11.5" fill="var(--muted)">GAPDH CDS（兩端各帶 20–25 bp 同源臂）</text>
+
+          <text x="560" y="88" font-size="20" fill="var(--muted)">→</text>
+          <rect x="600" y="62" width="140" height="24" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <rect x="600" y="92" width="140" height="24" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <text x="670" y="140" text-anchor="middle" font-size="11.5" fill="var(--muted)">無縫接合，不留 scar</text>
+
+          <text x="30" y="180" font-size="12.5" fill="var(--muted)">重點：接點序列由你自己決定，所以 linker 可以直接設計成 3 的倍數</text>
+        </svg>
+        <p class="dcap">示意圖 7 — Gibson 靠兩端的同源序列對接，不需要任何限制酶切位。</p>
+      </div>
+
+      <h3 class="sub">B-1　選 Gibson 策略</h3>
+      <p>一樣從 <span class="ui">ASSEMBLY</span> → <span class="ui">Assembly wizard</span> 進入，在 <span class="ui">Pick Assembly Strategy</span> 選第二項 <span class="ui">Gibson</span>（說明寫著 <i>Homology-based, scarless, single-tube reaction assembly</i>）再按 <span class="ui">Start</span>。</p>
+
+      <h3 class="sub">B-2　設計 linker，不必再管切位</h3>
+      <p>因為不受切位限制，GAPDH 可以直接接在 EGFP 的 ATG 前面，中間只放一段自己挑的 linker。最常用的柔性 linker 是：</p>
+      <div class="seq"><span class="tag-i">…AAG GAG</span>　<span style="color:var(--warn);font-weight:700">GGC AGC GGC AGC GGC</span>　<span class="tag-g">ATG GTG AGC AAG…</span>
+　　　　　　　 Gly-Ser-Gly-Ser-Gly
+　　　　　　　 15 bp，本身就是 3 的倍數 → frame 自動對齊</div>
+      <p>和路線 A 比較一下：路線 A 的接點是被 <code>ACCGGT</code> 和 <code>CGCCACC</code> 決定的，你只能補 1 或 2 個鹼基去遷就它；路線 B 的接點完全由你決定。</p>
+
+      <h3 class="sub">B-3　線性化載體</h3>
+      <p>Gibson 仍然需要一條線性的載體。兩種做法：</p>
+      <ul class="plain">
+        <li>用 MCS 裡任何一個單切口切開（例如 <code>AgeI</code>），做法和路線 A 的 A-3 相同</li>
+        <li>或設計一對反向 primer，直接用 PCR 把整個載體擴增成線性</li>
+      </ul>
+
+      <h3 class="sub">B-4　讓 Benchling 算出同源臂 primer</h3>
+      <ol class="steps">
+        <li>把線性化的載體放進 Backbone 欄位、GAPDH CDS 放進 Insert 欄位，順序與路線 A 相同。</li>
+        <li>Benchling 會自動在每個接點產生 20–25 bp 的 homology arm，並把對應的 primer 列出來。</li>
+        <li>檢查產生的 primer：Tm 應落在 60 °C 上下、overlap 區的 GC% 不要過高、不要有明顯二級結構。</li>
+        <li>按 <span class="ui">Assemble</span>，命名為 <code>pEGFP-N1_GAPDH-EGFP_Gibson</code>。</li>
+      </ol>
+
+      <div class="note"><p><strong>本頁的實機截圖只做到路線 A。</strong>上面 Gibson 的步驟描述根據的是同一個組裝精靈的介面，但沒有逐步截圖。若要把路線 B 也做成完整圖解，照 B-1 到 B-4 操作一次並截圖即可補上。</p></div>
+
+      <h3 class="sub">討論題</h3>
+      <div class="card">
+        <p style="margin:0;font-size:15.5px">路線 A 在 GAPDH 與 EGFP 之間留下 Ala-Pro-Val-Ala-Thr 五個不是你想要的胺基酸。這段 scar 會不會影響融合蛋白的折疊，或 GAPDH 本身的酵素活性？如果你要做的是功能性實驗而不只是定位觀察，你會選哪一條路線？</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">兩條路線對照</h3>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>比較項目</th><th>路線 A　限制酶 + Ligation</th><th>路線 B　Gibson</th></tr></thead>
+      <tbody>
+        <tr><td>切位限制</td><td>受限，要同時滿足四個條件</td><td>不受限</td></tr>
+        <tr><td>接點 scar</td><td>有，酶切位會被轉譯成額外胺基酸</td><td>無，linker 自訂</td></tr>
+        <tr><td>Frame 控制</td><td>較難，要補鹼基遷就切位</td><td>容易，linker 直接設成 3 的倍數</td></tr>
+        <tr><td>Primer</td><td>短，加 tail 即可</td><td>長（含同源臂），合成成本較高</td></tr>
+        <tr><td>一次可接幾段</td><td>通常 1 段</td><td>可多段一次組裝</td></tr>
+        <tr><td>主要失敗模式</td><td>切不完全、自我接合、反向插入</td><td>同源臂設計不良、PCR 非專一性產物</td></tr>
+        <tr><td>教學價值</td><td>把 frame、方向性、切位唯一性講透</td><td>理解模組化組裝與 linker 設計</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.tabs{margin:22px 0}
+.tablist{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:4px;overflow-x:auto}
+.tablist button{font-family:var(--body);font-size:15px;font-weight:600;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.tablist button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tablist button:hover{color:var(--ink)}
+[role="tabpanel"]{padding-top:14px}
+</style>
+
+<div class="wrap">
+<section id="s7">
+  <h2 class="sec"><span class="num">7</span>驗證與最終 map</h2>
+  <p class="lead">組裝完不代表做對了。這一步教學生怎麼自己證明構築是正確的。</p>
+
+  <h3 class="sub">7-1　用搜尋驗證融合接點</h3>
+  <p>在 construct 上按放大鏡，搜尋跨越接點的那一段序列。如果設計正確，應該<b>剛好命中一次</b>，而且位置就在 EGFP 的起點。</p>
+  <div class="seq">搜尋字串：<span class="tag-i">AAGGAG</span><span style="color:var(--warn);font-weight:700">GC</span><span class="tag-v">ACCGGTCGCCACC</span><span class="tag-g">ATGGTGAGCAAG</span>
+　　　　　GAPDH 末端  補框  AgeI + Kozak   EGFP 起始</div>
+  <figure>
+    <img src="24-fusion-verified.jpg" alt="在 construct 上搜尋融合接點序列，命中一次，位置緊接著 egfp CDS 註解">
+    <figcaption><b>驗證通過。</b>搜尋結果命中 1 處，黃色高亮區正好接在 <code>egfp CDS</code> 註解的起點前。GAPDH 的最後一個 codon 到 EGFP 的 ATG 之間完全同框。</figcaption>
+  </figure>
+
+  <h3 class="sub">7-2　其他該做的檢查</h3>
+  <ul class="plain">
+    <li>打開胺基酸軌道，從 GAPDH 的 ATG 開始 <span class="ui">Translate</span>，確認一路讀到 EGFP 的 C 端都沒有出現 stop codon</li>
+    <li>用 <span class="ui">Find ORFs</span>，正確的構築應該出現一個約 <b>1,725 bp</b> 的單一 ORF（1,005 + 15 + 705）而不是兩個短的</li>
+    <li>總長度要等於「骨架片段 + insert 片段」，本例是 4,696 + 1,019 = 5,715</li>
+  </ul>
+
+  <h3 class="sub">7-3　最終 map</h3>
+  <figure>
+    <img src="25-final-map.jpg" alt="Benchling 的最終環狀質體圖，5715 bp">
+    <figcaption><b>Benchling 的 Plasmid 檢視。</b>切到 <span class="ui">PLASMID</span> 分頁即可看到環狀圖。從 NCBI 匯入的版本註解較精簡，想讓圖更完整可以手動 <span class="ui">Create Annotation</span> 補上 CMV promoter、GAPDH CDS 等 feature。</figcaption>
+  </figure>
+
+  <p>下面這張是依照實際座標畫的結構圖，可以和 Benchling 的輸出對照著看：</p>
+  <div id="mapbox"></div>
+
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>組件</th><th>在 construct 上的位置</th><th>長度</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag-v">CMV promoter</span></td><td>1 – 589</td><td>589 bp</td></tr>
+        <tr><td>EcoRI 接點</td><td>629 – 634</td><td>6 bp</td></tr>
+        <tr><td>Kozak</td><td>635 – 640</td><td>6 bp</td></tr>
+        <tr><td><span class="tag-i">GAPDH CDS（無 stop）</span></td><td>641 – 1,645</td><td>1,005 bp（335 aa）</td></tr>
+        <tr><td>Linker + AgeI + Kozak</td><td>1,646 – 1,660</td><td>15 bp（5 aa）</td></tr>
+        <tr><td><span class="tag-g">EGFP CDS</span></td><td>1,661 – 2,380</td><td>720 bp（239 aa + stop）</td></tr>
+        <tr><td>骨架（SV40 polyA、NeoR/KanR、pUC ori 等）</td><td>2,381 – 5,715</td><td>3,335 bp</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">座標推算自 Benchling 的摘要結果（EcoRI 切點 630、AgeI 切點 666）與 pEGFP-N1 的 GenBank 註解（egfp CDS 679..1398）。骨架內部各元件的精確邊界請以 Benchling 的自動註解為準。</p>
+
+  <h3 class="sub">7-4　匯出</h3>
+  <ol class="steps">
+    <li>在 construct 上按右上角 <span class="ui">⋯</span> → <span class="ui">Export</span>，選 <span class="ui">PNG</span> 或 <span class="ui">SVG</span> 存下 map 圖。</li>
+    <li>同時匯出一份 <span class="ui">GenBank (.gb)</span>，這才是可以被其他軟體驗證的原始檔。</li>
+    <li>也可以用工具列的 <span class="ui">Create PDF</span> 直接產生含序列與註解的報告。</li>
+  </ol>
+</section>
+
+<style>
+#mapbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+#mapbox svg{display:block;width:100%;height:auto;max-width:700px;margin:0 auto}
+#maplegend{display:flex;flex-wrap:wrap;gap:7px 16px;justify-content:center;margin-top:14px;font-size:13.5px}
+#maplegend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+#maplegend i{width:12px;height:12px;border-radius:3px;flex:none}
+</style>
+
+<section id="trouble">
+  <h2 class="sec"><span class="num">◆</span>常見錯誤與排解</h2>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>症狀</th><th>原因</th><th>怎麼修</th></tr></thead>
+      <tbody>
+        <tr><td>Backbone 欄位顯示 37 bp</td><td>選到 EcoRI 與 AgeI 之間的小片段，不是骨架</td><td>重開一個組裝，先確定欄位是空的且作用中，再從摘要表點 4,696 bp 那一列</td></tr>
+        <tr><td>看不到 <span class="ui">Assemble</span> 按鈕</td><td>視窗太窄，右側的 Overall Assembly 區被切掉</td><td>把視窗拉寬、收起左側專案面板，或關掉會在頁面上疊字的瀏覽器外掛</td></tr>
+        <tr><td>Find ORFs 找到兩個短 ORF</td><td>GAPDH 的 stop codon 沒拿掉</td><td>重新設計 reverse primer，停在第 335 個 codon</td></tr>
+        <tr><td>翻譯穿過接點後變亂碼</td><td>frameshift，接點鹼基數不是 3 的倍數</td><td>在 reverse primer 的 tail 補 1 或 2 個鹼基，重算</td></tr>
+        <tr><td>Digests 顯示該酶切了 2 刀以上</td><td>這個酶在你的載體上不唯一</td><td>換一個酶。不要照抄文獻或原廠圖的答案</td></tr>
+        <tr><td>片段長度跟同學不一樣</td><td>序列被設成 Linear，跨原點的片段沒算到</td><td>到 METADATA 改成 Circular</td></tr>
+        <tr><td>Addgene 序列下載不了</td><td>Addgene 要登入才能下載或複製序列資料</td><td>課堂改用公開的 GenBank accession（如 U55762），或由老師課前備好檔案</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec"><span class="num">◆</span>資料來源</h2>
+  <ul class="plain" style="font-size:15px">
+    <li>GenBank <code>U55762</code> — Cloning vector pEGFP-N1, complete sequence，4,733 bp，egfp CDS 679..1398</li>
+    <li>NCBI RefSeq <code>NM_002046.7</code> — Homo sapiens GAPDH mRNA，1,285 bp，CDS 77..1084，蛋白質 335 aa</li>
+    <li>Clontech pEGFP-N1 Vector Information（PT3027-5）— MCS 591–671，MCS 內切位皆唯一，NotI 位於 EGFP stop codon 之後</li>
+    <li>Addgene plasmid #11153（pCMV-GFP，Cepko lab）— 骨架 pCAGEN、CMV-EGFP 卡匣取自 pEGFP-N1；切位唯一性資料取自其公開的 Sequence Analyzer</li>
+    <li>切點位置（EcoRI 630、AgeI 666）與片段長度（37 / 4,696 / 1,019 bp）為 Benchling Digests 工具的實際輸出</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 路線分頁 ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.tablist [role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){
+      var sel=(t.id===id);
+      t.setAttribute('aria-selected', sel?'true':'false');
+      var p=document.getElementById(t.getAttribute('aria-controls'));
+      if(p){ if(sel){p.removeAttribute('hidden');} else {p.setAttribute('hidden','');} }
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ show(t.id); });
+    t.addEventListener('keydown',function(e){
+      var j=null;
+      if(e.key==='ArrowRight') j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){ e.preventDefault(); tabs[j].focus(); show(tabs[j].id); }
+    });
+  });
+
+  /* ---------- 最終 plasmid map ---------- */
+  var box=document.getElementById("mapbox");
+  if(box){
+    var TOTAL=5715;
+    var parts=[
+      {name:"CMV promoter",from:1,to:589,color:"var(--accent)"},
+      {name:"接點 + Kozak",from:590,to:640,color:"var(--line)",faint:true},
+      {name:"GAPDH CDS",from:641,to:1645,color:"var(--insert)"},
+      {name:"linker + AgeI",from:1646,to:1660,color:"var(--warn)",faint:true},
+      {name:"EGFP",from:1661,to:2380,color:"var(--egfp)"},
+      {name:"pEGFP-N1 骨架\n(NeoR/KanR, polyA, ori)",from:2381,to:5715,color:"var(--muted)",inner:true}
+    ];
+
+    var SW=700, SH=520, cx=SW/2, cy=SH/2, R=150, W=25;
+    function pt(a,r){ var t=(a-90)*Math.PI/180; return [cx+r*Math.cos(t), cy+r*Math.sin(t)]; }
+    function arc(a0,a1,rO,rI){
+      var lg=(a1-a0)>180?1:0;
+      var p1=pt(a0,rO),p2=pt(a1,rO),p3=pt(a1,rI),p4=pt(a0,rI);
+      return "M"+p1[0].toFixed(2)+","+p1[1].toFixed(2)+
+             "A"+rO+","+rO+" 0 "+lg+" 1 "+p2[0].toFixed(2)+","+p2[1].toFixed(2)+
+             "L"+p3[0].toFixed(2)+","+p3[1].toFixed(2)+
+             "A"+rI+","+rI+" 0 "+lg+" 0 "+p4[0].toFixed(2)+","+p4[1].toFixed(2)+"Z";
+    }
+
+    var svg='<svg viewBox="0 0 '+SW+' '+SH+'" role="img" aria-label="pEGFP-N1_GAPDH-EGFP 構築的環狀質體圖，總長 5715 bp，依序為 CMV promoter、GAPDH CDS、linker、EGFP、骨架">';
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-W/2)+'" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+
+    var labels=[];
+    parts.forEach(function(p){
+      var a0=(p.from-1)/TOTAL*360, a1=p.to/TOTAL*360;
+      svg+='<path d="'+arc(a0,a1,R,R-W)+'" fill="'+p.color+'" opacity="'+(p.faint?0.5:(p.inner?0.4:0.95))+'" stroke="var(--surface)" stroke-width="1.5"/>';
+      if(!p.faint) labels.push({mid:(a0+a1)/2,name:p.name,bp:p.to-p.from+1});
+    });
+
+    labels.forEach(function(L){
+      var pm=pt(L.mid,R+10), pe=pt(L.mid,R+30);
+      var right=(L.mid<180), tx=pe[0]+(right?8:-8);
+      svg+='<line x1="'+pm[0].toFixed(1)+'" y1="'+pm[1].toFixed(1)+'" x2="'+pe[0].toFixed(1)+'" y2="'+pe[1].toFixed(1)+'" stroke="var(--muted)" stroke-width="1"/>';
+      var lines=L.name.split("\n"), sy=pe[1]-(lines.length-1)*7;
+      lines.forEach(function(ln,j){
+        svg+='<text x="'+tx.toFixed(1)+'" y="'+(sy+j*14).toFixed(1)+'" fill="var(--ink)" font-size="12.5" font-weight="500" text-anchor="'+(right?"start":"end")+'">'+ln+'</text>';
+      });
+      svg+='<text x="'+tx.toFixed(1)+'" y="'+(sy+lines.length*14).toFixed(1)+'" fill="var(--muted)" font-size="11" font-family="var(--mono)" text-anchor="'+(right?"start":"end")+'">'+L.bp.toLocaleString()+' bp</text>';
+    });
+
+    svg+='<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700" font-family="var(--display)">pEGFP-N1_GAPDH-EGFP</text>';
+    svg+='<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="var(--muted)" font-size="13" font-family="var(--mono)">5,715 bp</text>';
+    svg+='<text x="'+cx+'" y="'+(cy+36)+'" text-anchor="middle" fill="var(--muted)" font-size="11.5">EcoRI (629) · AgeI (1,648)</text>';
+    svg+='</svg>';
+
+    box.innerHTML=svg+
+      '<div id="maplegend">'+
+      '<span><i style="background:var(--accent)"></i>CMV promoter</span>'+
+      '<span><i style="background:var(--insert)"></i>GAPDH（N 端）</span>'+
+      '<span><i style="background:var(--egfp)"></i>EGFP（C 端）</span>'+
+      '<span><i style="background:var(--muted);opacity:.45"></i>骨架</span>'+
+      '</div>';
+  }
+})();
+</script>
+
+</body>
+</html>
