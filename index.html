@@ -57,7 +57,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 <header class="masthead">
   <p class="eyebrow">分子生物學實作 · In silico cloning</p>
   <h1>把 GAPDH 接到 EGFP 上游：Benchling 一步一步做出融合質體</h1>
-  <p class="sub">用 Benchling 線上編輯器，把人類 GAPDH 的 CDS 以 in-frame 方式接到 pEGFP-N1 的 EGFP 前面，做出 GAPDH-EGFP 融合蛋白表現質體，並畫出最終的 plasmid map。本頁每張截圖都來自實際操作過的 Benchling 專案。</p>
+  <p class="sub">用 Benchling 線上編輯器，把人類 GAPDH 的 CDS 以 in-frame 方式接到 pEGFP-N1 的 EGFP 前面，做出 GAPDH-EGFP 融合蛋白表現質體，並畫出最終的 plasmid map。截圖都是實際操作時的畫面，你在 Benchling 看到的介面會和這裡一樣。</p>
   <dl class="facts">
     <div><dt>課程長度</dt><dd>90 分鐘</dd></div>
     <div><dt>形式</dt><dd>純電腦模擬</dd></div>
@@ -134,12 +134,12 @@ table.dt tr:last-child td{border-bottom:none}
     <img src="25-final-map.jpg" alt="Benchling 中 pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI 的環狀質體圖，5715 bp">
     <figcaption><b>最終成果。</b>Benchling 的 Plasmid 檢視，construct 名稱 <code>pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI</code>，長度 5,715 bp。</figcaption>
   </figure>
-  <p>5,715 這個數字不是湊出來的：載體用 EcoRI + AgeI 切開後保留 <b>4,696 bp</b> 的骨架，insert 片段是 <b>1,019 bp</b>，4,696 + 1,019 = 5,715。學生最後應該要能自己把這筆帳算出來。</p>
+  <p>5,715 這個數字不是湊出來的：載體用 EcoRI + AgeI 切開後保留 <b>4,696 bp</b> 的骨架，insert 片段是 <b>1,019 bp</b>，4,696 + 1,019 = 5,715。做完這堂課，你要能自己把這筆帳算出來。</p>
 </section>
 
 <section id="concept">
   <h2 class="sec"><span class="num">◆</span>原理：為什麼插在 EGFP「前面」</h2>
-  <p class="lead">這一段不講清楚，學生就會把 insert 接到 EGFP 後面，做出永遠不會發光的東西。</p>
+  <p class="lead">沒先搞懂這一點，很容易把 insert 接到 EGFP 後面，做出永遠不會發光的東西。</p>
 
   <div class="diagram">
     <svg viewBox="0 0 760 250" role="img" aria-label="pEGFP-N1 表現卡匣示意圖：CMV promoter、MCS、EGFP、polyA 依序排列，插入位置在 MCS">
@@ -193,12 +193,11 @@ table.dt tr:last-child td{border-bottom:none}
     <p class="dcap">示意圖 2 — 這堂課用 pEGFP-N1，所以做出來的是 GAPDH–EGFP。</p>
   </div>
 
-  <div class="note"><p><strong>為什麼用 pEGFP-N1 而不是 Addgene 的質體：</strong>pEGFP-N1 的完整序列就是 GenBank <code>U55762</code>，公開、免登入、Benchling 兩個點擊就能匯入。Addgene 的質體要註冊帳號才能下載序列檔，對課堂來說是多餘的門檻。概念與操作完全一樣。</p></div>
 </section>
 
 <section id="s1">
   <h2 class="sec"><span class="num">1</span>建立 Benchling 專案</h2>
-  <p class="lead">約 5 分鐘。目的是讓每個人的檔案都找得到、交得出來。</p>
+  <p class="lead">約 5 分鐘。先把檔案放對地方，之後才找得回來、交得出去。</p>
   <ol class="steps">
     <li>到 <a href="https://benchling.com/editor" target="_blank" rel="noopener">benchling.com/editor</a> 註冊或登入。學術用途可申請免費方案。</li>
     <li>左側 <span class="ui">Projects &amp; Templates</span> 面板右上角按 <span class="ui">+</span>。</li>
@@ -222,7 +221,7 @@ table.dt tr:last-child td{border-bottom:none}
 
 <section id="s2">
   <h2 class="sec"><span class="num">2</span>找到並匯入 GAPDH 序列</h2>
-  <p class="lead">約 15 分鐘。學生要先學會「序列從哪裡來」，再學怎麼把它弄進 Benchling。</p>
+  <p class="lead">約 15 分鐘。先弄清楚序列從哪裡來，再把它匯進 Benchling。</p>
 
   <h3 class="sub">2-1　先到 NCBI 把 CDS 的範圍搞清楚</h3>
   <p>人類 GAPDH 的 RefSeq mRNA 編號是 <code>NM_002046</code>。在 <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_002046.7" target="_blank" rel="noopener">NCBI Nucleotide</a> 打開它，捲到 <span class="ui">FEATURES</span> 區找 <code>CDS</code> 那一行。</p>
@@ -232,7 +231,7 @@ table.dt tr:last-child td{border-bottom:none}
   </figure>
 
   <div class="card">
-    <h4 style="font-size:16px;margin-bottom:8px">讓學生自己驗算</h4>
+    <h4 style="font-size:16px;margin-bottom:8px">自己驗算一次</h4>
     <p style="margin:0;font-size:15.5px">CDS 長度 = 1084 − 77 + 1 = <b>1,008 bp</b>。蛋白質 335 個胺基酸 × 3 = 1,005，再加 3 bp 的 stop codon = 1,008。兩邊對得起來，才代表你抓對了範圍。這個 1,005 / 1,008 的差別就是後面 reading frame 的關鍵。</p>
   </div>
 
@@ -289,7 +288,7 @@ table.dt tr:last-child td{border-bottom:none}
 
 <section id="s4">
   <h2 class="sec"><span class="num">4</span>分析 MCS、挑出能用的切位</h2>
-  <p class="lead">約 15 分鐘。整堂課最需要動腦的一段，不要直接把答案給學生。</p>
+  <p class="lead">約 15 分鐘。整堂課最需要動腦的一段。</p>
 
   <h3 class="sub">4-1　打開 Digests 面板</h3>
   <p>在編輯器最右側的直向工具列，點<b>剪刀圖示</b>。這是 Benchling 的限制酶分析面板。</p>
@@ -341,7 +340,7 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <h3 class="sub">4-3　四個篩選條件</h3>
-  <p>一個切位要能用，必須同時滿足四點。讓學生自己一個一個查，不要背答案：</p>
+  <p>一個切位要能用，必須同時滿足四點。一個一個查過，不要背答案：</p>
   <div class="scroller">
     <table class="dt">
       <thead><tr><th>條件</th><th>怎麼查</th><th>查不過會怎樣</th></tr></thead>
@@ -369,7 +368,7 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <div class="note">
-    <p><strong>換了骨架，答案就會變——這點值得花十分鐘討論。</strong>同樣是 CMV-EGFP 卡匣，Addgene #11153（pCMV-GFP）把它搬到了 pCAGEN 骨架上。切位排列一模一樣，但唯一性全變了：<code>BamHI</code> 在那裡切 <b>3 刀</b>（424、1897、2234），<code>BglII</code>、<code>HindIII</code>、<code>SalI</code>、<code>PstI</code> 各切 2 刀。換句話說，文獻上給 pEGFP-N1 用的標準組合，搬到 #11153 就不能用了。</p>
+    <p><strong>換了骨架，答案就會變。</strong>同樣是 CMV-EGFP 卡匣，Addgene #11153（pCMV-GFP）把它搬到了 pCAGEN 骨架上。切位排列一模一樣，但唯一性全變了：<code>BamHI</code> 在那裡切 <b>3 刀</b>（424、1897、2234），<code>BglII</code>、<code>HindIII</code>、<code>SalI</code>、<code>PstI</code> 各切 2 刀。換句話說，文獻上給 pEGFP-N1 用的標準組合，搬到 #11153 就不能用了。</p>
   </div>
   <figure>
     <img src="26-addgene-single-cutters.jpg" alt="Addgene Sequence Analyzer 的酶列表，勾選 Single Cutters 後顯示 53 筆">
@@ -458,7 +457,7 @@ table.dt tr:last-child td{border-bottom:none}
         <text x="303" y="166" text-anchor="middle">GAPDH 末端 24 bp 的反向互補</text>
       </g>
     </svg>
-    <p class="dcap">示意圖 5 — primer 的四段結構。reverse primer 的所有 tail 都要取<b>反向互補</b>，這是學生最常寫錯的地方。</p>
+    <p class="dcap">示意圖 5 — primer 的四段結構。reverse primer 的所有 tail 都要取<b>反向互補</b>，這是最常寫錯的地方。</p>
   </div>
 
   <p>照這組 primer 做出來的 PCR 產物是 <b>1,030 bp</b>：14 bp 的 5′ tail ＋ 1,005 bp 的 GAPDH ＋ 11 bp 的 3′ tail。</p>
@@ -511,7 +510,7 @@ table.dt tr:last-child td{border-bottom:none}
       </div>
 
       <h3 class="sub">A-1　把 PCR 產物放進 Benchling</h3>
-      <p>模擬課裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。</p>
+      <p>這裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。</p>
       <figure>
         <img src="15-upload-pcr.jpg" alt="Benchling 上傳 FASTA 檔完成，顯示 GAPDH_PCR_product_EcoRI_AgeI_1030bp">
         <figcaption><b>上傳完成。</b>建立出 <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code>，型態是 linear DNA。注意這一列也有 <span class="ui">Auto-annotate</span> 按鈕可以自動標註。</figcaption>
@@ -565,7 +564,7 @@ table.dt tr:last-child td{border-bottom:none}
     </div>
 
     <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
-      <p class="lead">同樣的目標，不受切位限制。做完路線 A 再回頭看這一條，學生才會懂為什麼實驗室現在多半改用 Gibson。</p>
+      <p class="lead">同樣的目標，不受切位限制。做完路線 A 再回頭看這一條，就會明白為什麼實驗室現在多半改用 Gibson。</p>
 
       <div class="diagram">
         <svg viewBox="0 0 760 200" role="img" aria-label="Gibson assembly 示意圖：兩段 DNA 以同源末端重疊後接合">
@@ -614,11 +613,11 @@ table.dt tr:last-child td{border-bottom:none}
         <li>按 <span class="ui">Assemble</span>，命名為 <code>pEGFP-N1_GAPDH-EGFP_Gibson</code>。</li>
       </ol>
 
-      <div class="note"><p><strong>本頁的實機截圖只做到路線 A。</strong>上面 Gibson 的步驟描述根據的是同一個組裝精靈的介面，但沒有逐步截圖。若要把路線 B 也做成完整圖解，照 B-1 到 B-4 操作一次並截圖即可補上。</p></div>
+      <div class="note"><p><strong>這一節沒有逐步截圖。</strong>Gibson 用的是和路線 A 同一個組裝精靈，欄位與操作方式相同，照 B-1 到 B-4 走一次即可。</p></div>
 
       <h3 class="sub">討論題</h3>
       <div class="card">
-        <p style="margin:0;font-size:15.5px">路線 A 在 GAPDH 與 EGFP 之間留下 Ala-Pro-Val-Ala-Thr 五個不是你想要的胺基酸。這段 scar 會不會影響融合蛋白的折疊，或 GAPDH 本身的酵素活性？如果你要做的是功能性實驗而不只是定位觀察，你會選哪一條路線？</p>
+        <p style="margin:0;font-size:15.5px">路線 A 在 GAPDH 與 EGFP 之間留下 Ala-Pro-Val-Ala-Thr 五個你並不想要的胺基酸。這段 scar 會不會影響融合蛋白的折疊，或 GAPDH 本身的酵素活性？如果你要做的是功能性實驗而不只是定位觀察，你會選哪一條路線？</p>
       </div>
     </div>
   </div>
@@ -652,7 +651,7 @@ table.dt tr:last-child td{border-bottom:none}
 <div class="wrap">
 <section id="s7">
   <h2 class="sec"><span class="num">7</span>驗證與最終 map</h2>
-  <p class="lead">組裝完不代表做對了。這一步教學生怎麼自己證明構築是正確的。</p>
+  <p class="lead">組裝完不代表做對了。這一步是自己證明構築正確的方法。</p>
 
   <h3 class="sub">7-1　用搜尋驗證融合接點</h3>
   <p>在 construct 上按放大鏡，搜尋跨越接點的那一段序列。如果設計正確，應該<b>剛好命中一次</b>，而且位置就在 EGFP 的起點。</p>
@@ -723,7 +722,7 @@ table.dt tr:last-child td{border-bottom:none}
         <tr><td>翻譯穿過接點後變亂碼</td><td>frameshift，接點鹼基數不是 3 的倍數</td><td>在 reverse primer 的 tail 補 1 或 2 個鹼基，重算</td></tr>
         <tr><td>Digests 顯示該酶切了 2 刀以上</td><td>這個酶在你的載體上不唯一</td><td>換一個酶。不要照抄文獻或原廠圖的答案</td></tr>
         <tr><td>片段長度跟同學不一樣</td><td>序列被設成 Linear，跨原點的片段沒算到</td><td>到 METADATA 改成 Circular</td></tr>
-        <tr><td>Addgene 序列下載不了</td><td>Addgene 要登入才能下載或複製序列資料</td><td>課堂改用公開的 GenBank accession（如 U55762），或由老師課前備好檔案</td></tr>
+        <tr><td>Addgene 序列下載不了</td><td>Addgene 要登入才能下載或複製序列資料</td><td>改用公開的 GenBank accession，例如 pEGFP-N1 就是 U55762</td></tr>
       </tbody>
     </table>
   </div>
