@@ -51,11 +51,23 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .facts div{background:var(--surface);padding:13px 15px}
 .facts dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .facts dd{margin:0;font-weight:500;font-size:15px}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.mast-top .eyebrow{margin:0}
+.langswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono);font-size:12px;background:var(--surface);flex:none}
+.langswitch span,.langswitch a{padding:5px 14px;text-decoration:none;color:var(--muted);white-space:nowrap}
+.langswitch .on{background:var(--accent);color:#fff;font-weight:700}
+.langswitch a:hover{color:var(--accent);background:var(--surface2)}
 </style>
 
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">分子生物學實作 · In silico cloning</p>
+  <div class="mast-top">
+    <p class="eyebrow">分子生物學實作 · In silico cloning</p>
+    <div class="langswitch" role="group" aria-label="語言 / Language">
+      <span class="on" aria-current="page">中文</span>
+      <a id="lang-alt" href="en.html" hreflang="en">English</a>
+    </div>
+  </div>
   <h1>把 GAPDH 接到 EGFP 上游：Benchling 一步一步做出融合質體</h1>
   <p class="sub">用 Benchling 線上編輯器，把人類 GAPDH 的 CDS 以 in-frame 方式接到 pEGFP-N1 的 EGFP 前面，做出 GAPDH-EGFP 融合蛋白表現質體，並畫出最終的 plasmid map。截圖都是實際操作時的畫面，你在 Benchling 看到的介面會和這裡一樣。</p>
   <dl class="facts">
@@ -744,6 +756,13 @@ table.dt tr:last-child td{border-bottom:none}
 <script>
 (function(){
   "use strict";
+
+  /* ---------- 語言切換時保留章節位置 ---------- */
+  var alt=document.getElementById('lang-alt');
+  if(alt){
+    var sync=function(){ alt.setAttribute('href','en.html'+(location.hash||'')); };
+    sync(); window.addEventListener('hashchange',sync);
+  }
 
   /* ---------- 路線分頁 ---------- */
   var tabs=[].slice.call(document.querySelectorAll('.tablist [role="tab"]'));

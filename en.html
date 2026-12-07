@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAPDH-EGFP Fusion Plasmid: A Benchling Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column; each step = explanation + diagram + real screenshot. Colour is semantic: vector=teal, insert=rust, EGFP=green */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --surface2:#e9edec;
+  --ink:#16211f; --muted:#5c6b68; --line:#d5dedb;
+  --accent:#0b6b5f; --insert:#a8441a; --egfp:#2c7a32; --warn:#8a5b00; --bad:#b3261e;
+  --display:"Noto Serif TC",Georgia,serif;
+  --body:"Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1513; --surface:#16201e; --surface2:#1d2826;
+  --ink:#e8eeec; --muted:#9aa8a4; --line:#28342f;
+  --accent:#4fb3a3; --insert:#e08a5a; --egfp:#62c168; --warn:#d6a441; --bad:#ff9d93;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --surface:#16201e; --surface2:#1d2826;
+  --ink:#e8eeec; --muted:#9aa8a4; --line:#28342f;
+  --accent:#4fb3a3; --insert:#e08a5a; --egfp:#62c168; --warn:#d6a441; --bad:#ff9d93;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.7;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+a{color:var(--accent)}
+code,kbd{font-family:var(--mono);font-size:.88em}
+img{max-width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 90px}
+.masthead{border-bottom:1px solid var(--line);padding:40px 0 26px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.masthead h1{font-size:clamp(27px,5vw,42px);font-weight:700;letter-spacing:-.01em}
+.masthead .sub{font-size:clamp(16px,2.3vw,19px);color:var(--muted);margin:14px 0 0;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:28px 0 0}
+.facts div{background:var(--surface);padding:13px 15px}
+.facts dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-weight:500;font-size:15px}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.mast-top .eyebrow{margin:0}
+.langswitch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono);font-size:12px;background:var(--surface);flex:none}
+.langswitch span,.langswitch a{padding:5px 14px;text-decoration:none;color:var(--muted);white-space:nowrap}
+.langswitch .on{background:var(--accent);color:#fff;font-weight:700}
+.langswitch a:hover{color:var(--accent);background:var(--surface2)}
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <div class="mast-top">
+    <p class="eyebrow">Molecular biology lab · In silico cloning</p>
+    <div class="langswitch" role="group" aria-label="Language">
+      <a id="lang-alt" href="index.html" hreflang="zh-Hant">中文</a>
+      <span class="on" aria-current="page">English</span>
+    </div>
+  </div>
+  <h1>Cloning GAPDH upstream of EGFP: a step-by-step Benchling walkthrough</h1>
+  <p class="sub">Use the Benchling sequence editor to fuse the human GAPDH coding sequence in frame to the N-terminus of EGFP in pEGFP-N1, then draw the finished plasmid map. Every screenshot is a real screen from the actual work, so the interface you see in Benchling will match.</p>
+  <dl class="facts">
+    <div><dt>Length</dt><dd>90 minutes</dd></div>
+    <div><dt>Format</dt><dd>In silico only</dd></div>
+    <div><dt>Vector</dt><dd>pEGFP-N1</dd></div>
+    <div><dt>Final construct</dt><dd>5,715 bp</dd></div>
+  </dl>
+</header>
+</div>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin-top:26px}
+nav.toc ol{display:flex;gap:5px;overflow-x:auto;list-style:none;margin:0 auto;padding:0 20px;max-width:900px;scrollbar-width:thin}
+nav.toc a{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--surface)}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#goal">Result</a></li>
+    <li><a href="#concept">Why upstream</a></li>
+    <li><a href="#s1">1 Project</a></li>
+    <li><a href="#s2">2 Find GAPDH</a></li>
+    <li><a href="#s3">3 Vector</a></li>
+    <li><a href="#s4">4 Sites</a></li>
+    <li><a href="#s5">5 Frame</a></li>
+    <li><a href="#routes">6 Two routes</a></li>
+    <li><a href="#s7">7 Final map</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<style>
+.wrap section{padding-top:42px;scroll-margin-top:58px}
+h2.sec{font-size:clamp(21px,3.3vw,26px);font-weight:700;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+h2.sec .num{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent);flex:none;padding-top:3px}
+h3.sub{font-size:18px;margin:28px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+p{max-width:68ch}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%}
+figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:var(--surface2)}
+figcaption b{color:var(--ink);font-weight:600}
+.diagram{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+.diagram svg{display:block;width:100%;height:auto;margin:0 auto}
+.diagram .dcap{font-size:13.5px;color:var(--muted);margin-top:12px;text-align:center}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 14px 38px;max-width:68ch}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:25px;height:25px;border-radius:50%;background:var(--surface2);color:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+ul.plain{padding-left:22px;max-width:68ch}
+ul.plain li{margin-bottom:6px}
+.ui{font-family:var(--mono);font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+.note strong{color:var(--warn)}
+.note p{margin:0;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.scroller{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.dt{font-size:14.5px;min-width:540px}
+table.dt th,table.dt td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.dt th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--surface2)}
+table.dt tr:last-child td{border-bottom:none}
+.ok{color:var(--egfp);font-weight:700}
+.no{color:var(--bad);font-weight:700}
+.seq{font-family:var(--mono);font-size:13px;line-height:2;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:16px 0}
+.tag-v{color:var(--accent);font-weight:700}
+.tag-i{color:var(--insert);font-weight:700}
+.tag-g{color:var(--egfp);font-weight:700}
+.tabs{margin:22px 0}
+.tablist{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:4px;overflow-x:auto}
+.tablist button{font-family:var(--body);font-size:15px;font-weight:600;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.tablist button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tablist button:hover{color:var(--ink)}
+[role="tabpanel"]{padding-top:14px}
+#mapbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+#mapbox svg{display:block;width:100%;height:auto;max-width:700px;margin:0 auto}
+#maplegend{display:flex;flex-wrap:wrap;gap:7px 16px;justify-content:center;margin-top:14px;font-size:13.5px}
+#maplegend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+#maplegend i{width:12px;height:12px;border-radius:3px;flex:none}
+</style>
+
+<div class="wrap">
+
+<section id="goal">
+  <h2 class="sec"><span class="num">◆</span>What you are going to build</h2>
+  <p class="lead">This is where the session ends: a 5,715 bp circular plasmid with GAPDH sitting in front of EGFP, both read in the same frame. The map below was assembled in Benchling.</p>
+  <figure>
+    <img src="25-final-map.jpg" alt="Circular plasmid map of pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI in Benchling, 5715 bp">
+    <figcaption><b>The finished construct.</b>Benchling's Plasmid view. The construct is named <code>pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI</code> and is 5,715 bp long.</figcaption>
+  </figure>
+  <p>That number is not arbitrary. Cutting the vector with EcoRI and AgeI leaves a <b>4,696 bp</b> backbone, and the insert fragment is <b>1,019 bp</b>: 4,696 + 1,019 = 5,715. By the end of this walkthrough you should be able to work that out yourself.</p>
+</section>
+
+<section id="concept">
+  <h2 class="sec"><span class="num">◆</span>Why the insert goes <em>in front of</em> EGFP</h2>
+  <p class="lead">Miss this point and it is easy to put the insert behind EGFP and end up with something that will never fluoresce.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Diagram of the pEGFP-N1 expression cassette: CMV promoter, MCS, EGFP, polyA, with the insertion point at the MCS">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="var(--muted)"/></marker>
+      </defs>
+      <text x="8" y="22" font-size="13" font-family="var(--mono)" fill="var(--muted)">Before: pEGFP-N1</text>
+      <rect x="8" y="34" width="150" height="38" rx="5" fill="var(--accent)" opacity="0.9"/>
+      <text x="83" y="58" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">CMV promoter</text>
+      <rect x="162" y="34" width="110" height="38" rx="5" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="217" y="58" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="700">MCS</text>
+      <rect x="276" y="34" width="150" height="38" rx="5" fill="var(--egfp)" opacity="0.9"/>
+      <text x="351" y="58" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">EGFP</text>
+      <rect x="430" y="34" width="86" height="38" rx="5" fill="var(--muted)" opacity="0.4"/>
+      <text x="473" y="58" text-anchor="middle" font-size="12.5" fill="var(--ink)">polyA</text>
+      <text x="217" y="95" text-anchor="middle" font-size="12.5" fill="var(--insert)" font-weight="700">↑ GAPDH goes here</text>
+
+      <line x1="380" y1="108" x2="380" y2="132" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <text x="8" y="160" font-size="13" font-family="var(--mono)" fill="var(--muted)">After: the expressed fusion protein</text>
+      <rect x="8" y="172" width="150" height="38" rx="5" fill="var(--accent)" opacity="0.9"/>
+      <text x="83" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">CMV promoter</text>
+      <rect x="162" y="172" width="196" height="38" rx="5" fill="var(--insert)" opacity="0.92"/>
+      <text x="260" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">GAPDH (N-term)</text>
+      <rect x="362" y="172" width="150" height="38" rx="5" fill="var(--egfp)" opacity="0.9"/>
+      <text x="437" y="196" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">EGFP (C-term)</text>
+      <rect x="516" y="172" width="86" height="38" rx="5" fill="var(--muted)" opacity="0.4"/>
+      <text x="559" y="196" text-anchor="middle" font-size="12.5" fill="var(--ink)">polyA</text>
+      <text x="305" y="233" text-anchor="middle" font-size="12.5" fill="var(--muted)">One mRNA, one ORF, one protein</text>
+    </svg>
+    <p class="dcap">Diagram 1 — in pEGFP-N1 the MCS sits between the CMV promoter and the EGFP ORF, so whatever you clone into it becomes the N-terminal half of the fusion.</p>
+  </div>
+
+  <h3 class="sub">N-terminal vs C-terminal fusion</h3>
+  <p>Clontech names these vectors after where EGFP ends up, which is easy to get backwards. The only structural difference is which side of EGFP the MCS is on:</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Comparison of MCS position in pEGFP-N1 and pEGFP-C1">
+      <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">pEGFP-N1 — MCS upstream of EGFP</text>
+      <rect x="8" y="30" width="78" height="32" rx="4" fill="var(--accent)" opacity="0.85"/><text x="47" y="51" text-anchor="middle" font-size="11.5" fill="#fff">CMV</text>
+      <rect x="90" y="30" width="130" height="32" rx="4" fill="none" stroke="var(--insert)" stroke-width="2.2"/><text x="155" y="51" text-anchor="middle" font-size="11.5" fill="var(--insert)" font-weight="700">MCS (your gene)</text>
+      <rect x="224" y="30" width="96" height="32" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="272" y="51" text-anchor="middle" font-size="11.5" fill="#fff">EGFP</text>
+      <text x="332" y="51" font-size="12.5" fill="var(--muted)">→ product = protein–EGFP</text>
+
+      <text x="8" y="100" font-size="13" font-weight="700" fill="var(--ink)">pEGFP-C1 — MCS downstream of EGFP</text>
+      <rect x="8" y="110" width="78" height="32" rx="4" fill="var(--accent)" opacity="0.85"/><text x="47" y="131" text-anchor="middle" font-size="11.5" fill="#fff">CMV</text>
+      <rect x="90" y="110" width="96" height="32" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="138" y="131" text-anchor="middle" font-size="11.5" fill="#fff">EGFP</text>
+      <rect x="190" y="110" width="130" height="32" rx="4" fill="none" stroke="var(--insert)" stroke-width="2.2"/><text x="255" y="131" text-anchor="middle" font-size="11.5" fill="var(--insert)" font-weight="700">MCS (your gene)</text>
+      <text x="332" y="131" font-size="12.5" fill="var(--muted)">→ product = EGFP–protein</text>
+    </svg>
+    <p class="dcap">Diagram 2 — this walkthrough uses pEGFP-N1, so the product is GAPDH–EGFP.</p>
+  </div>
+</section>
+
+<section id="s1">
+  <h2 class="sec"><span class="num">1</span>Create a Benchling project</h2>
+  <p class="lead">About 5 minutes. Put your files somewhere sensible now so you can find them and hand them in later.</p>
+  <ol class="steps">
+    <li>Go to <a href="https://benchling.com/editor" target="_blank" rel="noopener">benchling.com/editor</a> and sign up or sign in. Academic use qualifies for a free plan.</li>
+    <li>In the <span class="ui">Projects &amp; Templates</span> panel on the left, click <span class="ui">+</span> in the top right.</li>
+  </ol>
+  <figure>
+    <img src="01-workspace.jpg" alt="The Benchling workspace after signing in, with the project list on the left">
+    <figcaption><b>The workspace after signing in.</b>Your projects are listed down the left; the working area on the right starts empty.</figcaption>
+  </figure>
+  <ol class="steps" start="3">
+    <li>Fill in the name and description in the <span class="ui">Create project</span> dialog. A format like <code>GAPDH-EGFP_studentID_name</code> works well.</li>
+  </ol>
+  <figure>
+    <img src="02-create-project.jpg" alt="Benchling's Create project dialog with the name and description filled in">
+    <figcaption><b>Creating the project.</b>Spell out the vector, the insert and the enzymes you plan to use in the Description field. Three months from now you will be glad you did.</figcaption>
+  </figure>
+  <figure>
+    <img src="03-project-created.jpg" alt="Confirmation toast showing the project was created successfully">
+    <figcaption><b>Done.</b>A <i>Successfully created project</i> toast appears at the bottom left and the breadcrumb switches to the new project name.</figcaption>
+  </figure>
+</section>
+
+<section id="s2">
+  <h2 class="sec"><span class="num">2</span>Find and import the GAPDH sequence</h2>
+  <p class="lead">About 15 minutes. Work out where the sequence comes from first, then bring it into Benchling.</p>
+
+  <h3 class="sub">2-1　Pin down the CDS boundaries at NCBI</h3>
+  <p>The RefSeq mRNA accession for human GAPDH is <code>NM_002046</code>. Open it on <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_002046.7" target="_blank" rel="noopener">NCBI Nucleotide</a> and scroll to the <span class="ui">FEATURES</span> block to find the <code>CDS</code> line.</p>
+  <figure>
+    <img src="07-ncbi-cds.jpg" alt="The FEATURES block of NM_002046.7 on NCBI showing CDS 77..1084 and the 335 amino acid translation">
+    <figcaption><b>Everything you need is on this page.</b><code>CDS　77..1084</code> means that out of the 1,285 bp mRNA, only bases 77 to 1084 code for protein. Count the residues in <code>/translation=</code> below it and you get 335.</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4 style="font-size:16px;margin-bottom:8px">Check the arithmetic yourself</h4>
+    <p style="margin:0;font-size:15.5px">CDS length = 1084 − 77 + 1 = <b>1,008 bp</b>. The protein is 335 residues: 335 × 3 = 1,005, plus a 3 bp stop codon = 1,008. If the two numbers agree, you have the right range. That 1,005 / 1,008 distinction is exactly what the reading frame work later depends on.</p>
+  </div>
+
+  <h3 class="sub">2-2　Import straight from NCBI inside Benchling</h3>
+  <p>There is no need to download a file by hand. Benchling can pull the sequence using the accession.</p>
+  <ol class="steps">
+    <li>Inside the project click <span class="ui">+</span> and choose <span class="ui">DNA / RNA sequence</span>.</li>
+  </ol>
+  <figure>
+    <img src="04-create-menu.jpg" alt="Benchling's create menu with Folder, File, Entry, DNA/RNA sequence and other options">
+    <figcaption><b>The create menu.</b>Oligo, Assembly and CRISPR tools live here too.</figcaption>
+  </figure>
+  <ol class="steps" start="2">
+    <li>In the submenu pick <span class="ui">Import DNA / RNA sequences</span>.</li>
+  </ol>
+  <figure>
+    <img src="05-dna-submenu.jpg" alt="The DNA/RNA sequence submenu including New, Import, and Assemble DNA sequences by cloning">
+    <figcaption><b>The submenu.</b>Note <span class="ui">Assemble DNA sequences by cloning</span> at the bottom — that is the assembly tool used in step 6, so remember where it is.</figcaption>
+  </figure>
+  <ol class="steps" start="3">
+    <li>Switch to the <span class="ui">IMPORT FROM DATABASE</span> tab.</li>
+  </ol>
+  <figure>
+    <img src="06-import-from-database.jpg" alt="Benchling's Import from database tab listing the accepted search formats">
+    <figcaption><b>It accepts accessions directly.</b>Gene names, NCBI accessions and ENSEMBL IDs all work. Note the amber warning: imports from iGEM and Addgene may fail, so for those two download the GenBank file and upload it instead.</figcaption>
+  </figure>
+  <ol class="steps" start="4">
+    <li>Enter <code>NM_002046.7</code> and click <span class="ui">Search</span>. Check that the length and description look right, give it a name you will recognise, then click <span class="ui">Import</span>.</li>
+  </ol>
+  <figure>
+    <img src="08-ncbi-result.jpg" alt="Benchling's search result for NM_002046.7: NCBI Nucleotide, length 1285, GAPDH mRNA">
+    <figcaption><b>The search result.</b>Length 1285 and the description <i>Homo sapiens glyceraldehyde-3-phosphate dehydrogenase (GAPDH), transcript variant 1, mRNA</i> — the same record you just read on NCBI.</figcaption>
+  </figure>
+  <figure>
+    <img src="09-gapdh-imported.jpg" alt="The imported GAPDH mRNA sequence with GAPDH CDS, exon and mat_peptide annotations">
+    <figcaption><b>Imported.</b>The GenBank annotations come across with it: <code>GAPDH CDS</code>, <code>GAPDH exon</code> and <code>mat_peptide</code> are all marked, and the footer reads BASES 1285.</figcaption>
+  </figure>
+</section>
+
+<section id="s3">
+  <h2 class="sec"><span class="num">3</span>Import the vector, pEGFP-N1</h2>
+  <p class="lead">About 5 minutes. Same procedure again, with the vector's accession.</p>
+  <p>The complete sequence of pEGFP-N1 is GenBank <code>U55762</code>. Repeat the step 2-2 flow and swap the accession.</p>
+  <figure>
+    <img src="10-u55762-result.jpg" alt="Benchling's search result for U55762: length 4733, Cloning vector pEGFP-N1 complete sequence">
+    <figcaption><b>The vector record.</b>Length <b>4733</b>, described as <i>Cloning vector pEGFP-N1, complete sequence, enhanced green fluorescent protein (egfp) and neomycin phosphotransferase genes, complete cds</i>.</figcaption>
+  </figure>
+  <figure>
+    <img src="11-vector-imported.jpg" alt="The imported pEGFP-N1 with a 4733 bp circular plasmid map on the right">
+    <figcaption><b>Vector imported.</b>The <span class="ui">PLASMID</span> view already draws the 4,733 bp circle. The NCBI record is lightly annotated — only the <i>egfp</i> and <i>neo</i> genes are marked.</figcaption>
+  </figure>
+  <div class="note"><p><strong>Make sure it is set to Circular.</strong>If the editor says Linear, open <span class="ui">METADATA</span> and change it. Otherwise any fragment that crosses the origin will come out the wrong length — one of the most common mistakes here.</p></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec"><span class="num">4</span>Read the MCS and pick usable sites</h2>
+  <p class="lead">About 15 minutes. This is the part that takes the most thinking.</p>
+
+  <h3 class="sub">4-1　Open the Digests panel</h3>
+  <p>Click the <b>scissors icon</b> in the vertical toolbar on the far right of the editor. That is Benchling's restriction analysis panel.</p>
+  <figure>
+    <img src="12-digests-panel.jpg" alt="Benchling's Digests panel with enzyme list, cut sites visible on maps, and find enzyme controls">
+    <figcaption><b>The Digests panel.</b>Set <span class="ui">Cut sites visible on maps</span> to <span class="ui">Single cutters</span> and the map will show only enzymes that cut the whole plasmid exactly once — which is what cloning needs.</figcaption>
+  </figure>
+
+  <h3 class="sub">4-2　See which single cutters sit in the MCS</h3>
+  <p>Scroll the sequence to the short stretch between the end of the CMV promoter and the start of EGFP. That is the MCS.</p>
+  <figure>
+    <img src="13-mcs-sites.jpg" alt="The pEGFP-N1 MCS in Benchling's sequence view, labelled with Eco53kI, SacI, HindIII, EcoRI, PstI, SalI, AccI, Acc65I, KpnI, SacII, PspOMI, XmaI, SmaI, ApaI, BamHI and AgeI">
+    <figcaption><b>The whole MCS of pEGFP-N1.</b>A dozen-plus sites packed into about 80 bp, and in this vector <b>every one of them is a single cutter</b>. <code>AgeI</code> on the right sits immediately before the EGFP start codon, which makes it the natural 3′ site for an N-terminal fusion.</figcaption>
+  </figure>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Linear diagram of the pEGFP-N1 MCS showing sites from NheI 592 to AgeI 666 and the EGFP start at 679">
+      <line x1="30" y1="86" x2="730" y2="86" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="30" y="76" width="36" height="20" fill="var(--accent)" opacity="0.85" rx="3"/>
+      <text x="48" y="112" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">CMV</text>
+      <rect x="640" y="70" width="90" height="32" fill="var(--egfp)" opacity="0.85" rx="4"/>
+      <text x="685" y="91" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">EGFP</text>
+      <text x="685" y="120" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">ATG 679</text>
+
+      <g font-family="var(--mono)" font-size="9.5" fill="var(--muted)">
+        <g stroke="var(--muted)" stroke-width="1">
+          <line x1="90" y1="70" x2="90" y2="50"/><line x1="150" y1="70" x2="150" y2="36"/>
+          <line x1="205" y1="70" x2="205" y2="50"/><line x1="265" y1="70" x2="265" y2="36"/>
+          <line x1="325" y1="70" x2="325" y2="50"/>
+          <line x1="450" y1="70" x2="450" y2="50"/><line x1="510" y1="70" x2="510" y2="36"/>
+          <line x1="570" y1="70" x2="570" y2="50"/>
+        </g>
+        <text x="90" y="46" text-anchor="middle">NheI</text>
+        <text x="150" y="32" text-anchor="middle">BglII</text>
+        <text x="205" y="46" text-anchor="middle">XhoI</text>
+        <text x="265" y="32" text-anchor="middle">SacI</text>
+        <text x="325" y="46" text-anchor="middle">HindIII</text>
+        <text x="450" y="46" text-anchor="middle">PstI/SalI</text>
+        <text x="510" y="32" text-anchor="middle">KpnI</text>
+        <text x="570" y="46" text-anchor="middle">BamHI</text>
+      </g>
+      <g stroke="var(--insert)" stroke-width="2.2"><line x1="385" y1="70" x2="385" y2="36"/></g>
+      <text x="385" y="30" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--insert)" font-weight="700">EcoRI 629</text>
+      <g stroke="var(--insert)" stroke-width="2.2"><line x1="618" y1="70" x2="618" y2="50"/></g>
+      <text x="618" y="46" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--insert)" font-weight="700">AgeI 666</text>
+      <text x="380" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">Pick these two: both unique, neither cuts GAPDH, and AgeI abuts EGFP</text>
+    </svg>
+    <p class="dcap">Diagram 3 — the sites across the MCS and the pair used here. Positions are the cut sites Benchling reports.</p>
+  </div>
+
+  <h3 class="sub">4-3　Four conditions</h3>
+  <p>A site is only usable if it passes all four. Check them one by one rather than memorising an answer:</p>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Condition</th><th>How to check</th><th>What goes wrong if it fails</th></tr></thead>
+      <tbody>
+        <tr><td>① Unique in the vector</td><td>The Cuts column in the Digests panel must read 1</td><td>The vector is cut into pieces and will not reassemble</td></tr>
+        <tr><td>② Inside the MCS</td><td>The position must fall between the CMV promoter and EGFP</td><td>You cut the promoter or EGFP and the construct is dead</td></tr>
+        <tr><td>③ Absent from the insert</td><td>Run the Digests panel on the GAPDH sequence too</td><td>The PCR product is cut in half</td></tr>
+        <tr><td>④ Two different enzymes</td><td>Pick two enzymes with incompatible sticky ends</td><td>Roughly half the colonies carry the insert backwards</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Candidate</th><th>Cuts in pEGFP-N1</th><th>Sites inside GAPDH CDS</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><code>EcoRI</code></td><td>1 (position 629)</td><td>0</td><td class="ok">✓ use as the 5′ site</td></tr>
+        <tr><td><code>AgeI</code></td><td>1 (position 666)</td><td>0</td><td class="ok">✓ use as the 3′ site</td></tr>
+        <tr><td><code>XhoI</code></td><td>1</td><td>0</td><td class="ok">✓ alternative to EcoRI</td></tr>
+        <tr><td><code>BamHI</code></td><td>1</td><td>0</td><td class="ok">✓ works, but a longer junction</td></tr>
+        <tr><td><code>HindIII</code></td><td>1</td><td><b>1</b></td><td class="no">✗ would cut the insert</td></tr>
+        <tr><td><code>ApaI</code> / <code>SacII</code></td><td>1</td><td><b>1 each</b></td><td class="no">✗ would cut the insert</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <p><strong>Change the backbone and the answer changes with it.</strong>Addgene #11153 (pCMV-GFP) carries the same CMV-EGFP cassette, but moved onto a pCAGEN backbone. The sites are arranged identically, yet their uniqueness is not: <code>BamHI</code> cuts <b>three times</b> there (424, 1897, 2234), and <code>BglII</code>, <code>HindIII</code>, <code>SalI</code> and <code>PstI</code> cut twice each. The combination textbooks give for pEGFP-N1 simply does not transfer.</p>
+  </div>
+  <figure>
+    <img src="26-addgene-single-cutters.jpg" alt="Addgene's Sequence Analyzer enzyme table filtered to single cutters, showing 53 entries">
+    <figcaption><b>The evidence.</b>Addgene's Sequence Analyzer (viewable without signing in) filtered to Single Cutters on #11153: of 136 enzymes only 53 remain, and BamHI is not among them. <b>Always re-run the analysis on the exact sequence in front of you.</b></figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2 class="sec"><span class="num">5</span>Reading frame — the real point of the exercise</h2>
+  <p class="lead">About 15 minutes. When a fusion protein fails, nine times out of ten the frame is wrong or the stop codon was left in.</p>
+
+  <h3 class="sub">5-1　Three rules</h3>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Rule</th><th>What to do</th><th>What goes wrong if you don't</th></tr></thead>
+      <tbody>
+        <tr><td>① Drop the GAPDH stop codon</td><td>End the reverse primer at codon 335, taking the CDS from 1,008 down to <b>1,005 bp</b></td><td>Translation stops at the end of GAPDH and EGFP is never made</td></tr>
+        <tr><td>② Add a Kozak sequence</td><td>Put <code>GCCACC</code> in front of the GAPDH ATG in the forward primer</td><td>Poor translation initiation and low expression</td></tr>
+        <tr><td>③ Make the junction a multiple of three</td><td>Count the bases from the last GAPDH codon to the EGFP ATG; the total must divide by 3</td><td>Frameshift — EGFP is read in the wrong codons and comes out as nonsense</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">5-2　Lay the junction out codon by codon</h3>
+  <p>In pEGFP-N1 there are always seven fixed bases, <code>CGCCACC</code>, between the AgeI site and the EGFP ATG. So:</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 210" role="img" aria-label="Codon alignment diagram for the fusion junction">
+      <text x="8" y="20" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">No filler: 6 + 7 = 13 bp, 13 ÷ 3 leaves 1 → frameshift</text>
+      <g font-family="var(--mono)" font-size="12">
+        <rect x="8" y="30" width="104" height="30" rx="4" fill="var(--insert)" opacity="0.85"/><text x="60" y="50" text-anchor="middle" fill="#fff" font-weight="700">…AAG GAG</text>
+        <rect x="116" y="30" width="72" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="152" y="50" text-anchor="middle" fill="var(--ink)">ACCGGT</text>
+        <rect x="192" y="30" width="80" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="232" y="50" text-anchor="middle" fill="var(--ink)">CGCCACC</text>
+        <rect x="276" y="30" width="96" height="30" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="324" y="50" text-anchor="middle" fill="#fff" font-weight="700">ATG GTG…</text>
+        <text x="390" y="50" fill="var(--bad)" font-weight="700" font-size="13">✗ out of frame</text>
+      </g>
+
+      <text x="8" y="100" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">Add two bases GC: 2 + 6 + 7 = 15 bp, 15 ÷ 3 = 5 → in frame</text>
+      <g font-family="var(--mono)" font-size="12">
+        <rect x="8" y="110" width="104" height="30" rx="4" fill="var(--insert)" opacity="0.85"/><text x="60" y="130" text-anchor="middle" fill="#fff" font-weight="700">…AAG GAG</text>
+        <rect x="116" y="110" width="30" height="30" rx="4" fill="var(--warn)" opacity="0.75"/><text x="131" y="130" text-anchor="middle" fill="#fff" font-weight="700">GC</text>
+        <rect x="150" y="110" width="72" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="186" y="130" text-anchor="middle" fill="var(--ink)">ACCGGT</text>
+        <rect x="226" y="110" width="80" height="30" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.6"/><text x="266" y="130" text-anchor="middle" fill="var(--ink)">CGCCACC</text>
+        <rect x="310" y="110" width="96" height="30" rx="4" fill="var(--egfp)" opacity="0.85"/><text x="358" y="130" text-anchor="middle" fill="#fff" font-weight="700">ATG GTG…</text>
+        <text x="424" y="130" fill="var(--egfp)" font-weight="700" font-size="13">✓ in frame</text>
+      </g>
+
+      <text x="8" y="175" font-size="12.5" font-family="var(--mono)" fill="var(--muted)">Translation</text>
+      <g font-family="var(--mono)" font-size="12.5">
+        <text x="8" y="196" fill="var(--insert)" font-weight="700">… Ser Lys Glu</text>
+        <text x="138" y="196" fill="var(--warn)" font-weight="700">Ala Pro Val Ala Thr</text>
+        <text x="320" y="196" fill="var(--egfp)" font-weight="700">Met Val Ser Lys Gly Glu Glu …</text>
+      </g>
+    </svg>
+    <p class="dcap">Diagram 4 — codon alignment across the junction. Those five residues in the middle (Ala-Pro-Val-Ala-Thr) are the scar left behind by restriction cloning.</p>
+  </div>
+
+  <h3 class="sub">5-3　What the primers look like</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 760 180" role="img" aria-label="Anatomy of the forward and reverse primers">
+      <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">Forward primer (38 nt)</text>
+      <g font-family="var(--mono)" font-size="11.5">
+        <rect x="8" y="30" width="42" height="28" rx="3" fill="var(--muted)" opacity="0.35"/><text x="29" y="49" text-anchor="middle" fill="var(--ink)">GC</text>
+        <rect x="54" y="30" width="80" height="28" rx="3" fill="var(--insert)" opacity="0.8"/><text x="94" y="49" text-anchor="middle" fill="#fff">GAATTC</text>
+        <rect x="138" y="30" width="84" height="28" rx="3" fill="var(--warn)" opacity="0.75"/><text x="180" y="49" text-anchor="middle" fill="#fff">GCCACC</text>
+        <rect x="226" y="30" width="230" height="28" rx="3" fill="var(--accent)" opacity="0.8"/><text x="341" y="49" text-anchor="middle" fill="#fff">ATGGGGAAGGTGAAGGTCGGAGTC</text>
+      </g>
+      <g font-size="10.5" fill="var(--muted)" font-family="var(--body)">
+        <text x="29" y="74" text-anchor="middle">guard bases</text>
+        <text x="94" y="74" text-anchor="middle">EcoRI</text>
+        <text x="180" y="74" text-anchor="middle">Kozak</text>
+        <text x="341" y="74" text-anchor="middle">24 bp annealing to the start of GAPDH</text>
+      </g>
+
+      <text x="8" y="112" font-size="13" font-weight="700" fill="var(--ink)">Reverse primer (35 nt)</text>
+      <g font-family="var(--mono)" font-size="11.5">
+        <rect x="8" y="122" width="48" height="28" rx="3" fill="var(--muted)" opacity="0.35"/><text x="32" y="141" text-anchor="middle" fill="var(--ink)">TGC</text>
+        <rect x="60" y="122" width="76" height="28" rx="3" fill="var(--insert)" opacity="0.8"/><text x="98" y="141" text-anchor="middle" fill="#fff">ACCGGT</text>
+        <rect x="140" y="122" width="34" height="28" rx="3" fill="var(--warn)" opacity="0.75"/><text x="157" y="141" text-anchor="middle" fill="#fff">GC</text>
+        <rect x="178" y="122" width="250" height="28" rx="3" fill="var(--accent)" opacity="0.8"/><text x="303" y="141" text-anchor="middle" fill="#fff">CTCCTTGGAGGCCATGTGGGCCAT</text>
+      </g>
+      <g font-size="10.5" fill="var(--muted)" font-family="var(--body)">
+        <text x="32" y="166" text-anchor="middle">guard bases</text>
+        <text x="98" y="166" text-anchor="middle">AgeI</text>
+        <text x="157" y="166" text-anchor="middle">frame filler</text>
+        <text x="303" y="166" text-anchor="middle">reverse complement of the last 24 bp of GAPDH</text>
+      </g>
+    </svg>
+    <p class="dcap">Diagram 5 — the four segments of each primer. Everything in the reverse primer tail has to be written as the <b>reverse complement</b>, which is where most mistakes happen.</p>
+  </div>
+
+  <p>These primers give a PCR product of <b>1,030 bp</b>: a 14 bp 5′ tail, 1,005 bp of GAPDH, and an 11 bp 3′ tail.</p>
+</section>
+
+<section id="routes">
+  <h2 class="sec"><span class="num">6</span>Two assembly routes</h2>
+  <p class="lead">Benchling's assembly wizard asks you to pick a strategy up front. Both routes reach the same construct, but they differ in what constrains them and what they leave behind. Use the tabs to compare.</p>
+
+  <figure>
+    <img src="16-strategy.jpg" alt="Benchling's Pick Assembly Strategy dialog with three options: Digest and Ligate, Gibson, Golden Gate">
+    <figcaption><b>Both routes start in the same dialog.</b>From <span class="ui">ASSEMBLY</span> → <span class="ui">Assembly wizard</span>, <span class="ui">Pick Assembly Strategy</span> offers Digest and Ligate, Gibson, or Golden Gate.</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="Assembly routes">
+      <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">Route A　Restriction + ligation</button>
+      <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">Route B　Gibson assembly</button>
+    </div>
+
+    <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+      <p class="lead">The classical route. The constraints imposed by the sites, and the compromises they force on the frame, are all visible — which makes it the better one to learn on.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-label="Restriction cloning schematic: the circular vector is double cut and ligated with the insert">
+          <circle cx="90" cy="100" r="52" fill="none" stroke="var(--accent)" stroke-width="11"/>
+          <text x="90" y="175" text-anchor="middle" font-size="12" fill="var(--muted)">pEGFP-N1 4,733 bp</text>
+          <g stroke="var(--bad)" stroke-width="2.5"><line x1="128" y1="70" x2="146" y2="58"/><line x1="140" y1="96" x2="160" y2="96"/></g>
+          <text x="160" y="58" font-size="10.5" font-family="var(--mono)" fill="var(--bad)">EcoRI</text>
+          <text x="164" y="100" font-size="10.5" font-family="var(--mono)" fill="var(--bad)">AgeI</text>
+
+          <text x="215" y="104" font-size="20" fill="var(--muted)">→</text>
+
+          <rect x="248" y="88" width="150" height="22" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <text x="323" y="128" text-anchor="middle" font-size="11.5" fill="var(--muted)">backbone 4,696 bp</text>
+          <rect x="248" y="56" width="42" height="18" rx="3" fill="var(--muted)" opacity="0.3"/>
+          <text x="269" y="48" text-anchor="middle" font-size="10" fill="var(--muted)">37 bp discarded</text>
+
+          <rect x="248" y="150" width="150" height="22" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <text x="323" y="190" text-anchor="middle" font-size="11.5" fill="var(--muted)">insert 1,019 bp</text>
+
+          <text x="420" y="104" font-size="20" fill="var(--muted)">→</text>
+
+          <circle cx="560" cy="100" r="58" fill="none" stroke="var(--accent)" stroke-width="11"/>
+          <path d="M 560 42 A 58 58 0 0 1 612 132" fill="none" stroke="var(--insert)" stroke-width="11"/>
+          <text x="560" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">5,715 bp</text>
+          <text x="560" y="180" text-anchor="middle" font-size="12" fill="var(--muted)">GAPDH-EGFP construct</text>
+        </svg>
+        <p class="dcap">Diagram 6 — after the double digest the backbone and insert carry complementary sticky ends, and T4 ligase closes the circle.</p>
+      </div>
+
+      <h3 class="sub">A-1　Get the PCR product into Benchling</h3>
+      <p>Here the designed PCR product is uploaded as a sequence in its own right. Drop the FASTA file into the <span class="ui">UPLOAD FILES</span> tab.</p>
+      <figure>
+        <img src="15-upload-pcr.jpg" alt="A completed FASTA upload in Benchling showing GAPDH_PCR_product_EcoRI_AgeI_1030bp">
+        <figcaption><b>Uploaded.</b>This creates <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code> as linear DNA. Note the <span class="ui">Auto-annotate</span> button on the same row.</figcaption>
+      </figure>
+
+      <h3 class="sub">A-2　Open the wizard and choose Digest and Ligate</h3>
+      <p><span class="ui">ASSEMBLY</span> at the bottom right of the editor → <span class="ui">Assembly wizard</span> → the first option, <span class="ui">Digest and Ligate</span> → <span class="ui">Start</span>. Two empty slots, <span class="ui">Backbone</span> and <span class="ui">Insert</span>, appear along the bottom.</p>
+      <figure>
+        <img src="17-wizard-bins.jpg" alt="Benchling's assembly panel with empty Backbone and Insert bins along the bottom">
+        <figcaption><b>The assembly panel.</b><span class="ui">SET FRAGMENT</span> on the left prompts you to select a fragment; Backbone and Insert at the bottom are the two slots to fill.</figcaption>
+      </figure>
+
+      <h3 class="sub">A-3　Cut the vector and assign the backbone</h3>
+      <ol class="steps">
+        <li>Open pEGFP-N1 and use <span class="ui">Find enzyme</span> in the Digests panel to select <code>EcoRI</code> and <code>AgeI</code>.</li>
+        <li>Scroll to the bottom of the panel and click <span class="ui">Run digest</span>.</li>
+      </ol>
+      <figure>
+        <img src="18-digest-table.jpg" alt="Benchling's digest result table with two fragments: 630-666 at 37 bp and 667-629 at 4696 bp">
+        <figcaption><b>The digest result.</b>EcoRI cuts at 630 and AgeI at 666, giving two fragments: a <b>37 bp</b> piece and the <b>4,696 bp</b> backbone. Both ends are 5′ overhangs.</figcaption>
+      </figure>
+      <ol class="steps" start="3">
+        <li>Click the <span class="ui">Backbone</span> slot first so it becomes the active, empty slot. <b>Then</b> click the 4,696 bp row in the table, and finish with <span class="ui">Set from Selection</span>.</li>
+      </ol>
+      <div class="note"><p><strong>The order matters.</strong>If the Backbone slot already holds a fragment, clicking a row in the table will not replace it. Make sure the slot is empty and active first. Get this wrong and you end up using the 37 bp piece as the backbone, which builds nothing.</p></div>
+      <figure>
+        <img src="19-backbone-set.jpg" alt="The assembly panel with the backbone set to pEGFP-N1_U55762, 4.7 kb, AgeI and EcoRI">
+        <figcaption><b>Backbone assigned.</b>The bottom left now reads <code>pEGFP-N1_U55762　4.7 kb · AgeI, EcoRI</code>, with <span class="ui">0 ERRORS AND 0 WARNINGS</span> beside it.</figcaption>
+      </figure>
+
+      <h3 class="sub">A-4　Cut the insert and assign it</h3>
+      <p>Click the <span class="ui">Insert</span> slot, open the PCR product sequence, and run the same two-enzyme digest on it.</p>
+      <figure>
+        <img src="20-insert-digest.jpg" alt="Digest result for the PCR product showing three fragments of 3 bp, 1019 bp and 8 bp">
+        <figcaption><b>The insert digest.</b>The 1,030 bp product splits into three: the guard bases at each end (3 bp and 8 bp) fall away, leaving the <b>1,019 bp</b> insert with EcoRI on the left and AgeI on the right.</figcaption>
+      </figure>
+      <figure>
+        <img src="21-both-set.jpg" alt="Both bins filled: backbone 4.7 kb and insert 1.0 kb, with zero errors">
+        <figcaption><b>Both slots filled.</b><code>pEGFP-N1_U55762 4.7 kb</code> and <code>GAPDH_PCR_product… 1.0 kb</code> sit side by side, the preview shows the sticky ends matching, and the panel reports <span class="ui">Looks like everything checks out</span>.</figcaption>
+      </figure>
+
+      <h3 class="sub">A-5　Assemble</h3>
+      <figure>
+        <img src="22-assemble-ready.jpg" alt="The assembly panel showing Overall Assembly, a name field and the blue Assemble button">
+        <figcaption><b>Just before you commit.</b>The <span class="ui">Overall Assembly</span> block on the right holds the name field and the blue <span class="ui">Assemble</span> button. If you cannot see it, widen the browser window or disable any extension that overlays the page.</figcaption>
+      </figure>
+      <figure>
+        <img src="23-construct-5715.jpg" alt="The assembled construct pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI with BASES 5715 in the footer">
+        <figcaption><b>Assembled.</b>A new tab opens with <code>pEGFP-N1_GAPDH-EGFP_EcoRI-AgeI</code> and the footer reads <span class="ui">BASES 5715</span> — matching 4,696 + 1,019 exactly.</figcaption>
+      </figure>
+    </div>
+
+    <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+      <p class="lead">Same destination, no dependence on restriction sites. Coming back to this route after route A is what makes it clear why most labs now reach for Gibson.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 200" role="img" aria-label="Gibson assembly schematic: two DNA fragments joined through homologous ends">
+          <rect x="30" y="50" width="250" height="24" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <rect x="250" y="50" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <text x="140" y="42" text-anchor="middle" font-size="11.5" fill="var(--muted)">linearised vector</text>
+          <text x="265" y="42" text-anchor="middle" font-size="10" fill="var(--warn)" font-weight="700">overlap</text>
+
+          <rect x="250" y="96" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <rect x="280" y="96" width="230" height="24" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <rect x="480" y="96" width="30" height="24" rx="2" fill="var(--warn)" opacity="0.9"/>
+          <text x="380" y="138" text-anchor="middle" font-size="11.5" fill="var(--muted)">GAPDH CDS with 20–25 bp homology arms at both ends</text>
+
+          <text x="560" y="88" font-size="20" fill="var(--muted)">→</text>
+          <rect x="600" y="62" width="140" height="24" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <rect x="600" y="92" width="140" height="24" rx="4" fill="var(--insert)" opacity="0.88"/>
+          <text x="670" y="140" text-anchor="middle" font-size="11.5" fill="var(--muted)">seamless, no scar</text>
+
+          <text x="30" y="180" font-size="12.5" fill="var(--muted)">The point: you choose the junction sequence, so the linker can be a multiple of three by design</text>
+        </svg>
+        <p class="dcap">Diagram 7 — Gibson joins fragments through homologous ends, so no restriction site is needed anywhere.</p>
+      </div>
+
+      <h3 class="sub">B-1　Choose the Gibson strategy</h3>
+      <p>Enter the same way, through <span class="ui">ASSEMBLY</span> → <span class="ui">Assembly wizard</span>, then pick the second option, <span class="ui">Gibson</span> (described as <i>Homology-based, scarless, single-tube reaction assembly</i>), and click <span class="ui">Start</span>.</p>
+
+      <h3 class="sub">B-2　Design the linker without worrying about sites</h3>
+      <p>With no site constraint, GAPDH can run straight up to the EGFP ATG with nothing but a linker of your choosing in between. The usual flexible linker is:</p>
+      <div class="seq"><span class="tag-i">…AAG GAG</span>　<span style="color:var(--warn);font-weight:700">GGC AGC GGC AGC GGC</span>　<span class="tag-g">ATG GTG AGC AAG…</span>
+　　　　　　　 Gly-Ser-Gly-Ser-Gly
+　　　　　　　 15 bp — already a multiple of three, so the frame takes care of itself</div>
+      <p>Compare that with route A, where the junction is dictated by <code>ACCGGT</code> and <code>CGCCACC</code> and all you can do is add one or two bases to accommodate them. Here the junction is entirely yours.</p>
+
+      <h3 class="sub">B-3　Linearise the vector</h3>
+      <p>Gibson still needs a linear vector. Two ways to get one:</p>
+      <ul class="plain">
+        <li>Cut with any single cutter in the MCS, for example <code>AgeI</code> — the same procedure as A-3</li>
+        <li>Or design a pair of outward-facing primers and PCR the whole vector into a linear molecule</li>
+      </ul>
+
+      <h3 class="sub">B-4　Let Benchling design the homology arms</h3>
+      <ol class="steps">
+        <li>Put the linearised vector in the Backbone slot and the GAPDH CDS in the Insert slot, in the same order as route A.</li>
+        <li>Benchling generates a 20–25 bp homology arm at each junction and lists the corresponding primers.</li>
+        <li>Check what it produced: Tm around 60 °C, no excessive GC in the overlap, no obvious secondary structure.</li>
+        <li>Click <span class="ui">Assemble</span> and name it <code>pEGFP-N1_GAPDH-EGFP_Gibson</code>.</li>
+      </ol>
+
+      <div class="note"><p><strong>There are no step-by-step screenshots for this route.</strong>Gibson runs through the same assembly wizard as route A, with the same fields and the same workflow, so B-1 to B-4 follow directly from what you have already seen.</p></div>
+
+      <h3 class="sub">Something to think about</h3>
+      <div class="card">
+        <p style="margin:0;font-size:15.5px">Route A leaves five amino acids you never asked for — Ala-Pro-Val-Ala-Thr — between GAPDH and EGFP. Would that scar affect how the fusion protein folds, or GAPDH's own enzymatic activity? If your experiment is about function rather than localisation, which route would you choose?</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">The two routes side by side</h3>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Criterion</th><th>Route A　Restriction + ligation</th><th>Route B　Gibson</th></tr></thead>
+      <tbody>
+        <tr><td>Site constraints</td><td>Yes — all four conditions must hold</td><td>None</td></tr>
+        <tr><td>Scar at the junction</td><td>Yes — the site is translated into extra residues</td><td>None — you define the linker</td></tr>
+        <tr><td>Frame control</td><td>Harder — you pad bases to fit the site</td><td>Easy — make the linker a multiple of three</td></tr>
+        <tr><td>Primers</td><td>Short; just add tails</td><td>Long, with homology arms; more expensive to synthesise</td></tr>
+        <tr><td>Fragments per reaction</td><td>Usually one</td><td>Several at once</td></tr>
+        <tr><td>Main failure modes</td><td>Incomplete digestion, self-ligation, reverse insertion</td><td>Poor overlap design, non-specific PCR products</td></tr>
+        <tr><td>What it teaches</td><td>Frame, directionality, site uniqueness</td><td>Modular assembly and linker design</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 class="sec"><span class="num">7</span>Verification and the final map</h2>
+  <p class="lead">Finishing the assembly does not mean it is right. This is how to prove the construct to yourself.</p>
+
+  <h3 class="sub">7-1　Verify the junction by searching for it</h3>
+  <p>Click the magnifier on the construct and search for a stretch that spans the junction. If the design is correct it should hit <b>exactly once</b>, right where EGFP begins.</p>
+  <div class="seq">Search string:  <span class="tag-i">AAGGAG</span><span style="color:var(--warn);font-weight:700">GC</span><span class="tag-v">ACCGGTCGCCACC</span><span class="tag-g">ATGGTGAGCAAG</span>
+                <span class="tag-i">GAPDH end</span>  <span style="color:var(--warn)">filler</span>  <span class="tag-v">AgeI + Kozak</span>   <span class="tag-g">EGFP start</span></div>
+  <figure>
+    <img src="24-fusion-verified.jpg" alt="Searching the construct for the fusion junction: one hit, immediately before the egfp CDS annotation">
+    <figcaption><b>Verified.</b>One hit, and the highlighted stretch runs straight into the start of the <code>egfp CDS</code> annotation. The last GAPDH codon and the EGFP ATG are in the same frame.</figcaption>
+  </figure>
+
+  <h3 class="sub">7-2　Other checks worth doing</h3>
+  <ul class="plain">
+    <li>Open the amino acid track, <span class="ui">Translate</span> from the GAPDH ATG, and confirm the reading runs all the way to the EGFP C-terminus with no stop codon in between</li>
+    <li>Run <span class="ui">Find ORFs</span>. A correct construct shows one ORF of about <b>1,725 bp</b> (1,005 + 15 + 705), not two short ones</li>
+    <li>Check that the total length equals backbone plus insert — here 4,696 + 1,019 = 5,715</li>
+  </ul>
+
+  <h3 class="sub">7-3　The final map</h3>
+  <figure>
+    <img src="25-final-map.jpg" alt="Benchling's final circular plasmid map, 5715 bp">
+    <figcaption><b>Benchling's Plasmid view.</b>Switch to the <span class="ui">PLASMID</span> tab to see the circle. The NCBI-sourced record is lightly annotated, so use <span class="ui">Create Annotation</span> to add the CMV promoter, GAPDH CDS and anything else you want shown.</figcaption>
+  </figure>
+
+  <p>The diagram below is drawn to the real coordinates, so you can hold it up against Benchling's output:</p>
+  <div id="mapbox"></div>
+
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Element</th><th>Position in the construct</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag-v">CMV promoter</span></td><td>1 – 589</td><td>589 bp</td></tr>
+        <tr><td>EcoRI junction</td><td>629 – 634</td><td>6 bp</td></tr>
+        <tr><td>Kozak</td><td>635 – 640</td><td>6 bp</td></tr>
+        <tr><td><span class="tag-i">GAPDH CDS (no stop)</span></td><td>641 – 1,645</td><td>1,005 bp (335 aa)</td></tr>
+        <tr><td>Linker + AgeI + Kozak</td><td>1,646 – 1,660</td><td>15 bp (5 aa)</td></tr>
+        <tr><td><span class="tag-g">EGFP CDS</span></td><td>1,661 – 2,380</td><td>720 bp (239 aa + stop)</td></tr>
+        <tr><td>Backbone (SV40 polyA, NeoR/KanR, pUC ori …)</td><td>2,381 – 5,715</td><td>3,335 bp</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">Coordinates derive from Benchling's digest output (EcoRI cuts at 630, AgeI at 666) and the GenBank annotation of pEGFP-N1 (egfp CDS 679..1398). For the exact boundaries of the elements inside the backbone, go by Benchling's own annotation.</p>
+
+  <h3 class="sub">7-4　Export</h3>
+  <ol class="steps">
+    <li>On the construct, click <span class="ui">⋯</span> at the top right → <span class="ui">Export</span> and save the map as <span class="ui">PNG</span> or <span class="ui">SVG</span>.</li>
+    <li>Export a <span class="ui">GenBank (.gb)</span> file as well — that is the version other software can verify.</li>
+    <li><span class="ui">Create PDF</span> in the toolbar produces a report containing the sequence and its annotations.</li>
+  </ol>
+</section>
+
+<section id="trouble">
+  <h2 class="sec"><span class="num">◆</span>Troubleshooting</h2>
+  <div class="scroller">
+    <table class="dt">
+      <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>The Backbone slot reads 37 bp</td><td>You picked the small piece between EcoRI and AgeI instead of the backbone</td><td>Start a fresh assembly, make sure the slot is empty and active, then click the 4,696 bp row in the digest table</td></tr>
+        <tr><td>The <span class="ui">Assemble</span> button is nowhere to be seen</td><td>The window is too narrow and the Overall Assembly block is cut off</td><td>Widen the window, collapse the projects panel, or disable any browser extension that overlays text on the page</td></tr>
+        <tr><td>Find ORFs returns two short ORFs</td><td>The GAPDH stop codon was left in</td><td>Redesign the reverse primer to end at codon 335</td></tr>
+        <tr><td>Translation turns to nonsense past the junction</td><td>Frameshift — the junction is not a multiple of three</td><td>Add one or two bases to the reverse primer tail and recount</td></tr>
+        <tr><td>Digests reports two or more cuts for your enzyme</td><td>That enzyme is not unique in your vector</td><td>Pick another one. Do not copy the answer from a paper or a vendor map</td></tr>
+        <tr><td>Your fragment lengths differ from everyone else's</td><td>The sequence is set to Linear, so fragments crossing the origin are miscounted</td><td>Change it to Circular in METADATA</td></tr>
+        <tr><td>You cannot download a sequence from Addgene</td><td>Addgene requires an account before you can download or copy sequence data</td><td>Use a public GenBank accession instead — pEGFP-N1 is U55762</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec"><span class="num">◆</span>Sources</h2>
+  <ul class="plain" style="font-size:15px">
+    <li>GenBank <code>U55762</code> — Cloning vector pEGFP-N1, complete sequence, 4,733 bp, egfp CDS 679..1398</li>
+    <li>NCBI RefSeq <code>NM_002046.7</code> — Homo sapiens GAPDH mRNA, 1,285 bp, CDS 77..1084, 335 aa</li>
+    <li>Clontech pEGFP-N1 Vector Information (PT3027-5) — MCS 591–671, all MCS sites unique, NotI following the EGFP stop codon</li>
+    <li>Addgene plasmid #11153 (pCMV-GFP, Cepko lab) — pCAGEN backbone carrying the CMV-EGFP cassette from pEGFP-N1; site uniqueness data from its public Sequence Analyzer</li>
+    <li>Cut positions (EcoRI 630, AgeI 666) and fragment lengths (37 / 4,696 / 1,019 bp) are the actual output of Benchling's Digests tool</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- keep the current section when switching language ---------- */
+  var alt=document.getElementById('lang-alt');
+  if(alt){
+    var sync=function(){ alt.setAttribute('href','index.html'+(location.hash||'')); };
+    sync(); window.addEventListener('hashchange',sync);
+  }
+
+  /* ---------- route tabs ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.tablist [role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){
+      var sel=(t.id===id);
+      t.setAttribute('aria-selected', sel?'true':'false');
+      var p=document.getElementById(t.getAttribute('aria-controls'));
+      if(p){ if(sel){p.removeAttribute('hidden');} else {p.setAttribute('hidden','');} }
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ show(t.id); });
+    t.addEventListener('keydown',function(e){
+      var j=null;
+      if(e.key==='ArrowRight') j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){ e.preventDefault(); tabs[j].focus(); show(tabs[j].id); }
+    });
+  });
+
+  /* ---------- final plasmid map ---------- */
+  var box=document.getElementById("mapbox");
+  if(box){
+    var TOTAL=5715;
+    var parts=[
+      {name:"CMV promoter",from:1,to:589,color:"var(--accent)"},
+      {name:"junction + Kozak",from:590,to:640,color:"var(--line)",faint:true},
+      {name:"GAPDH CDS",from:641,to:1645,color:"var(--insert)"},
+      {name:"linker + AgeI",from:1646,to:1660,color:"var(--warn)",faint:true},
+      {name:"EGFP",from:1661,to:2380,color:"var(--egfp)"},
+      {name:"pEGFP-N1 backbone\n(NeoR/KanR, polyA, ori)",from:2381,to:5715,color:"var(--muted)",inner:true}
+    ];
+
+    var SW=700, SH=520, cx=SW/2, cy=SH/2, R=150, W=25;
+    function pt(a,r){ var t=(a-90)*Math.PI/180; return [cx+r*Math.cos(t), cy+r*Math.sin(t)]; }
+    function arc(a0,a1,rO,rI){
+      var lg=(a1-a0)>180?1:0;
+      var p1=pt(a0,rO),p2=pt(a1,rO),p3=pt(a1,rI),p4=pt(a0,rI);
+      return "M"+p1[0].toFixed(2)+","+p1[1].toFixed(2)+
+             "A"+rO+","+rO+" 0 "+lg+" 1 "+p2[0].toFixed(2)+","+p2[1].toFixed(2)+
+             "L"+p3[0].toFixed(2)+","+p3[1].toFixed(2)+
+             "A"+rI+","+rI+" 0 "+lg+" 0 "+p4[0].toFixed(2)+","+p4[1].toFixed(2)+"Z";
+    }
+
+    var svg='<svg viewBox="0 0 '+SW+' '+SH+'" role="img" aria-label="Circular map of the pEGFP-N1_GAPDH-EGFP construct, 5715 bp, comprising CMV promoter, GAPDH CDS, linker, EGFP and backbone">';
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-W/2)+'" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+
+    var labels=[];
+    parts.forEach(function(p){
+      var a0=(p.from-1)/TOTAL*360, a1=p.to/TOTAL*360;
+      svg+='<path d="'+arc(a0,a1,R,R-W)+'" fill="'+p.color+'" opacity="'+(p.faint?0.5:(p.inner?0.4:0.95))+'" stroke="var(--surface)" stroke-width="1.5"/>';
+      if(!p.faint) labels.push({mid:(a0+a1)/2,name:p.name,bp:p.to-p.from+1});
+    });
+
+    labels.forEach(function(L){
+      var pm=pt(L.mid,R+10), pe=pt(L.mid,R+30);
+      var right=(L.mid<180), tx=pe[0]+(right?8:-8);
+      svg+='<line x1="'+pm[0].toFixed(1)+'" y1="'+pm[1].toFixed(1)+'" x2="'+pe[0].toFixed(1)+'" y2="'+pe[1].toFixed(1)+'" stroke="var(--muted)" stroke-width="1"/>';
+      var lines=L.name.split("\n"), sy=pe[1]-(lines.length-1)*7;
+      lines.forEach(function(ln,j){
+        svg+='<text x="'+tx.toFixed(1)+'" y="'+(sy+j*14).toFixed(1)+'" fill="var(--ink)" font-size="12.5" font-weight="500" text-anchor="'+(right?"start":"end")+'">'+ln+'</text>';
+      });
+      svg+='<text x="'+tx.toFixed(1)+'" y="'+(sy+lines.length*14).toFixed(1)+'" fill="var(--muted)" font-size="11" font-family="var(--mono)" text-anchor="'+(right?"start":"end")+'">'+L.bp.toLocaleString()+' bp</text>';
+    });
+
+    svg+='<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700" font-family="var(--display)">pEGFP-N1_GAPDH-EGFP</text>';
+    svg+='<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="var(--muted)" font-size="13" font-family="var(--mono)">5,715 bp</text>';
+    svg+='<text x="'+cx+'" y="'+(cy+36)+'" text-anchor="middle" fill="var(--muted)" font-size="11.5">EcoRI (629) · AgeI (1,648)</text>';
+    svg+='</svg>';
+
+    box.innerHTML=svg+
+      '<div id="maplegend">'+
+      '<span><i style="background:var(--accent)"></i>CMV promoter</span>'+
+      '<span><i style="background:var(--insert)"></i>GAPDH (N-term)</span>'+
+      '<span><i style="background:var(--egfp)"></i>EGFP (C-term)</span>'+
+      '<span><i style="background:var(--muted);opacity:.45"></i>backbone</span>'+
+      '</div>';
+  }
+})();
+</script>
+
+</body>
+</html>
