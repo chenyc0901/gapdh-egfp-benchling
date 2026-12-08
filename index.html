@@ -62,6 +62,43 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .dl span{font-family:var(--mono);font-size:12px;opacity:.85;font-weight:400}
 .dl:hover{filter:brightness(1.1)}
 @media print{.dl{display:none!important}}
+.getpage{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.getpage .dl{margin-top:0}
+.qrcard{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:8px;padding:8px 13px 8px 8px;background:var(--surface)}
+.qrcard .qrimg{background:#fff;padding:4px;border-radius:4px;display:block;flex:none}
+.qrcard svg{display:block;width:56px;height:56px}
+.qrtxt{display:flex;flex-direction:column;line-height:1.42}
+.qrtxt b{font-size:13.5px}
+.qrtxt span{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+
+.warnbox{border-left:4px solid var(--bad);background:var(--surface);padding:15px 19px;margin:20px 0;border-radius:0 8px 8px 0}
+.warnbox strong{color:var(--bad)}
+.warnbox p{margin:0;max-width:64ch}
+.seqbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden}
+.seqbox .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.seqbox .head b{font-size:14.5px}
+.seqbox .head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.seqbox .head a,.seqbox .head button{font-family:var(--body);font-size:12.5px;font-weight:600;text-decoration:none;
+  border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.seqbox .head a:hover,.seqbox .head button:hover{background:var(--accent);color:#fff}
+.seqbox pre{margin:0;padding:14px 15px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.95;white-space:pre}
+.seqbox .ln{color:var(--muted);user-select:none}
+.s-g{color:var(--muted)}
+.s-e{color:var(--insert);font-weight:700}
+.s-k{color:var(--warn);font-weight:700}
+.s-i{color:var(--ink)}
+.s-f{background:rgba(138,91,0,.22);color:var(--warn);font-weight:700}
+.s-a{color:var(--insert);font-weight:700}
+.seqkey{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 15px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:var(--surface2)}
+.seqkey span{display:inline-flex;align-items:center;gap:6px}
+.seqkey i{width:11px;height:11px;border-radius:3px;flex:none}
+.primtab{width:100%;font-size:13px;border-collapse:collapse}
+.primtab td,.primtab th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.primtab th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.primtab tr:last-child td{border-bottom:none}
+.primtab code{word-break:break-all}
+@media print{.seqbox .head button{display:none}}
+
 </style>
 
 <div class="wrap">
@@ -81,7 +118,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     <div><dt>載體</dt><dd>pEGFP-N1（公開序列）</dd></div>
     <div><dt>最終產物</dt><dd>5,715 bp</dd></div>
   </dl>
-  <a class="dl" href="GAPDH-EGFP-Benchling-handout-zh.pdf" download>下載 PDF 講義 <span>26 頁 · A4</span></a>
+  <div class="getpage">
+    <a class="dl" href="GAPDH-EGFP-Benchling-handout-zh.pdf" download>下載 PDF 講義 <span>26 頁 · A4</span></a>
+    <div class="qrcard">
+      <span class="qrimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#111" d="M4 4.5h7m4 0h2m3 0h1m2 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h3m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m2 0h3m4 0h1m6 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h5m3 0h2m1 0h2m2 0h1m1 0h1m6 0h5m-30 1h5m1 0h1m1 0h1m2 0h2m3 0h4m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h4m2 0h1m2 0h9m2 0h3m1 0h1m3 0h1m1 0h2m-30 1h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h6m1 0h1m4 0h3m-31 1h2m4 0h4m1 0h2m1 0h1m1 0h1m5 0h3m3 0h2m1 0h1m-32 1h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m4 0h2m-30 1h1m1 0h3m3 0h1m3 0h2m1 0h1m2 0h1m2 0h5m1 0h2m-31 1h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h1m1 0h1m1 0h2m3 0h1m-30 1h2m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m5 0h3m1 0h2m3 0h1m-31 1h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h2m1 0h1m2 0h8m1 0h2m1 0h1m2 0h1m3 0h4m1 0h2m-31 1h1m1 0h1m1 0h1m5 0h1m2 0h2m3 0h4m2 0h1m1 0h4m-31 1h2m1 0h1m1 0h2m2 0h1m1 0h1m6 0h2m2 0h1m1 0h2m1 0h3m-30 1h1m2 0h2m2 0h7m1 0h2m6 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m5 0h1m5 0h2m6 0h4m-32 1h1m3 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h4m2 0h2m2 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h1m4 0h5m-21 1h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h2m2 0h3m2 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h1m5 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h1m2 0h2m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h6m1 0h2m4 0h2m1 0h2m-31 1h1m5 0h1m3 0h2m1 0h3m2 0h4m6 0h3m-31 1h7m1 0h8m1 0h2m1 0h1m2 0h2m1 0h2m3 0h1"/></g></svg></span>
+      <div class="qrtxt"><b>掃描開啟這一頁</b><span>chenyc0901.github.io/gapdh-egfp-benchling</span></div>
+    </div>
+  </div>
 </header>
 </div>
 
@@ -96,6 +139,7 @@ nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
     <li><a href="#goal">成果</a></li>
     <li><a href="#concept">原理</a></li>
     <li><a href="#s1">1 建專案</a></li>
+    <li><a href="#ui">介面</a></li>
     <li><a href="#s2">2 找 GAPDH</a></li>
     <li><a href="#s3">3 匯入載體</a></li>
     <li><a href="#s4">4 選切位</a></li>
@@ -237,6 +281,118 @@ table.dt tr:last-child td{border-bottom:none}
   </figure>
 </section>
 
+<section id="ui">
+  <h2 class="sec"><span class="num">◆</span>認識 Benchling 的介面</h2>
+  <p class="lead">進到編輯器之後，畫面固定分成五塊。先認得這五塊，後面每一步要點哪裡就不用猜。</p>
+  <figure>
+    <img src="27-interface.jpg" alt="Benchling 編輯器版面示意圖：最左導覽列、專案面板、序列編輯器、右側面板、右側工具列、底部狀態列">
+    <figcaption><b>編輯器的全貌。</b>這張圖裡五個區塊同時出現，後面所有步驟都在這個版面上進行。</figcaption>
+  </figure>
+  <div class="diagram">
+    <svg viewBox="0 0 760 260" role="img" aria-label="Benchling 編輯器版面示意圖：最左導覽列、專案面板、序列編輯器、右側面板、右側工具列、底部狀態列">
+      <rect x="6" y="30" width="34" height="212" rx="5" fill="var(--accent)" opacity="0.88"/>
+      <text x="23" y="140" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700" transform="rotate(-90 23 140)">導覽列</text>
+      <rect x="46" y="30" width="150" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="121" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">專案面板</text>
+      <g fill="var(--line)">
+        <rect x="58" y="62" width="126" height="13" rx="3"/><rect x="58" y="82" width="126" height="13" rx="3"/>
+        <rect x="58" y="102" width="126" height="13" rx="3"/><rect x="58" y="122" width="126" height="13" rx="3"/>
+      </g>
+      <rect x="202" y="30" width="316" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
+      <rect x="202" y="30" width="316" height="22" rx="5" fill="var(--surface2)"/>
+      <text x="360" y="45" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-weight="700">檢視分頁</text>
+      <text x="360" y="70" text-anchor="middle" font-size="10.5" fill="var(--muted)">工具列</text>
+      <g stroke="var(--muted)" stroke-width="1.1" opacity=".55">
+        <line x1="216" y1="92" x2="504" y2="92"/><line x1="216" y1="104" x2="504" y2="104"/>
+      </g>
+      <rect x="216" y="118" width="190" height="11" rx="3" fill="var(--egfp)" opacity=".6"/>
+      <rect x="216" y="134" width="288" height="11" rx="3" fill="var(--accent)" opacity=".45"/>
+      <text x="360" y="176" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">序列編輯器</text>
+      <rect x="524" y="30" width="186" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="617" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">右側面板</text>
+      <text x="617" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">跟著工具列切換</text>
+      <rect x="716" y="30" width="38" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
+      <g fill="var(--muted)"><circle cx="735" cy="52" r="5"/><circle cx="735" cy="78" r="5"/><circle cx="735" cy="104" r="5"/>
+         <circle cx="735" cy="130" r="5"/><circle cx="735" cy="156" r="5"/><circle cx="735" cy="182" r="5"/></g>
+      <text x="735" y="222" text-anchor="middle" font-size="10" fill="var(--ink)" font-weight="700" transform="rotate(-90 735 222)">工具列</text>
+      <rect x="6" y="246" width="748" height="12" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="380" y="256" text-anchor="middle" font-size="9.5" fill="var(--muted)">底部狀態列</text>
+      <g font-size="10" font-family="var(--mono)" fill="var(--accent)" font-weight="700">
+        <text x="23" y="22" text-anchor="middle">1</text><text x="121" y="22" text-anchor="middle">2</text>
+        <text x="360" y="22" text-anchor="middle">3</text><text x="617" y="22" text-anchor="middle">4</text>
+        <text x="735" y="22" text-anchor="middle">5</text>
+      </g>
+    </svg>
+    <p class="dcap">示意圖 A — 五個區塊的位置。編號對應下表。</p>
+  </div>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>1</b></td><td>最左導覽列</td><td>Home、Projects、Search、Create、Registries、Model Hub、External data、通知。跨整個 Benchling，不只序列編輯。</td></tr>
+        <tr><td><b>2</b></td><td>專案面板</td><td>你的所有 project 與裡面的序列。按右上角 <span class="ui">+</span> 新增資料，按 <span class="ui">&gt;</span> 可收合整個面板。</td></tr>
+        <tr><td><b>3</b></td><td>序列編輯器</td><td>主要工作區。上方是檢視分頁與工具列，下方是序列本身與註解軌道。</td></tr>
+        <tr><td><b>4</b></td><td>右側面板</td><td>顯示右側工具列選中的工具內容，例如摘要結果、primer 清單。</td></tr>
+        <tr><td><b>5</b></td><td>右側工具列</td><td>六個圖示，切換右側面板要顯示什麼。</td></tr>
+        <tr><td><b>6</b></td><td>底部狀態列</td><td>左邊 <span class="ui">BASES</span> 是序列長度；右邊 <span class="ui">ASSEMBLY</span> 開組裝精靈、<span class="ui">SPLIT WORKSPACE</span> 把工作區分成兩欄。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">序列編輯器的檢視分頁</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><span class="ui">SEQUENCE MAP</span></td><td>序列本身，附註解、酶切位與胺基酸軌道。預設檢視。</td></tr>
+        <tr><td><span class="ui">LINEAR MAP</span></td><td>把整條序列壓成一條線，看整體佈局用。</td></tr>
+        <tr><td><span class="ui">PLASMID</span></td><td>環狀圖。只有設成 circular 的序列才會出現這個分頁。</td></tr>
+        <tr><td><span class="ui">DESCRIPTION</span></td><td>自由文字說明。</td></tr>
+        <tr><td><span class="ui">METADATA</span></td><td>名稱、長度、<b>環狀／線性</b>、資料夾等。改 topology 就在這裡。</td></tr>
+        <tr><td><span class="ui">ENTITY MAP</span></td><td>這條序列與其他項目的關聯圖。</td></tr>
+        <tr><td><span class="ui">RELEVANT ITEMS</span></td><td>引用到這條序列的其他檔案。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">編輯器工具列</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><span class="ui">− ● +</span></td><td>縮放序列顯示比例。</td></tr>
+        <tr><td><span class="ui">Create</span></td><td><b>要先選取鹼基才會亮</b>。可以把選取範圍建立成 annotation、primer 或轉譯。</td></tr>
+        <tr><td><span class="ui">Analyze</span></td><td>對選取範圍做分析。</td></tr>
+        <tr><td><span class="ui">Copy</span></td><td>複製選取的序列。</td></tr>
+        <tr><td><span class="ui">Create PDF</span></td><td>把序列與註解輸出成 PDF。</td></tr>
+        <tr><td><span class="ui">⚙ Visibility options</span></td><td>控制地圖上要顯示哪些軌道。</td></tr>
+        <tr><td><span class="ui">🔍</span></td><td>搜尋鹼基、註解、轉譯與 primer。驗證接點就是用它。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">右側工具列的六個圖示</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td style="font-size:17px">🔖</td><td><b>Features</b></td><td>序列上所有註解的清單。</td></tr>
+        <tr><td style="font-size:17px">✂</td><td><b>Digests</b></td><td>限制酶分析與摘要。步驟 4 與路線 A 都靠它。</td></tr>
+        <tr><td style="font-size:17px">⇄</td><td><b>Primers</b></td><td>primer 清單與設計入口。見 5-5。</td></tr>
+        <tr><td style="font-size:17px">🕐</td><td><b>Version history</b></td><td>每一次修改的版本紀錄，可以還原。</td></tr>
+        <tr><td style="font-size:17px">☰</td><td><b>Sequence Alignments</b></td><td>序列比對，定序結果回來後對照用。</td></tr>
+        <tr><td style="font-size:17px">ⓘ</td><td><b>Sequence Info</b></td><td>名稱、tags、建立者等基本資料。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="28-rail-features.jpg" alt="Tooltip showing Features on the bookmark icon">
+    <figcaption><b>圖示名稱會在滑鼠停留時出現。</b>最上面的書籤是 <code>Features</code>。</figcaption>
+  </figure>
+  <figure>
+    <img src="29-rail-primers.jpg" alt="Tooltip showing Primers on the arrows icon">
+    <figcaption><b>⇄ 是 <code>Primers</code>，不是對位工具。</b>這是 primer 設計的入口。</figcaption>
+  </figure>
+  <div class="note"><p><strong>注意：</strong>如果你的瀏覽器裝了翻譯外掛，可能會在這排圖示中間多出一個彩色圓鈕——那是外掛，不是 Benchling 的功能。做截圖或投影時建議先停用，它也會把介面上的英文蓋掉。</p></div>
+</section>
+
 <section id="s2">
   <h2 class="sec"><span class="num">2</span>找到並匯入 GAPDH 序列</h2>
   <p class="lead">約 15 分鐘。先弄清楚序列從哪裡來，再把它匯進 Benchling。</p>
@@ -252,6 +408,8 @@ table.dt tr:last-child td{border-bottom:none}
     <h4 style="font-size:16px;margin-bottom:8px">自己驗算一次</h4>
     <p style="margin:0;font-size:15.5px">CDS 長度 = 1084 − 77 + 1 = <b>1,008 bp</b>。蛋白質 335 個胺基酸 × 3 = 1,005，再加 3 bp 的 stop codon = 1,008。兩邊對得起來，才代表你抓對了範圍。這個 1,005 / 1,008 的差別就是後面 reading frame 的關鍵。</p>
   </div>
+
+  <div class="warnbox"><p><strong>GAPDH 的 CDS 自帶 stop codon，之後一定要拿掉。</strong>NCBI 標的 <code>CDS 77..1084</code> 是 1,008 bp，最後 3 bp 是終止密碼子 <code>TAA</code>。如果把這 1,008 bp 原封不動接到 EGFP 前面，轉譯會在 GAPDH 的最後一個胺基酸之後立刻停下來，<b>EGFP 根本不會被做出來，細胞也不會發光</b>。設計 reverse primer 時要停在第 335 個 codon，讓插入片段是 <b>1,005 bp</b>。</p></div>
 
   <h3 class="sub">2-2　用 Benchling 直接從 NCBI 匯入</h3>
   <p>不需要手動下載檔案。Benchling 可以直接用 accession 抓序列。</p>
@@ -398,6 +556,8 @@ table.dt tr:last-child td{border-bottom:none}
   <h2 class="sec"><span class="num">5</span>Reading frame：這堂課真正要學會的事</h2>
   <p class="lead">約 15 分鐘。融合蛋白做失敗，九成是 frame 錯了或 stop codon 沒拿掉。</p>
 
+  <div class="warnbox"><p><strong>先確認一件事：stop codon 拿掉了嗎？</strong>這是融合蛋白做失敗最常見的原因，而且在 Benchling 的地圖上看起來完全正常——要到 <span class="ui">Find ORFs</span> 跑出兩個短 ORF、或是轉譯軌道在接點前就斷掉，才會發現。下面三條規則裡，第 ① 條就是在處理這件事。</p></div>
+
   <h3 class="sub">5-1　三條規則</h3>
   <div class="scroller">
     <table class="dt">
@@ -479,6 +639,110 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <p>照這組 primer 做出來的 PCR 產物是 <b>1,030 bp</b>：14 bp 的 5′ tail ＋ 1,005 bp 的 GAPDH ＋ 11 bp 的 3′ tail。</p>
+  <h3 class="sub">5-4　完整的 PCR 產物序列</h3>
+  <p>下面是照 5-3 的 primer 做出來的 1,030 bp 產物，已經去掉 stop codon、補好 Kozak 與補框鹼基。可以直接複製，或下載 FASTA 檔上傳到 Benchling，不必自己拼。</p>
+  <div class="seqbox">
+    <div class="head">
+      <b>GAPDH_PCR_product_EcoRI_AgeI_1030bp</b>
+      <div class="acts">
+        <button type="button" id="copyseq" data-copy="複製序列" data-done="已複製">複製序列</button>
+        <a href="GAPDH_PCR_product_EcoRI_AgeI_1030bp.fasta" download>下載 FASTA</a>
+      </div>
+    </div>
+    <pre id="pcrseq"><span class="ln">   1</span> <span class="s-g">GC</span><span class="s-e">GAATTC</span><span class="s-k">GCCACC</span><span class="s-i">ATGGGGAAGGTGAAGGTCGGAGTCAACGGATTTGGTCGTATTGGGC</span>
+<span class="ln">  61</span> <span class="s-i">GCCTGGTCACCAGGGCTGCTTTTAACTCTGGTAAAGTGGATATTGTTGCCATCAATGACC</span>
+<span class="ln"> 121</span> <span class="s-i">CCTTCATTGACCTCAACTACATGGTTTACATGTTCCAATATGATTCCACCCATGGCAAAT</span>
+<span class="ln"> 181</span> <span class="s-i">TCCATGGCACCGTCAAGGCTGAGAACGGGAAGCTTGTCATCAATGGAAATCCCATCACCA</span>
+<span class="ln"> 241</span> <span class="s-i">TCTTCCAGGAGCGAGATCCCTCCAAAATCAAGTGGGGCGATGCTGGCGCTGAGTACGTCG</span>
+<span class="ln"> 301</span> <span class="s-i">TGGAGTCCACTGGCGTCTTCACCACCATGGAGAAGGCTGGGGCTCATTTGCAGGGGGGAG</span>
+<span class="ln"> 361</span> <span class="s-i">CCAAAAGGGTCATCATCTCTGCCCCCTCTGCTGATGCCCCCATGTTCGTCATGGGTGTGA</span>
+<span class="ln"> 421</span> <span class="s-i">ACCATGAGAAGTATGACAACAGCCTCAAGATCATCAGCAATGCCTCCTGCACCACCAACT</span>
+<span class="ln"> 481</span> <span class="s-i">GCTTAGCACCCCTGGCCAAGGTCATCCATGACAACTTTGGTATCGTGGAAGGACTCATGA</span>
+<span class="ln"> 541</span> <span class="s-i">CCACAGTCCATGCCATCACTGCCACCCAGAAGACTGTGGATGGCCCCTCCGGGAAACTGT</span>
+<span class="ln"> 601</span> <span class="s-i">GGCGTGATGGCCGCGGGGCTCTCCAGAACATCATCCCTGCCTCTACTGGCGCTGCCAAGG</span>
+<span class="ln"> 661</span> <span class="s-i">CTGTGGGCAAGGTCATCCCTGAGCTGAACGGGAAGCTCACTGGCATGGCCTTCCGTGTCC</span>
+<span class="ln"> 721</span> <span class="s-i">CCACTGCCAACGTGTCAGTGGTGGACCTGACCTGCCGTCTAGAAAAACCTGCCAAATATG</span>
+<span class="ln"> 781</span> <span class="s-i">ATGACATCAAGAAGGTGGTGAAGCAGGCGTCGGAGGGCCCCCTCAAGGGCATCCTGGGCT</span>
+<span class="ln"> 841</span> <span class="s-i">ACACTGAGCACCAGGTGGTCTCCTCTGACTTCAACAGCGACACCCACTCCTCCACCTTTG</span>
+<span class="ln"> 901</span> <span class="s-i">ACGCTGGGGCTGGCATTGCCCTCAACGACCACTTTGTCAAGCTCATTTCCTGGTATGACA</span>
+<span class="ln"> 961</span> <span class="s-i">ACGAATTTGGCTACAGCAACAGGGTGGTGGACCTCATGGCCCACATGGCCTCCAAGGAG</span><span class="s-f">G</span>
+<span class="ln">1021</span> <span class="s-f">C</span><span class="s-a">ACCGGT</span><span class="s-g">GCA</span></pre>
+    <div class="seqkey">
+      <span><i style="background:var(--muted)"></i>保護鹼基</span>
+      <span><i style="background:var(--insert)"></i>EcoRI / AgeI</span>
+      <span><i style="background:var(--warn)"></i>Kozak</span>
+      <span><i style="background:var(--ink)"></i>GAPDH CDS（335 aa，無 stop）</span>
+      <span><i style="background:var(--warn);opacity:.45"></i>補框 GC</span>
+    </div>
+  </div>
+  <h4 style="font-size:15px;margin:20px 0 6px">對應的 primer</h4>
+  <div class="scroller">
+    <table class="primtab">
+      <thead><tr><th>Primer</th><th>5′ → 3′</th><th>nt</th></tr></thead>
+      <tbody>
+        <tr><td><b>Forward</b><br><span style="color:var(--muted);font-size:12px">保護鹼基 GC ＋ EcoRI ＋ Kozak ＋ GAPDH 前 24 bp</span></td><td><code>GCGAATTCGCCACCATGGGGAAGGTGAAGGTCGGAGTC</code></td><td>38</td></tr>
+        <tr><td><b>Reverse</b><br><span style="color:var(--muted);font-size:12px">GAPDH 末端 24 bp 的反向互補 ＋ 補框 GC ＋ AgeI ＋ 保護鹼基</span></td><td><code>TGCACCGGTGCCTCCTTGGAGGCCATGTGGGCCAT</code></td><td>35</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">另外也可以只下載不含 stop codon 的 GAPDH CDS： <a href="hGAPDH_CDS_1005bp_no_stop.fasta" download>hGAPDH_CDS_1005bp_no_stop.fasta</a></p>
+  <h3 class="sub">5-5　用 Benchling 設計 primer</h3>
+  <p>前面的 primer 是手算出來的。Benchling 內建 primer 設計工具，可以把黏合區交給它算，你只要負責接上 tail。</p>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">開啟 primer 面板</h4>
+  <p>點右側工具列的 <b>⇄ Primers</b>。新序列會顯示 <i>No primers attached to sequence</i>，下面兩個按鈕：<span class="ui">Create primers</span> 與 <span class="ui">Attach existing</span>。</p>
+  <figure>
+    <img src="30-primers-panel.jpg" alt="Benchling Primers panel with Create primers and Attach existing">
+    <figcaption><b>Primers 面板。</b>分 <span class="ui">PRIMERS</span> 與 <span class="ui">PAIRS</span> 兩個分頁。</figcaption>
+  </figure>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">兩種設計方式</h4>
+  <figure>
+    <img src="31-primer-menu.jpg" alt="Create primers menu showing Manual and Wizard">
+    <figcaption><b>Create primers 的兩個選項。</b><span class="ui">Manual</span> 是自己輸入序列，<span class="ui">Wizard</span> 讓程式幫你算。</figcaption>
+  </figure>
+  <ul class="plain">
+    <li><b>Manual</b>　自己把 primer 序列貼進去。<b>cloning 用的 primer 要走這條</b>，因為酶切位、保護鹼基與 Kozak 都得自己加。</li>
+    <li><b>Wizard</b>　由 <b>Primer3</b> 計算（面板下方有註明）。適合 qPCR、定序，或先算出黏合區再自己接 tail。</li>
+  </ul>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">Wizard 的設定</h4>
+  <p>四個主要欄位：</p>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Task</b></td><td><code>PCR</code>、<code>qPCR (Hybridization Probe)</code>、<code>qPCR (Intercalating Dyes)</code>、<code>Sequencing</code>。做 cloning 選 PCR。</td></tr>
+        <tr><td><b>Region</b></td><td>要擴增的範圍。選 PCR 時欄位叫 <code>Target</code>，填起訖位置；也可以先在序列上選取再按 <span class="ui">Use selection</span>。</td></tr>
+        <tr><td><b>Amplicon Size</b></td><td>產物長度的 Min / Opt / Max。<b>一定要大於 Target 的長度</b>，否則算不出來。</td></tr>
+        <tr><td><b>其他</b></td><td><span class="ui">Primer</span>、<span class="ui">Result Generation</span>、<span class="ui">Partial Design</span>、<span class="ui">Design Across Junctions</span>、<span class="ui">Force Location</span> 可展開細調，預設值通常夠用。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="32-primer-wizard.jpg" alt="The Benchling primer wizard with task, region and amplicon settings">
+    <figcaption><b>實際設定。</b>Task 選 <code>PCR</code>，Target 填 GAPDH CDS 的 <code>77</code> 到 <code>1084</code>，Amplicon 設 1010 / 1050 / 1200——因為 target 本身就有 1,008 bp，產物一定要比它長。</figcaption>
+  </figure>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">結果怎麼看</h4>
+  <figure>
+    <img src="33-primer3-results.jpg" alt="Primer3 results table with penalty, GC content, Tm, location, length and product size">
+    <figcaption><b>PRIMER3 RESULTS。</b>每一組 pair 一個 Penalty（越小越好），FWD 與 REV 各一列。</figcaption>
+  </figure>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Penalty</b></td><td>Primer3 給的綜合評分，越小越理想，預設由小到大排序。</td></tr>
+        <tr><td><b>% GC / T<sub>m</sub>°C</b></td><td>GC 含量與熔點。一對 primer 的 Tm 要接近，差太多會有一端黏不上。</td></tr>
+        <tr><td><b>Location</b></td><td>在模板上的位置。</td></tr>
+        <tr><td><b>Length</b></td><td>primer 長度。</td></tr>
+        <tr><td><b>Product BP</b></td><td>這對 primer 做出來的產物長度。</td></tr>
+        <tr><td><b>Primer</b></td><td>序列本身。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>勾選想要的那幾組後按 <span class="ui">Save Selected Primers</span> 存進序列，或 <span class="ui">Export as CSV</span> 匯出下單用。</p>
+  <div class="warnbox"><p><strong>Wizard 不會幫你加 tail。</strong>它算出來的是「能黏在模板上」的那一段，不含酶切位、保護鹼基與 Kozak。做 cloning 時，把 Wizard 算出的黏合區接上 <a href="#s5">5-3</a> 的 tail，或直接用 <span class="ui">Manual</span> 輸入完整序列。本課用的那對 primer 已經列在 5-4，可以直接用。</p></div>
+
 </section>
 
 <section id="routes">
@@ -528,7 +792,7 @@ table.dt tr:last-child td{border-bottom:none}
       </div>
 
       <h3 class="sub">A-1　把 PCR 產物放進 Benchling</h3>
-      <p>這裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。</p>
+      <p>這裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。 序列與 FASTA 檔見 <a href="#s5">5-4</a>，不用自己拼。</p>
       <figure>
         <img src="15-upload-pcr.jpg" alt="Benchling 上傳 FASTA 檔完成，顯示 GAPDH_PCR_product_EcoRI_AgeI_1030bp">
         <figcaption><b>上傳完成。</b>建立出 <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code>，型態是 linear DNA。注意這一列也有 <span class="ui">Auto-annotate</span> 按鈕可以自動標註。</figcaption>
@@ -768,6 +1032,27 @@ table.dt tr:last-child td{border-bottom:none}
   if(alt){
     var sync=function(){ alt.setAttribute('href','en.html'+(location.hash||'')); };
     sync(); window.addEventListener('hashchange',sync);
+  }
+
+
+  /* ---------- copy the PCR product sequence ---------- */
+  var cb=document.getElementById('copyseq'), pre=document.getElementById('pcrseq');
+  if(cb&&pre){
+    cb.addEventListener('click',function(){
+      var txt=pre.textContent.replace(/^\s*\d+\s/gm,'').replace(/\s+/g,'');
+      var done=function(){ var o=cb.textContent; cb.textContent=cb.dataset.done;
+                           setTimeout(function(){cb.textContent=cb.dataset.copy;},1600); };
+      try{
+        navigator.clipboard.writeText(txt).then(done,function(){fallback(txt,done);});
+      }catch(e){ fallback(txt,done); }
+    });
+    function fallback(txt,done){
+      try{
+        var ta=document.createElement('textarea'); ta.value=txt;
+        ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){}
+    }
   }
 
   /* ---------- 路線分頁 ---------- */

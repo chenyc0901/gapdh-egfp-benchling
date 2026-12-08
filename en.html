@@ -62,6 +62,43 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .dl span{font-family:var(--mono);font-size:12px;opacity:.85;font-weight:400}
 .dl:hover{filter:brightness(1.1)}
 @media print{.dl{display:none!important}}
+.getpage{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.getpage .dl{margin-top:0}
+.qrcard{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:8px;padding:8px 13px 8px 8px;background:var(--surface)}
+.qrcard .qrimg{background:#fff;padding:4px;border-radius:4px;display:block;flex:none}
+.qrcard svg{display:block;width:56px;height:56px}
+.qrtxt{display:flex;flex-direction:column;line-height:1.42}
+.qrtxt b{font-size:13.5px}
+.qrtxt span{font-family:var(--mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+
+.warnbox{border-left:4px solid var(--bad);background:var(--surface);padding:15px 19px;margin:20px 0;border-radius:0 8px 8px 0}
+.warnbox strong{color:var(--bad)}
+.warnbox p{margin:0;max-width:64ch}
+.seqbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden}
+.seqbox .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.seqbox .head b{font-size:14.5px}
+.seqbox .head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.seqbox .head a,.seqbox .head button{font-family:var(--body);font-size:12.5px;font-weight:600;text-decoration:none;
+  border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.seqbox .head a:hover,.seqbox .head button:hover{background:var(--accent);color:#fff}
+.seqbox pre{margin:0;padding:14px 15px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.95;white-space:pre}
+.seqbox .ln{color:var(--muted);user-select:none}
+.s-g{color:var(--muted)}
+.s-e{color:var(--insert);font-weight:700}
+.s-k{color:var(--warn);font-weight:700}
+.s-i{color:var(--ink)}
+.s-f{background:rgba(138,91,0,.22);color:var(--warn);font-weight:700}
+.s-a{color:var(--insert);font-weight:700}
+.seqkey{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 15px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:var(--surface2)}
+.seqkey span{display:inline-flex;align-items:center;gap:6px}
+.seqkey i{width:11px;height:11px;border-radius:3px;flex:none}
+.primtab{width:100%;font-size:13px;border-collapse:collapse}
+.primtab td,.primtab th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.primtab th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.primtab tr:last-child td{border-bottom:none}
+.primtab code{word-break:break-all}
+@media print{.seqbox .head button{display:none}}
+
 </style>
 
 <div class="wrap">
@@ -81,7 +118,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     <div><dt>Vector</dt><dd>pEGFP-N1</dd></div>
     <div><dt>Final construct</dt><dd>5,715 bp</dd></div>
   </dl>
-  <a class="dl" href="GAPDH-EGFP-Benchling-handout-en.pdf" download>Download the PDF handout <span>29 pages · A4</span></a>
+  <div class="getpage">
+    <a class="dl" href="GAPDH-EGFP-Benchling-handout-en.pdf" download>Download the PDF handout <span>29 pages · A4</span></a>
+    <div class="qrcard">
+      <span class="qrimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#111" d="M4 4.5h7m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m8 0h1m3 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m4 0h1m1 0h1m2 0h1m-23 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m-32 1h2m2 0h1m1 0h2m8 0h4m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h2m1 0h2m1 0h2m4 0h1m1 0h1m1 0h2m4 0h2m2 0h4m1 0h2m-33 1h1m7 0h2m3 0h3m4 0h1m1 0h4m1 0h1m1 0h1m1 0h1m-30 1h5m2 0h2m1 0h1m4 0h1m4 0h3m3 0h2m1 0h1m-32 1h3m2 0h1m1 0h3m3 0h1m2 0h1m1 0h2m4 0h1m2 0h1m1 0h3m-31 1h1m1 0h2m1 0h1m2 0h2m1 0h5m2 0h2m1 0h1m3 0h1m-27 1h6m3 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-29 1h1m3 0h2m2 0h3m2 0h1m2 0h1m1 0h2m3 0h2m1 0h3m-29 1h1m5 0h2m1 0h1m3 0h1m2 0h1m1 0h2m1 0h4m1 0h2m1 0h2m-33 1h2m1 0h4m2 0h4m1 0h3m4 0h1m3 0h4m1 0h2m-32 1h1m4 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m2 0h5m1 0h1m3 0h1m-32 1h3m2 0h2m1 0h2m1 0h1m2 0h4m2 0h1m7 0h3m-32 1h5m2 0h1m2 0h1m1 0h4m2 0h3m2 0h1m2 0h1m2 0h1m2 0h1m-30 1h1m2 0h3m1 0h2m2 0h1m2 0h2m4 0h2m1 0h3m2 0h2m-32 1h1m3 0h1m1 0h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m-30 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m4 0h5m3 0h1m-25 1h1m3 0h5m2 0h6m3 0h2m1 0h1m-32 1h7m1 0h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h2m3 0h1m4 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h1m1 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m5 0h1m4 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h2m4 0h2m1 0h2m-31 1h1m5 0h1m3 0h2m2 0h1m1 0h2m1 0h1m3 0h2m1 0h3m3 0h1m-33 1h7m1 0h1m1 0h3m1 0h4m1 0h5m1 0h2m1 0h1m1 0h1"/></g></svg></span>
+      <div class="qrtxt"><b>Scan to open this page</b><span>chenyc0901.github.io/gapdh-egfp-benchling/en.html</span></div>
+    </div>
+  </div>
 </header>
 </div>
 
@@ -96,6 +139,7 @@ nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
     <li><a href="#goal">Result</a></li>
     <li><a href="#concept">Why upstream</a></li>
     <li><a href="#s1">1 Project</a></li>
+    <li><a href="#ui">Interface</a></li>
     <li><a href="#s2">2 Find GAPDH</a></li>
     <li><a href="#s3">3 Vector</a></li>
     <li><a href="#s4">4 Sites</a></li>
@@ -247,6 +291,118 @@ table.dt tr:last-child td{border-bottom:none}
   </figure>
 </section>
 
+<section id="ui">
+  <h2 class="sec"><span class="num">◆</span>Getting oriented in the Benchling interface</h2>
+  <p class="lead">The editor always splits into the same five regions. Learn them once and you will not have to hunt for anything later.</p>
+  <figure>
+    <img src="27-interface.jpg" alt="Layout diagram of the Benchling editor: far-left navigation rail, project panel, sequence editor, right panel, right toolbar, bottom status bar">
+    <figcaption><b>The editor as a whole.</b>All five regions are visible here, and every step that follows happens on this layout.</figcaption>
+  </figure>
+  <div class="diagram">
+    <svg viewBox="0 0 760 260" role="img" aria-label="Layout diagram of the Benchling editor: far-left navigation rail, project panel, sequence editor, right panel, right toolbar, bottom status bar">
+      <rect x="6" y="30" width="34" height="212" rx="5" fill="var(--accent)" opacity="0.88"/>
+      <text x="23" y="140" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700" transform="rotate(-90 23 140)">nav rail</text>
+      <rect x="46" y="30" width="150" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="121" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">project panel</text>
+      <g fill="var(--line)">
+        <rect x="58" y="62" width="126" height="13" rx="3"/><rect x="58" y="82" width="126" height="13" rx="3"/>
+        <rect x="58" y="102" width="126" height="13" rx="3"/><rect x="58" y="122" width="126" height="13" rx="3"/>
+      </g>
+      <rect x="202" y="30" width="316" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
+      <rect x="202" y="30" width="316" height="22" rx="5" fill="var(--surface2)"/>
+      <text x="360" y="45" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-weight="700">view tabs</text>
+      <text x="360" y="70" text-anchor="middle" font-size="10.5" fill="var(--muted)">toolbar</text>
+      <g stroke="var(--muted)" stroke-width="1.1" opacity=".55">
+        <line x1="216" y1="92" x2="504" y2="92"/><line x1="216" y1="104" x2="504" y2="104"/>
+      </g>
+      <rect x="216" y="118" width="190" height="11" rx="3" fill="var(--egfp)" opacity=".6"/>
+      <rect x="216" y="134" width="288" height="11" rx="3" fill="var(--accent)" opacity=".45"/>
+      <text x="360" y="176" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">sequence editor</text>
+      <rect x="524" y="30" width="186" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="617" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">right panel</text>
+      <text x="617" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">follows the toolbar</text>
+      <rect x="716" y="30" width="38" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
+      <g fill="var(--muted)"><circle cx="735" cy="52" r="5"/><circle cx="735" cy="78" r="5"/><circle cx="735" cy="104" r="5"/>
+         <circle cx="735" cy="130" r="5"/><circle cx="735" cy="156" r="5"/><circle cx="735" cy="182" r="5"/></g>
+      <text x="735" y="222" text-anchor="middle" font-size="10" fill="var(--ink)" font-weight="700" transform="rotate(-90 735 222)">toolbar</text>
+      <rect x="6" y="246" width="748" height="12" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="380" y="256" text-anchor="middle" font-size="9.5" fill="var(--muted)">status bar</text>
+      <g font-size="10" font-family="var(--mono)" fill="var(--accent)" font-weight="700">
+        <text x="23" y="22" text-anchor="middle">1</text><text x="121" y="22" text-anchor="middle">2</text>
+        <text x="360" y="22" text-anchor="middle">3</text><text x="617" y="22" text-anchor="middle">4</text>
+        <text x="735" y="22" text-anchor="middle">5</text>
+      </g>
+    </svg>
+    <p class="dcap">Diagram A — where the five regions sit. The numbers match the table below.</p>
+  </div>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>1</b></td><td>Far-left nav rail</td><td>Home, Projects, Search, Create, Registries, Model Hub, External data, notifications. This spans all of Benchling, not just the sequence editor.</td></tr>
+        <tr><td><b>2</b></td><td>Project panel</td><td>Your projects and the sequences inside them. <span class="ui">+</span> at the top right adds something new; <span class="ui">&gt;</span> collapses the whole panel.</td></tr>
+        <tr><td><b>3</b></td><td>Sequence editor</td><td>The main working area: view tabs and toolbar on top, the sequence itself and its annotation tracks below.</td></tr>
+        <tr><td><b>4</b></td><td>Right panel</td><td>Shows whichever tool is selected in the right toolbar — digest results, primer lists and so on.</td></tr>
+        <tr><td><b>5</b></td><td>Right toolbar</td><td>Six icons that decide what the right panel displays.</td></tr>
+        <tr><td><b>6</b></td><td>Bottom status bar</td><td><span class="ui">BASES</span> on the left is the sequence length; on the right, <span class="ui">ASSEMBLY</span> opens the assembly wizard and <span class="ui">SPLIT WORKSPACE</span> splits the area into two columns.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">View tabs in the sequence editor</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><span class="ui">SEQUENCE MAP</span></td><td>The sequence itself with annotations, cut sites and amino acid tracks. The default view.</td></tr>
+        <tr><td><span class="ui">LINEAR MAP</span></td><td>The whole sequence squashed onto one line, for seeing the overall layout.</td></tr>
+        <tr><td><span class="ui">PLASMID</span></td><td>The circular map. This tab only appears for sequences set to circular.</td></tr>
+        <tr><td><span class="ui">DESCRIPTION</span></td><td>Free text notes.</td></tr>
+        <tr><td><span class="ui">METADATA</span></td><td>Name, length, <b>circular vs linear</b>, folder. Topology is changed here.</td></tr>
+        <tr><td><span class="ui">ENTITY MAP</span></td><td>How this sequence relates to other items.</td></tr>
+        <tr><td><span class="ui">RELEVANT ITEMS</span></td><td>Other files that reference this sequence.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">The editor toolbar</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><span class="ui">− ● +</span></td><td>Zoom the sequence display.</td></tr>
+        <tr><td><span class="ui">Create</span></td><td><b>Greyed out until you select bases.</b>Turns a selection into an annotation, a primer or a translation.</td></tr>
+        <tr><td><span class="ui">Analyze</span></td><td>Runs analyses on the selection.</td></tr>
+        <tr><td><span class="ui">Copy</span></td><td>Copies the selected sequence.</td></tr>
+        <tr><td><span class="ui">Create PDF</span></td><td>Exports the sequence and its annotations as a PDF.</td></tr>
+        <tr><td><span class="ui">⚙ Visibility options</span></td><td>Controls which tracks are drawn on the map.</td></tr>
+        <tr><td><span class="ui">🔍</span></td><td>Searches bases, annotations, translations and primers. This is what verifies the junction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">The six icons in the right toolbar</h3>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td style="font-size:17px">🔖</td><td><b>Features</b></td><td>Every annotation on the sequence, as a list.</td></tr>
+        <tr><td style="font-size:17px">✂</td><td><b>Digests</b></td><td>Restriction analysis and digests. Step 4 and route A both run on this.</td></tr>
+        <tr><td style="font-size:17px">⇄</td><td><b>Primers</b></td><td>The primer list and the design entry point. See 5-5.</td></tr>
+        <tr><td style="font-size:17px">🕐</td><td><b>Version history</b></td><td>Every edit, with the option to roll back.</td></tr>
+        <tr><td style="font-size:17px">☰</td><td><b>Sequence Alignments</b></td><td>Alignments, for checking sequencing reads against the design.</td></tr>
+        <tr><td style="font-size:17px">ⓘ</td><td><b>Sequence Info</b></td><td>Name, tags, author and other basics.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="28-rail-features.jpg" alt="Tooltip showing Features on the bookmark icon">
+    <figcaption><b>Hovering an icon names it.</b>The bookmark at the top is <code>Features</code>.</figcaption>
+  </figure>
+  <figure>
+    <img src="29-rail-primers.jpg" alt="Tooltip showing Primers on the arrows icon">
+    <figcaption><b>⇄ is <code>Primers</code>, not an alignment tool.</b>This is where primer design starts.</figcaption>
+  </figure>
+  <div class="note"><p><strong>Watch out:</strong>if your browser has a translation extension installed, a coloured circular button may appear in the middle of this icon strip. That is the extension, not a Benchling feature. Disable it before taking screenshots or projecting — it also overlays text on the interface.</p></div>
+</section>
+
 <section id="s2">
   <h2 class="sec"><span class="num">2</span>Find and import the GAPDH sequence</h2>
   <p class="lead">About 15 minutes. Work out where the sequence comes from first, then bring it into Benchling.</p>
@@ -262,6 +418,8 @@ table.dt tr:last-child td{border-bottom:none}
     <h4 style="font-size:16px;margin-bottom:8px">Check the arithmetic yourself</h4>
     <p style="margin:0;font-size:15.5px">CDS length = 1084 − 77 + 1 = <b>1,008 bp</b>. The protein is 335 residues: 335 × 3 = 1,005, plus a 3 bp stop codon = 1,008. If the two numbers agree, you have the right range. That 1,005 / 1,008 distinction is exactly what the reading frame work later depends on.</p>
   </div>
+
+  <div class="warnbox"><p><strong>The GAPDH CDS carries its own stop codon, and it has to come off.</strong>NCBI's <code>CDS 77..1084</code> is 1,008 bp, and the last 3 bp are the stop codon <code>TAA</code>. Splice all 1,008 bp in front of EGFP and translation halts right after the final GAPDH residue: <b>EGFP is never made and nothing fluoresces</b>. Design the reverse primer to stop at codon 335 so the insert is <b>1,005 bp</b>.</p></div>
 
   <h3 class="sub">2-2　Import straight from NCBI inside Benchling</h3>
   <p>There is no need to download a file by hand. Benchling can pull the sequence using the accession.</p>
@@ -408,6 +566,8 @@ table.dt tr:last-child td{border-bottom:none}
   <h2 class="sec"><span class="num">5</span>Reading frame — the real point of the exercise</h2>
   <p class="lead">About 15 minutes. When a fusion protein fails, nine times out of ten the frame is wrong or the stop codon was left in.</p>
 
+  <div class="warnbox"><p><strong>Before anything else: did you take the stop codon out?</strong>This is the single most common reason a fusion protein fails, and the map in Benchling looks perfectly normal either way. You only catch it when <span class="ui">Find ORFs</span> returns two short ORFs, or the translation track breaks off before the junction. Rule ① below is exactly this.</p></div>
+
   <h3 class="sub">5-1　Three rules</h3>
   <div class="scroller">
     <table class="dt">
@@ -489,6 +649,110 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <p>These primers give a PCR product of <b>1,030 bp</b>: a 14 bp 5′ tail, 1,005 bp of GAPDH, and an 11 bp 3′ tail.</p>
+  <h3 class="sub">5-4　The finished PCR product sequence</h3>
+  <p>Here is the 1,030 bp product the primers in 5-3 would give you, with the stop codon already removed and the Kozak and frame-filler bases in place. Copy it straight out, or download the FASTA and upload it to Benchling — no need to piece it together yourself.</p>
+  <div class="seqbox">
+    <div class="head">
+      <b>GAPDH_PCR_product_EcoRI_AgeI_1030bp</b>
+      <div class="acts">
+        <button type="button" id="copyseq" data-copy="Copy sequence" data-done="Copied">Copy sequence</button>
+        <a href="GAPDH_PCR_product_EcoRI_AgeI_1030bp.fasta" download>Download FASTA</a>
+      </div>
+    </div>
+    <pre id="pcrseq"><span class="ln">   1</span> <span class="s-g">GC</span><span class="s-e">GAATTC</span><span class="s-k">GCCACC</span><span class="s-i">ATGGGGAAGGTGAAGGTCGGAGTCAACGGATTTGGTCGTATTGGGC</span>
+<span class="ln">  61</span> <span class="s-i">GCCTGGTCACCAGGGCTGCTTTTAACTCTGGTAAAGTGGATATTGTTGCCATCAATGACC</span>
+<span class="ln"> 121</span> <span class="s-i">CCTTCATTGACCTCAACTACATGGTTTACATGTTCCAATATGATTCCACCCATGGCAAAT</span>
+<span class="ln"> 181</span> <span class="s-i">TCCATGGCACCGTCAAGGCTGAGAACGGGAAGCTTGTCATCAATGGAAATCCCATCACCA</span>
+<span class="ln"> 241</span> <span class="s-i">TCTTCCAGGAGCGAGATCCCTCCAAAATCAAGTGGGGCGATGCTGGCGCTGAGTACGTCG</span>
+<span class="ln"> 301</span> <span class="s-i">TGGAGTCCACTGGCGTCTTCACCACCATGGAGAAGGCTGGGGCTCATTTGCAGGGGGGAG</span>
+<span class="ln"> 361</span> <span class="s-i">CCAAAAGGGTCATCATCTCTGCCCCCTCTGCTGATGCCCCCATGTTCGTCATGGGTGTGA</span>
+<span class="ln"> 421</span> <span class="s-i">ACCATGAGAAGTATGACAACAGCCTCAAGATCATCAGCAATGCCTCCTGCACCACCAACT</span>
+<span class="ln"> 481</span> <span class="s-i">GCTTAGCACCCCTGGCCAAGGTCATCCATGACAACTTTGGTATCGTGGAAGGACTCATGA</span>
+<span class="ln"> 541</span> <span class="s-i">CCACAGTCCATGCCATCACTGCCACCCAGAAGACTGTGGATGGCCCCTCCGGGAAACTGT</span>
+<span class="ln"> 601</span> <span class="s-i">GGCGTGATGGCCGCGGGGCTCTCCAGAACATCATCCCTGCCTCTACTGGCGCTGCCAAGG</span>
+<span class="ln"> 661</span> <span class="s-i">CTGTGGGCAAGGTCATCCCTGAGCTGAACGGGAAGCTCACTGGCATGGCCTTCCGTGTCC</span>
+<span class="ln"> 721</span> <span class="s-i">CCACTGCCAACGTGTCAGTGGTGGACCTGACCTGCCGTCTAGAAAAACCTGCCAAATATG</span>
+<span class="ln"> 781</span> <span class="s-i">ATGACATCAAGAAGGTGGTGAAGCAGGCGTCGGAGGGCCCCCTCAAGGGCATCCTGGGCT</span>
+<span class="ln"> 841</span> <span class="s-i">ACACTGAGCACCAGGTGGTCTCCTCTGACTTCAACAGCGACACCCACTCCTCCACCTTTG</span>
+<span class="ln"> 901</span> <span class="s-i">ACGCTGGGGCTGGCATTGCCCTCAACGACCACTTTGTCAAGCTCATTTCCTGGTATGACA</span>
+<span class="ln"> 961</span> <span class="s-i">ACGAATTTGGCTACAGCAACAGGGTGGTGGACCTCATGGCCCACATGGCCTCCAAGGAG</span><span class="s-f">G</span>
+<span class="ln">1021</span> <span class="s-f">C</span><span class="s-a">ACCGGT</span><span class="s-g">GCA</span></pre>
+    <div class="seqkey">
+      <span><i style="background:var(--muted)"></i>guard bases</span>
+      <span><i style="background:var(--insert)"></i>EcoRI / AgeI</span>
+      <span><i style="background:var(--warn)"></i>Kozak</span>
+      <span><i style="background:var(--ink)"></i>GAPDH CDS (335 aa, no stop)</span>
+      <span><i style="background:var(--warn);opacity:.45"></i>frame filler GC</span>
+    </div>
+  </div>
+  <h4 style="font-size:15px;margin:20px 0 6px">The matching primers</h4>
+  <div class="scroller">
+    <table class="primtab">
+      <thead><tr><th>Primer</th><th>5′ → 3′</th><th>nt</th></tr></thead>
+      <tbody>
+        <tr><td><b>Forward</b><br><span style="color:var(--muted);font-size:12px">guard GC + EcoRI + Kozak + first 24 bp of GAPDH</span></td><td><code>GCGAATTCGCCACCATGGGGAAGGTGAAGGTCGGAGTC</code></td><td>38</td></tr>
+        <tr><td><b>Reverse</b><br><span style="color:var(--muted);font-size:12px">reverse complement of the last 24 bp of GAPDH + filler GC + AgeI + guard bases</span></td><td><code>TGCACCGGTGCCTCCTTGGAGGCCATGTGGGCCAT</code></td><td>35</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">You can also download the GAPDH CDS on its own, already without the stop codon: <a href="hGAPDH_CDS_1005bp_no_stop.fasta" download>hGAPDH_CDS_1005bp_no_stop.fasta</a></p>
+  <h3 class="sub">5-5　Designing primers inside Benchling</h3>
+  <p>The primers above were worked out by hand. Benchling has a built-in designer that can calculate the annealing region for you, leaving you only the tails to add.</p>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">Open the primer panel</h4>
+  <p>Click <b>⇄ Primers</b> in the right toolbar. A new sequence reads <i>No primers attached to sequence</i>, with two buttons underneath: <span class="ui">Create primers</span> and <span class="ui">Attach existing</span>.</p>
+  <figure>
+    <img src="30-primers-panel.jpg" alt="Benchling Primers panel with Create primers and Attach existing">
+    <figcaption><b>The Primers panel.</b>It has <span class="ui">PRIMERS</span> and <span class="ui">PAIRS</span> tabs.</figcaption>
+  </figure>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">Two ways to design</h4>
+  <figure>
+    <img src="31-primer-menu.jpg" alt="Create primers menu showing Manual and Wizard">
+    <figcaption><b>The two options under Create primers.</b><span class="ui">Manual</span> means you type the sequence; <span class="ui">Wizard</span> calculates it for you.</figcaption>
+  </figure>
+  <ul class="plain">
+    <li><b>Manual</b>　You paste the primer sequence in yourself. <b>Cloning primers go this way</b>, because the restriction site, guard bases and Kozak all have to be added by hand.</li>
+    <li><b>Wizard</b>　Calculated by <b>Primer3</b> (the panel says so at the bottom). Good for qPCR, sequencing, or for getting the annealing region before you add your own tails.</li>
+  </ul>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">Setting up the Wizard</h4>
+  <p>Four fields matter:</p>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Task</b></td><td><code>PCR</code>, <code>qPCR (Hybridization Probe)</code>, <code>qPCR (Intercalating Dyes)</code> or <code>Sequencing</code>. For cloning, choose PCR.</td></tr>
+        <tr><td><b>Region</b></td><td>The stretch to amplify. With PCR selected the field is called <code>Target</code>; type the start and end, or select the region on the sequence first and press <span class="ui">Use selection</span>.</td></tr>
+        <tr><td><b>Amplicon Size</b></td><td>Min / Opt / Max for the product. <b>It has to be larger than the target</b>, or nothing can be designed.</td></tr>
+        <tr><td><b>The rest</b></td><td><span class="ui">Primer</span>, <span class="ui">Result Generation</span>, <span class="ui">Partial Design</span>, <span class="ui">Design Across Junctions</span> and <span class="ui">Force Location</span> expand for fine tuning; the defaults are usually fine.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="32-primer-wizard.jpg" alt="The Benchling primer wizard with task, region and amplicon settings">
+    <figcaption><b>A real setup.</b>Task is <code>PCR</code>, Target is the GAPDH CDS from <code>77</code> to <code>1084</code>, and the amplicon is 1010 / 1050 / 1200 — the target is already 1,008 bp, so the product has to be longer than that.</figcaption>
+  </figure>
+
+  <h4 style="font-size:15px;margin:18px 0 6px">Reading the results</h4>
+  <figure>
+    <img src="33-primer3-results.jpg" alt="Primer3 results table with penalty, GC content, Tm, location, length and product size">
+    <figcaption><b>PRIMER3 RESULTS.</b>One Penalty per pair (lower is better), with FWD and REV on their own rows.</figcaption>
+  </figure>
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Penalty</b></td><td>Primer3's overall score. Lower is better, and results are sorted that way by default.</td></tr>
+        <tr><td><b>% GC / T<sub>m</sub>°C</b></td><td>GC content and melting temperature. The two primers in a pair should have similar Tm, or one end will not anneal.</td></tr>
+        <tr><td><b>Location</b></td><td>Where it sits on the template.</td></tr>
+        <tr><td><b>Length</b></td><td>Primer length.</td></tr>
+        <tr><td><b>Product BP</b></td><td>The product this pair would give.</td></tr>
+        <tr><td><b>Primer</b></td><td>The sequence itself.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Tick the pairs you want and press <span class="ui">Save Selected Primers</span> to attach them to the sequence, or <span class="ui">Export as CSV</span> for ordering.</p>
+  <div class="warnbox"><p><strong>The Wizard does not add your tails.</strong>What it returns is the part that anneals to the template — no restriction site, no guard bases, no Kozak. For cloning, bolt the tails from <a href="#s5">5-3</a> onto the annealing region it gives you, or use <span class="ui">Manual</span> and type the full sequence. The pair used in this walkthrough is already listed in 5-4, ready to use.</p></div>
+
 </section>
 
 <section id="routes">
@@ -538,7 +802,7 @@ table.dt tr:last-child td{border-bottom:none}
       </div>
 
       <h3 class="sub">A-1　Get the PCR product into Benchling</h3>
-      <p>Here the designed PCR product is uploaded as a sequence in its own right. Drop the FASTA file into the <span class="ui">UPLOAD FILES</span> tab.</p>
+      <p>Here the designed PCR product is uploaded as a sequence in its own right. Drop the FASTA file into the <span class="ui">UPLOAD FILES</span> tab. The sequence and the FASTA file are in <a href="#s5">5-4</a>, so there is nothing to piece together.</p>
       <figure>
         <img src="15-upload-pcr.jpg" alt="A completed FASTA upload in Benchling showing GAPDH_PCR_product_EcoRI_AgeI_1030bp">
         <figcaption><b>Uploaded.</b>This creates <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code> as linear DNA. Note the <span class="ui">Auto-annotate</span> button on the same row.</figcaption>
@@ -760,6 +1024,27 @@ table.dt tr:last-child td{border-bottom:none}
   if(alt){
     var sync=function(){ alt.setAttribute('href','index.html'+(location.hash||'')); };
     sync(); window.addEventListener('hashchange',sync);
+  }
+
+
+  /* ---------- copy the PCR product sequence ---------- */
+  var cb=document.getElementById('copyseq'), pre=document.getElementById('pcrseq');
+  if(cb&&pre){
+    cb.addEventListener('click',function(){
+      var txt=pre.textContent.replace(/^\s*\d+\s/gm,'').replace(/\s+/g,'');
+      var done=function(){ var o=cb.textContent; cb.textContent=cb.dataset.done;
+                           setTimeout(function(){cb.textContent=cb.dataset.copy;},1600); };
+      try{
+        navigator.clipboard.writeText(txt).then(done,function(){fallback(txt,done);});
+      }catch(e){ fallback(txt,done); }
+    });
+    function fallback(txt,done){
+      try{
+        var ta=document.createElement('textarea'); ta.value=txt;
+        ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+      }catch(e){}
+    }
   }
 
   /* ---------- route tabs ---------- */
