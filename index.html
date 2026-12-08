@@ -38,6 +38,78 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style id="restyle">
+/* ---- 標註截圖 ---- */
+.shot{margin:18px 0}
+.pw{position:relative;background:var(--surface2)}
+.pw img{display:block;width:100%}
+.pw-top{padding-top:26px}
+.pw-left{padding-left:32px}
+.pin{position:absolute;left:var(--x,50%);top:var(--y,50%);width:20px;height:20px;
+ margin:-10px 0 0 -10px;border-radius:50%;background:var(--accent);color:#fff;
+ font:700 11.5px/20px var(--mono);text-align:center;box-shadow:0 0 0 2.5px #fff;z-index:3}
+.pw-top .pin{top:13px}
+.pw-left .pin{left:var(--lx,16px)}
+.pw{margin-left:auto;margin-right:auto}
+figure.shot.bare{border:none;background:none;margin:0}
+.railrow{display:flex;gap:22px;align-items:flex-start;margin:18px 0}
+.railrow>figure{flex:none}
+.railrow>div{flex:1;min-width:0}
+.railrow .scroller{margin:0}
+.railcap{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:none}
+.railcap b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.railrow{display:block}.railrow>figure{margin-bottom:14px}}
+.pn{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--accent);
+ color:#fff;font:700 11.5px/20px var(--mono);text-align:center}
+table.pinlist td:first-child{width:30px;padding-right:0}
+h4.sub4{font-size:15.5px;margin:22px 0 7px;color:var(--ink)}
+
+/* ---- 主分頁 ---- */
+.tabshost{padding-top:4px}
+nav.toc{padding-top:0!important}
+.maintabs{display:flex;gap:3px;align-items:center;max-width:900px;margin:0 auto 7px;
+ padding:0 20px;border-bottom:1px solid var(--line)}
+.mtab{font-family:var(--body);font-size:14.5px;font-weight:700;color:var(--muted);
+ background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;
+ padding:11px 14px;cursor:pointer;white-space:nowrap;border-radius:6px 6px 0 0}
+.mtab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface)}
+.mtab:hover{color:var(--ink)}
+.mtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mpanel[hidden]{display:none}
+.xall{margin-left:auto;font:600 12px var(--body);color:var(--muted);background:none;
+ border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;align-self:center}
+.xall:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ---- 手風琴 ---- */
+.acc{padding-top:0!important;margin-top:10px;border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);overflow:hidden;scroll-margin-top:100px}
+.acc>h2.sec{margin:0;padding:17px 46px 17px 18px;cursor:pointer;position:relative;
+ font-size:clamp(17px,2.6vw,20px);gap:10px;background:var(--surface);
+ border-bottom:1px solid transparent;transition:border-color .12s}
+.acc>h2.sec:hover{background:var(--surface2)}
+.acc>h2.sec::after{content:"";position:absolute;right:19px;top:50%;width:9px;height:9px;
+ margin-top:-6px;border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);
+ transform:rotate(45deg);transition:transform .16s}
+.acc.open>h2.sec{border-bottom-color:var(--line)}
+.acc.open>h2.sec::after{transform:rotate(-135deg);margin-top:-2px}
+.acc>h2.sec:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.accbody{display:none;padding:4px 18px 22px}
+.acc.open>.accbody{display:block}
+.accbody>*:first-child{margin-top:12px}
+.accbody .lead{margin-top:10px}
+@media(max-width:640px){.acc>h2.sec{padding:15px 40px 15px 14px}.accbody{padding:2px 14px 18px}}
+
+@media print{
+ .maintabs,.xall{display:none!important}
+ .mpanel{display:block!important}
+ .mpanel[hidden]{display:block!important}
+ .acc{border:none;background:none;margin-top:0}
+ .acc>h2.sec{padding:0;background:none;border-bottom:none}
+ .acc>h2.sec::after{display:none}
+ .accbody{display:block!important;padding:0}
+}
+</style>
 </head>
 <body>
 
@@ -119,7 +191,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     <div><dt>最終產物</dt><dd>5,715 bp</dd></div>
   </dl>
   <div class="getpage">
-    <a class="dl" href="GAPDH-EGFP-Benchling-handout-zh.pdf" download>下載 PDF 講義 <span>26 頁 · A4</span></a>
+    <a class="dl" href="GAPDH-EGFP-Benchling-handout-zh.pdf" download>下載 PDF 講義 <span>44 頁 · A4</span></a>
     <div class="qrcard">
       <span class="qrimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#111" d="M4 4.5h7m4 0h2m3 0h1m2 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h3m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m2 0h3m4 0h1m6 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h5m3 0h2m1 0h2m2 0h1m1 0h1m6 0h5m-30 1h5m1 0h1m1 0h1m2 0h2m3 0h4m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h4m2 0h1m2 0h9m2 0h3m1 0h1m3 0h1m1 0h2m-30 1h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h6m1 0h1m4 0h3m-31 1h2m4 0h4m1 0h2m1 0h1m1 0h1m5 0h3m3 0h2m1 0h1m-32 1h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m4 0h2m-30 1h1m1 0h3m3 0h1m3 0h2m1 0h1m2 0h1m2 0h5m1 0h2m-31 1h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h1m1 0h1m1 0h2m3 0h1m-30 1h2m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m5 0h3m1 0h2m3 0h1m-31 1h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h2m1 0h1m2 0h8m1 0h2m1 0h1m2 0h1m3 0h4m1 0h2m-31 1h1m1 0h1m1 0h1m5 0h1m2 0h2m3 0h4m2 0h1m1 0h4m-31 1h2m1 0h1m1 0h2m2 0h1m1 0h1m6 0h2m2 0h1m1 0h2m1 0h3m-30 1h1m2 0h2m2 0h7m1 0h2m6 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m5 0h1m5 0h2m6 0h4m-32 1h1m3 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h4m2 0h2m2 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h1m4 0h5m-21 1h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m3 0h1m1 0h3m-33 1h7m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h2m2 0h3m2 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h1m5 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m1 0h1m2 0h2m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h6m1 0h2m4 0h2m1 0h2m-31 1h1m5 0h1m3 0h2m1 0h3m2 0h4m6 0h3m-31 1h7m1 0h8m1 0h2m1 0h1m2 0h2m1 0h2m3 0h1"/></g></svg></span>
       <div class="qrtxt"><b>掃描開啟這一頁</b><span>chenyc0901.github.io/gapdh-egfp-benchling</span></div>
@@ -282,115 +354,332 @@ table.dt tr:last-child td{border-bottom:none}
 </section>
 
 <section id="ui">
-  <h2 class="sec"><span class="num">◆</span>認識 Benchling 的介面</h2>
-  <p class="lead">進到編輯器之後，畫面固定分成五塊。先認得這五塊，後面每一步要點哪裡就不用猜。</p>
-  <figure>
-    <img src="27-interface.jpg" alt="Benchling 編輯器版面示意圖：最左導覽列、專案面板、序列編輯器、右側面板、右側工具列、底部狀態列">
-    <figcaption><b>編輯器的全貌。</b>這張圖裡五個區塊同時出現，後面所有步驟都在這個版面上進行。</figcaption>
+  <h2 class="sec"><span class="num">◆</span>Benchling 介面完整導覽</h2>
+  <p class="lead">這一頁把編輯器上看得到的每一塊、每一顆按鍵都走過一遍。先認得位置，後面做 cloning 時就不必一邊找按鈕一邊想步驟。截圖取自本課做出來的 5,715 bp 融合質體。</p>
+
+  <h3 class="sub">介-1　整體版面：七個區塊</h3>
+  <p>不管開哪一條序列，畫面永遠是這七塊。記住編號，下面每一小節就是逐塊放大。</p>
+  <figure class="shot">
+    <div class="pw" data-img="34-ui-overview.jpg" style="max-width:1240px">
+      <img src="34-ui-overview.jpg" alt="Benchling 編輯器全貌，七個區塊各有編號標記">
+      <b class="pin" style="--x:2.2%;--y:30%">1</b><b class="pin" style="--x:13%;--y:62%">2</b><b class="pin" style="--x:70%;--y:7.5%">3</b><b class="pin" style="--x:62%;--y:13.5%">4</b><b class="pin" style="--x:55%;--y:56%">5</b><b class="pin" style="--x:97.8%;--y:30%">6</b><b class="pin" style="--x:79%;--y:97%">7</b>
+    </div>
+    <figcaption><b>編輯器全貌。</b>編號對應下表，也對應後面每一小節。</figcaption>
   </figure>
-  <div class="diagram">
-    <svg viewBox="0 0 760 260" role="img" aria-label="Benchling 編輯器版面示意圖：最左導覽列、專案面板、序列編輯器、右側面板、右側工具列、底部狀態列">
-      <rect x="6" y="30" width="34" height="212" rx="5" fill="var(--accent)" opacity="0.88"/>
-      <text x="23" y="140" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700" transform="rotate(-90 23 140)">導覽列</text>
-      <rect x="46" y="30" width="150" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="121" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">專案面板</text>
-      <g fill="var(--line)">
-        <rect x="58" y="62" width="126" height="13" rx="3"/><rect x="58" y="82" width="126" height="13" rx="3"/>
-        <rect x="58" y="102" width="126" height="13" rx="3"/><rect x="58" y="122" width="126" height="13" rx="3"/>
-      </g>
-      <rect x="202" y="30" width="316" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
-      <rect x="202" y="30" width="316" height="22" rx="5" fill="var(--surface2)"/>
-      <text x="360" y="45" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-weight="700">檢視分頁</text>
-      <text x="360" y="70" text-anchor="middle" font-size="10.5" fill="var(--muted)">工具列</text>
-      <g stroke="var(--muted)" stroke-width="1.1" opacity=".55">
-        <line x1="216" y1="92" x2="504" y2="92"/><line x1="216" y1="104" x2="504" y2="104"/>
-      </g>
-      <rect x="216" y="118" width="190" height="11" rx="3" fill="var(--egfp)" opacity=".6"/>
-      <rect x="216" y="134" width="288" height="11" rx="3" fill="var(--accent)" opacity=".45"/>
-      <text x="360" y="176" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">序列編輯器</text>
-      <rect x="524" y="30" width="186" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="617" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">右側面板</text>
-      <text x="617" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">跟著工具列切換</text>
-      <rect x="716" y="30" width="38" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
-      <g fill="var(--muted)"><circle cx="735" cy="52" r="5"/><circle cx="735" cy="78" r="5"/><circle cx="735" cy="104" r="5"/>
-         <circle cx="735" cy="130" r="5"/><circle cx="735" cy="156" r="5"/><circle cx="735" cy="182" r="5"/></g>
-      <text x="735" y="222" text-anchor="middle" font-size="10" fill="var(--ink)" font-weight="700" transform="rotate(-90 735 222)">工具列</text>
-      <rect x="6" y="246" width="748" height="12" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="380" y="256" text-anchor="middle" font-size="9.5" fill="var(--muted)">底部狀態列</text>
-      <g font-size="10" font-family="var(--mono)" fill="var(--accent)" font-weight="700">
-        <text x="23" y="22" text-anchor="middle">1</text><text x="121" y="22" text-anchor="middle">2</text>
-        <text x="360" y="22" text-anchor="middle">3</text><text x="617" y="22" text-anchor="middle">4</text>
-        <text x="735" y="22" text-anchor="middle">5</text>
-      </g>
-    </svg>
-    <p class="dcap">示意圖 A — 五個區塊的位置。編號對應下表。</p>
-  </div>
 
   <div class="scroller">
-    <table class="dt">
+    <table class="dt pinlist">
       <tbody>
-        <tr><td><b>1</b></td><td>最左導覽列</td><td>Home、Projects、Search、Create、Registries、Model Hub、External data、通知。跨整個 Benchling，不只序列編輯。</td></tr>
-        <tr><td><b>2</b></td><td>專案面板</td><td>你的所有 project 與裡面的序列。按右上角 <span class="ui">+</span> 新增資料，按 <span class="ui">&gt;</span> 可收合整個面板。</td></tr>
-        <tr><td><b>3</b></td><td>序列編輯器</td><td>主要工作區。上方是檢視分頁與工具列，下方是序列本身與註解軌道。</td></tr>
-        <tr><td><b>4</b></td><td>右側面板</td><td>顯示右側工具列選中的工具內容，例如摘要結果、primer 清單。</td></tr>
-        <tr><td><b>5</b></td><td>右側工具列</td><td>六個圖示，切換右側面板要顯示什麼。</td></tr>
-        <tr><td><b>6</b></td><td>底部狀態列</td><td>左邊 <span class="ui">BASES</span> 是序列長度；右邊 <span class="ui">ASSEMBLY</span> 開組裝精靈、<span class="ui">SPLIT WORKSPACE</span> 把工作區分成兩欄。</td></tr>
+        <tr><td><b class="pn">1</b></td><td><b>最左導覽列</b></td><td>跨整個 Benchling 的功能列，不只序列編輯。永遠在最左邊，寬度固定。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>專案面板</b></td><td>你的 project 與裡面的序列。可以整個收合，把空間讓給序列。</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>檢視分頁</b></td><td>同一條序列的不同看法：序列、線性圖、環狀圖、後設資料⋯⋯</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>編輯工具列</b></td><td>對序列動手的按鍵：縮放、建立、分析、複製、匯出、顯示選項、搜尋。</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>序列編輯區</b></td><td>主要工作區。鹼基、註解軌道、酶切位、刻度都在這裡。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>右側工具列</b></td><td>六個圖示，決定右側面板要開哪一個工具。點了才會展開面板。</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>底部狀態列</b></td><td>左邊顯示長度與選取範圍的數據，右邊是組裝與分割工作區的入口。</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 class="sub">序列編輯器的檢視分頁</h3>
-  <div class="scroller">
-    <table class="dt">
-      <tbody>
-        <tr><td><span class="ui">SEQUENCE MAP</span></td><td>序列本身，附註解、酶切位與胺基酸軌道。預設檢視。</td></tr>
-        <tr><td><span class="ui">LINEAR MAP</span></td><td>把整條序列壓成一條線，看整體佈局用。</td></tr>
-        <tr><td><span class="ui">PLASMID</span></td><td>環狀圖。只有設成 circular 的序列才會出現這個分頁。</td></tr>
-        <tr><td><span class="ui">DESCRIPTION</span></td><td>自由文字說明。</td></tr>
-        <tr><td><span class="ui">METADATA</span></td><td>名稱、長度、<b>環狀／線性</b>、資料夾等。改 topology 就在這裡。</td></tr>
-        <tr><td><span class="ui">ENTITY MAP</span></td><td>這條序列與其他項目的關聯圖。</td></tr>
-        <tr><td><span class="ui">RELEVANT ITEMS</span></td><td>引用到這條序列的其他檔案。</td></tr>
-      </tbody>
-    </table>
-  </div>
 
-  <h3 class="sub">編輯器工具列</h3>
-  <div class="scroller">
-    <table class="dt">
-      <tbody>
-        <tr><td><span class="ui">− ● +</span></td><td>縮放序列顯示比例。</td></tr>
-        <tr><td><span class="ui">Create</span></td><td><b>要先選取鹼基才會亮</b>。可以把選取範圍建立成 annotation、primer 或轉譯。</td></tr>
-        <tr><td><span class="ui">Analyze</span></td><td>對選取範圍做分析。</td></tr>
-        <tr><td><span class="ui">Copy</span></td><td>複製選取的序列。</td></tr>
-        <tr><td><span class="ui">Create PDF</span></td><td>把序列與註解輸出成 PDF。</td></tr>
-        <tr><td><span class="ui">⚙ Visibility options</span></td><td>控制地圖上要顯示哪些軌道。</td></tr>
-        <tr><td><span class="ui">🔍</span></td><td>搜尋鹼基、註解、轉譯與 primer。驗證接點就是用它。</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="sub">右側工具列的六個圖示</h3>
-  <div class="scroller">
-    <table class="dt">
-      <tbody>
-        <tr><td style="font-size:17px">🔖</td><td><b>Features</b></td><td>序列上所有註解的清單。</td></tr>
-        <tr><td style="font-size:17px">✂</td><td><b>Digests</b></td><td>限制酶分析與摘要。步驟 4 與路線 A 都靠它。</td></tr>
-        <tr><td style="font-size:17px">⇄</td><td><b>Primers</b></td><td>primer 清單與設計入口。見 5-5。</td></tr>
-        <tr><td style="font-size:17px">🕐</td><td><b>Version history</b></td><td>每一次修改的版本紀錄，可以還原。</td></tr>
-        <tr><td style="font-size:17px">☰</td><td><b>Sequence Alignments</b></td><td>序列比對，定序結果回來後對照用。</td></tr>
-        <tr><td style="font-size:17px">ⓘ</td><td><b>Sequence Info</b></td><td>名稱、tags、建立者等基本資料。</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure>
-    <img src="28-rail-features.jpg" alt="Tooltip showing Features on the bookmark icon">
-    <figcaption><b>圖示名稱會在滑鼠停留時出現。</b>最上面的書籤是 <code>Features</code>。</figcaption>
+  <h3 class="sub">介-2　最左導覽列</h3>
+  <p>由上到下九個項目。本課只會用到 <b>Projects</b>，其餘先認得就好。</p>
+  <div class="railrow">
+  <figure class="shot bare">
+    <div class="pw pw-left" data-img="47-ui-navrail.png" style="max-width:97px">
+      <img src="47-ui-navrail.png" alt="Benchling 最左側導覽列的九個圖示，由上到下編號">
+      <b class="pin" style="--y:4.7%">1</b><b class="pin" style="--y:15.4%">2</b><b class="pin" style="--y:26.8%">3</b><b class="pin" style="--y:38.1%">4</b><b class="pin" style="--y:49.4%">5</b><b class="pin" style="--y:60.8%">6</b><b class="pin" style="--y:72.1%">7</b><b class="pin" style="--y:83.5%">8</b><b class="pin" style="--y:94.7%">9</b>
+    </div>
   </figure>
-  <figure>
-    <img src="29-rail-primers.jpg" alt="Tooltip showing Primers on the arrows icon">
-    <figcaption><b>⇄ 是 <code>Primers</code>，不是對位工具。</b>這是 primer 設計的入口。</figcaption>
+    <div>
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>Home</b></td><td>Benchling 首頁，顯示最近開過的東西。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>Projects</b></td><td>專案列表。<b>本課全程待在這裡。</b></td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>Search</b></td><td>跨整個帳號搜尋序列、資料夾與紀錄。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Create</b></td><td>新建序列、資料夾、Notebook entry 等。</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>Registries</b></td><td>受控的實體登錄庫，實驗室會把正式的質體編號放這裡。課堂用不到。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Model Hub</b></td><td>資料模型設定，屬於管理者功能。</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>External data</b></td><td>外部資料來源連結。</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>Notifications</b></td><td>通知鈴鐺。</td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>帳號</b></td><td>最底下的圓形頭像，登出與個人設定在這裡。</td></tr>
+      </tbody>
+    </table>
+  </div>
+      <p class="railcap"><b>最左導覽列。</b>名稱都是把滑鼠停在圖示上實際跳出來的 tooltip。</p>
+    </div>
+  </div>
+
+
+  <h3 class="sub">介-3　專案面板</h3>
+  <p>找序列、建資料夾都在這一塊。十個可以點的地方：</p>
+  <figure class="shot">
+    <div class="pw" data-img="39-ui-leftpanel.png" style="max-width:720px">
+      <img src="39-ui-leftpanel.png" alt="Benchling 專案面板，十個可點選的位置都有編號">
+      <b class="pin" style="--x:28%;--y:8%">1</b><b class="pin" style="--x:64%;--y:8%">2</b><b class="pin" style="--x:84%;--y:8%">3</b><b class="pin" style="--x:93%;--y:8%">4</b><b class="pin" style="--x:25%;--y:23%">5</b><b class="pin" style="--x:57%;--y:37%">6</b><b class="pin" style="--x:31%;--y:47%">7</b><b class="pin" style="--x:59%;--y:47%">8</b><b class="pin" style="--x:93%;--y:47%">9</b><b class="pin" style="--x:40%;--y:62%">10</b>
+    </div>
+    <figcaption><b>專案面板。</b>右上角那兩顆按鍵最常用：<span class='ui'>&gt;</span> 收合整個面板讓序列變寬，<span class='ui'>+</span> 新增東西。</figcaption>
   </figure>
-  <div class="note"><p><strong>注意：</strong>如果你的瀏覽器裝了翻譯外掛，可能會在這排圖示中間多出一個彩色圓鈕——那是外掛，不是 Benchling 的功能。做截圖或投影時建議先停用，它也會把介面上的英文蓋掉。</p></div>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>Projects &amp; Templates</b></td><td>面板標題，說明現在列的是什麼。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>▾</b></td><td>切換面板要顯示的內容（專案／範本等）。</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>&gt;</b></td><td>收合整個專案面板。<b>序列太擠時先按這個</b>，編輯區立刻變寬。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>+</b></td><td>新增：專案、資料夾、序列、Notebook entry。<b>步驟 1 建專案就是按它。</b></td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>PROJECTS / TEMPLATE COLLECTIONS</b></td><td>兩個分頁，分別是你的專案與範本集。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Search</b></td><td>只在這個面板的範圍內搜尋，跟最左導覽列的全域 Search 不同。</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>My projects ▾</b></td><td>切換「我的專案 / 所有我能看到的專案」。找不到別人分享的專案時先看這裡。</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>All active ▾</b></td><td>過濾已封存的項目。</td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>篩選圖示</b></td><td>更細的排序與篩選條件。</td></tr>
+        <tr><td><b class="pn">10</b></td><td><b>專案列</b></td><td>點一下展開，裡面才是序列檔。每列下方的小字是擁有者。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">介-4　檢視分頁</h3>
+  <p>同一條序列的八種看法。切換分頁<b>不會改動序列</b>，只是換個方式看。</p>
+  <figure class="shot">
+    <div class="pw pw-top" data-img="35-ui-viewtabs.png" style="max-width:1240px">
+      <img src="35-ui-viewtabs.png" alt="序列編輯器上方的八個檢視分頁，各有編號">
+      <b class="pin" style="--x:6.6%">1</b><b class="pin" style="--x:19.1%">2</b><b class="pin" style="--x:29.2%">3</b><b class="pin" style="--x:41.7%">4</b><b class="pin" style="--x:57.0%">5</b><b class="pin" style="--x:69.7%">6</b><b class="pin" style="--x:80.4%">7</b><b class="pin" style="--x:91.5%">8</b>
+    </div>
+    <figcaption><b>檢視分頁。</b>分頁會依序列而不同：<span class='ui'>PLASMID</span> 只有環狀序列才出現，<span class='ui'>ASSEMBLY HISTORY</span> 只有用組裝精靈做出來的序列才有——這張圖正好兩個都有。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>SEQUENCE MAP</b></td><td>預設檢視。鹼基一行一行攤開，附註解、酶切位與刻度。日常工作都在這裡。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>LINEAR MAP</b></td><td>把整條序列壓成一條線，看整體佈局與各 feature 的相對位置。</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>PLASMID</b></td><td>環狀圖。<b>只有 topology 設成 circular 的序列才會出現這個分頁。</b>最終的 map 就看這裡。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>ASSEMBLY HISTORY</b></td><td>這條序列是怎麼組出來的：用了哪些片段、哪種組裝方式。<b>只有組裝產物才有。</b></td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>RELEVANT ITEMS</b></td><td>有引用到這條序列的其他檔案。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>ENTITY MAP</b></td><td>這條序列與其他項目的關聯圖。</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>METADATA</b></td><td>名稱、長度、<b>環狀／線性</b>、所在資料夾。<b>改 topology 就在這裡</b>，匯入的片段忘了設 circular 時回來改。</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>DESCRIPTION</b></td><td>自由文字說明，寫給下一個開這個檔案的人看。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">介-5　編輯工具列</h3>
+  <p>九個控制項，左邊三個管顯示比例，右邊六個才是真正動序列的。</p>
+  <figure class="shot">
+    <div class="pw pw-top" data-img="36-ui-toolbar.png" style="max-width:1240px">
+      <img src="36-ui-toolbar.png" alt="序列編輯器工具列的九個控制項，各有編號">
+      <b class="pin" style="--x:1.6%">1</b><b class="pin" style="--x:5.5%">2</b><b class="pin" style="--x:9.5%">3</b><b class="pin" style="--x:71.2%">4</b><b class="pin" style="--x:77.7%">5</b><b class="pin" style="--x:83.3%">6</b><b class="pin" style="--x:89.2%">7</b><b class="pin" style="--x:94.2%">8</b><b class="pin" style="--x:98.0%">9</b>
+    </div>
+    <figcaption><b>編輯工具列。</b>注意 <span class='ui'>Create</span>、<span class='ui'>Analyze</span>、<span class='ui'>Copy</span> 這時候是淡的——因為還沒選取任何鹼基。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>−</b></td><td>縮小：一行顯示更多鹼基，適合找遠處的 feature。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>滑桿</b></td><td>直接拖曳調整顯示比例。</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>+</b></td><td>放大：字變大、一行鹼基變少，適合看接點。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Create ▾</b></td><td>把<b>選取的範圍</b>變成 annotation、primer、轉譯或新序列。</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>Analyze ▾</b></td><td>對選取範圍做分析：Primer3、BLAST、轉譯、codon 最佳化。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Copy</b></td><td>複製選取的鹼基。</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>Create PDF</b></td><td>把目前的序列與註解輸出成 PDF，印出來帶進實驗室用。</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>⚙ Visibility options</b></td><td>控制地圖上要畫出哪些軌道。<b>打開轉譯就在這裡。</b></td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>🔍</b></td><td>在序列裡搜尋鹼基、註解、轉譯與 primer。<b>驗證接點靠它。</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">前三顆要先選取鹼基才會亮</h4>
+  <p>剛打開序列時 <span class="ui">Create</span>、<span class="ui">Analyze</span>、<span class="ui">Copy</span> 都是淡的，滑鼠停上去會直接告訴你原因：</p>
+  <figure style="max-width:420px">
+    <img src="42-ui-needselect.png" alt="Benchling 提示：Select bases to create features, analyze, or copy">
+    <figcaption><b>在序列上拖曳選出一段，三顆按鍵就會亮起來。</b></figcaption>
+  </figure>
+
+
+  <h4 class="sub4">Create ▾ 裡面有什麼</h4>
+  <figure style="max-width:233px">
+    <img src="43-ui-createmenu.png" alt="Create 選單：Annotation、Primer、Translation、New AA sequence、New DNA、New RNA、New part">
+    <figcaption><b>Create 選單。</b>最常用的是 <span class='ui'>Annotation</span>（把選取範圍標成一個 feature）與 <span class='ui'>Primer</span>。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Annotation</b></td><td>把選取範圍標成一個具名的 feature，之後會畫在註解軌道上。</td></tr>
+        <tr><td><b>Primer ▸</b></td><td>把選取範圍存成 primer。</td></tr>
+        <tr><td><b>Translation ▸</b></td><td>把選取範圍依指定讀框轉譯，胺基酸會顯示在序列下方。<b>檢查 in-frame 很好用。</b></td></tr>
+        <tr><td><b>New AA sequence ▸</b></td><td>由選取範圍產生一條新的胺基酸序列檔。</td></tr>
+        <tr><td><b>New DNA / New RNA ▸</b></td><td>把選取範圍另存成一條新的 DNA 或 RNA 序列。</td></tr>
+        <tr><td><b>New part</b></td><td>建立可重複使用的組裝零件。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">Analyze ▾ 裡面有什麼</h4>
+  <figure style="max-width:242px">
+    <img src="45-ui-analyzemenu.png" alt="Analyze 選單：Run Primer3、Submit to NCBI BLAST、Analyze as translation、Optimize codons">
+    <figcaption><b>Analyze 選單。</b>四個項目都是對<b>目前選取的範圍</b>作用。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Run Primer3</b></td><td>對選取範圍設計 primer，等同 Primers 面板的 Wizard。</td></tr>
+        <tr><td><b>Submit to NCBI BLAST</b></td><td>把選取序列送去 NCBI 比對。</td></tr>
+        <tr><td><b>Analyze as translation</b></td><td>把選取範圍當成蛋白質序列來看。</td></tr>
+        <tr><td><b>Optimize codons ▸</b></td><td>依指定物種做 codon 最佳化。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">⚙ Visibility options：決定地圖上畫什麼</h4>
+  <p>這個選單常被忽略，但它決定你「看不看得到」問題。十個開關：</p>
+  <figure style="max-width:386px">
+    <img src="41-ui-visibility.png" alt="Visibility options 選單的十個開關">
+    <figcaption><b>顯示選項。</b>括號裡的數字是目前序列上的數量，例如 <code>Annotations 5</code> 表示有五個註解。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Annotations</b></td><td>註解軌道。關掉地圖會變很乾淨，但也看不到 feature。</td></tr>
+        <tr><td><b>Primers</b></td><td>已經掛在這條序列上的 primer。</td></tr>
+        <tr><td><b>Primer Bases</b></td><td>顯示 primer 的鹼基本身，而不只是箭頭。</td></tr>
+        <tr><td><b>Cut Sites</b></td><td>限制酶切位標籤。<b>步驟 4 找切位時一定要開。</b></td></tr>
+        <tr><td><b>Complement</b></td><td>互補股。關掉只看單股。</td></tr>
+        <tr><td><b>ORFs ⚙</b></td><td>開放讀框。旁邊的齒輪可以設定最短長度與起始 codon。</td></tr>
+        <tr><td><b>Axis</b></td><td>位置刻度尺。</td></tr>
+        <tr><td><b>Translations ⚙</b></td><td>胺基酸轉譯軌道。<b>驗證 GAPDH-EGFP 是否同框，就是靠這一條。</b></td></tr>
+        <tr><td><b>Amino Acid Indices</b></td><td>在轉譯軌道上加胺基酸編號。</td></tr>
+        <tr><td><b>Show Cuts</b></td><td>在序列上直接畫出切口的位置。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">🔍 搜尋：驗證接點的工具</h4>
+  <figure style="max-width:700px">
+    <img src="46-ui-search.png" alt="Benchling 序列搜尋的進階設定：Bases/Amino Acids、ORF Region、Mismatches allowed">
+    <figcaption><b>搜尋框與進階設定。</b>搜尋框本身會顯示目前的範圍，例如 <code>Search bases in selection (1763-1830)</code>。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Bases / Amino Acids</b></td><td>搜尋 DNA 鹼基，或直接搜尋胺基酸序列。</td></tr>
+        <tr><td><b>Only show results in-frame with an ORF</b></td><td>只留下與某個 ORF 同框的結果。<b>要確認接點落在正確讀框上，勾這個最快。</b></td></tr>
+        <tr><td><b>Mismatches allowed</b></td><td>容許幾個錯配。設 0 表示要完全吻合——驗證自己做出來的接點時就用 0。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">介-6　序列編輯區的每一列代表什麼</h3>
+  <p>編輯區看起來密密麻麻，其實是固定幾種列不斷重複。認得這八種就不會看錯。</p>
+  <figure class="shot">
+    <div class="pw pw-left" data-img="40-ui-body.png" style="max-width:1312px">
+      <img src="40-ui-body.png" alt="序列編輯區的八種列：酶切位標籤、上股、下股、feature 箭頭、gene 軌道、CDS 軌道、source 軌道、刻度">
+      <b class="pin" style="--y:13%;--lx:18px">1</b><b class="pin" style="--y:34%;--lx:48px">2</b><b class="pin" style="--y:41.5%;--lx:18px">3</b><b class="pin" style="--y:48%;--lx:48px">4</b><b class="pin" style="--y:60%;--lx:18px">5</b><b class="pin" style="--y:69.5%;--lx:48px">6</b><b class="pin" style="--y:77%;--lx:18px">7</b><b class="pin" style="--y:94%;--lx:48px">8</b>
+    </div>
+    <figcaption><b>序列編輯區的列。</b>這一段正好落在 <code>egfp CDS</code> 上，可以看到 gene 與 CDS 兩層註解是分開畫的。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>酶切位標籤</b></td><td>限制酶名稱，用細線指到實際切的位置。<b>綠色底表示在目前序列只切一刀</b>（單一切點），灰色表示切超過一刀。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>上股（5&prime;→3&prime;）</b></td><td>正股序列。選取就從這一列拖曳。</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>下股</b></td><td>互補股。可以用 <span class='ui'>Complement</span> 關掉。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>feature 箭頭</b></td><td>綠色箭頭是 ORF 或 primer，箭頭方向就是方向性。</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>gene 軌道</b></td><td>灰色寬條，標示整個基因範圍（含非轉譯區）。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>CDS 軌道</b></td><td>粉紅條，只標示真正會轉譯的區段。<b>做融合蛋白時看的是這一條，不是 gene。</b></td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>source 軌道</b></td><td>淺綠條，記錄這段序列的來源，通常橫跨全長。</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>刻度</b></td><td>鹼基編號。報告位置、填 Target 範圍都看它。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">介-7　右側工具列</h3>
+  <p>六個圖示，點一下右側面板才會展開。圖示沒有文字，但滑鼠停上去會顯示名稱。</p>
+  <div class="railrow">
+  <figure class="shot bare">
+    <div class="pw pw-left" data-img="37-ui-rail.png" style="max-width:130px">
+      <img src="37-ui-rail.png" alt="右側工具列的六個圖示，由上到下編號">
+      <b class="pin" style="--y:6.8%">1</b><b class="pin" style="--y:21.2%">2</b><b class="pin" style="--y:35.6%">3</b><b class="pin" style="--y:50.0%">4</b><b class="pin" style="--y:64.4%">5</b><b class="pin" style="--y:93.2%">6</b>
+    </div>
+  </figure>
+    <div>
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>🔖 Features</b></td><td>這條序列上所有註解的清單，可以直接點進去跳到位置。</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>✂ Digests</b></td><td>限制酶分析與摘要。<b>步驟 4 挑切位、路線 A 切載體都靠它。</b></td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>⇄ Primers</b></td><td>primer 清單與設計入口。詳見 <a href='#primer'>Primer 設計</a>分頁。</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>🕐 Version history</b></td><td>每一次修改的紀錄，<b>做壞了可以還原</b>。</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>☰ Sequence Alignments</b></td><td>序列比對。定序結果回來後，拿來跟設計圖對照。</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>ⓘ Sequence Info</b></td><td>名稱、tags、建立者等基本資料。</td></tr>
+      </tbody>
+    </table>
+  </div>
+      <p class="railcap"><b>右側工具列。</b>第 5 與第 6 之間那顆粉紅色圓鈕<b>不是 Benchling 的功能</b>，是瀏覽器翻譯外掛——看下方說明。</p>
+    </div>
+  </div>
+
+  <figure style="max-width:676px">
+    <img src="28-rail-features.jpg" alt="滑鼠停在書籤圖示上顯示 Features">
+    <figcaption><b>把滑鼠停在圖示上就會顯示名稱。</b>最上面的書籤是 <code>Features</code>。</figcaption>
+  </figure>
+
+  <figure style="max-width:676px">
+    <img src="29-rail-primers.jpg" alt="滑鼠停在雙箭頭圖示上顯示 Primers">
+    <figcaption><b>⇄ 是 <code>Primers</code>，不是比對工具。</b></figcaption>
+  </figure>
+
+  <div class="note"><p><strong>關於那顆粉紅色圓鈕：</strong>如果你的瀏覽器裝了翻譯外掛，它會把自己的按鈕插進這排圖示中間，看起來像 Benchling 的第七個工具。它不是。更麻煩的是它會把介面上的英文蓋掉，讓你找不到按鍵名稱——<b>開始操作前先把它停用。</b></p></div>
+
+  <h3 class="sub">介-8　底部狀態列</h3>
+  <p>沒選取任何東西時，底部只顯示序列長度與兩個入口：</p>
+  <figure style="max-width:510px">
+    <img src="38-ui-statusbar.png" alt="底部狀態列右側的 ASSEMBLY 與 SPLIT WORKSPACE">
+    <figcaption><b>右側兩個入口。</b></figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>ASSEMBLY ▴</b></td><td>開啟組裝精靈。<b>路線 A 與路線 B 都從這裡進去。</b></td></tr>
+        <tr><td><b>SPLIT WORKSPACE</b></td><td>把工作區切成兩欄，例如左邊看序列、右邊看環狀圖，或同時開兩條序列對照。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>一旦選取了一段序列，左側會立刻多出五個數字：</b></p>
+  <figure style="max-width:1100px">
+    <img src="44-ui-selstats.png" alt="選取序列後底部狀態列顯示 BASES、START、END、LENGTH、GC、MELTING TEMP">
+    <figcaption><b>選取後的狀態列。</b>這五個數字是即時算的，不用另外開工具。</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>BASES</b></td><td>整條序列的總長度，不會隨選取改變。</td></tr>
+        <tr><td><b>START / END</b></td><td>選取範圍的起訖位置。</td></tr>
+        <tr><td><b>LENGTH</b></td><td>選取了幾個鹼基。</td></tr>
+        <tr><td><b>GC</b></td><td>選取範圍的 GC 含量。</td></tr>
+        <tr><td><b>MELTING TEMP</b></td><td>選取範圍的熔點。<b>手動設計 primer 時，選起來就能直接讀 Tm 與 GC%，不必另外算。</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><p>介面走完了。接下來可以去 <a href="#goal">Cloning 主軸</a>分頁照步驟做，或先看 <a href="#primer">Primer 設計</a>分頁。</p></div>
 </section>
 
 <section id="s2">
@@ -603,8 +892,13 @@ table.dt tr:last-child td{border-bottom:none}
     </svg>
     <p class="dcap">示意圖 4 — 接點的 codon 對齊。中間那 5 個胺基酸（Ala-Pro-Val-Ala-Thr）就是限制酶 cloning 留下的 scar。</p>
   </div>
+</section>
 
-  <h3 class="sub">5-3　primer 長什麼樣子</h3>
+<section id="primer">
+  <h2 class="sec"><span class="num">◆</span>Primer 設計</h2>
+  <p class="lead">這一分頁把 primer 的事情一次講完：先說 primer 為什麼要多長出一截尾巴，再直接給你本課要用的完整序列，最後示範 Benchling 內建的設計工具怎麼用。做之前請先讀 <a href="#s5">Cloning 主軸的步驟 5</a>，那裡講讀框。</p>
+
+<h3 class="sub">1　primer 要長成什麼樣子</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 180" role="img" aria-label="forward 與 reverse primer 的組成示意圖">
       <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">Forward primer（38 nt）</text>
@@ -639,7 +933,7 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <p>照這組 primer 做出來的 PCR 產物是 <b>1,030 bp</b>：14 bp 的 5′ tail ＋ 1,005 bp 的 GAPDH ＋ 11 bp 的 3′ tail。</p>
-  <h3 class="sub">5-4　完整的 PCR 產物序列</h3>
+  <h3 class="sub">2　完整的 PCR 產物序列（可直接複製）</h3>
   <p>下面是照 5-3 的 primer 做出來的 1,030 bp 產物，已經去掉 stop codon、補好 Kozak 與補框鹼基。可以直接複製，或下載 FASTA 檔上傳到 Benchling，不必自己拼。</p>
   <div class="seqbox">
     <div class="head">
@@ -686,7 +980,7 @@ table.dt tr:last-child td{border-bottom:none}
     </table>
   </div>
   <p style="font-size:14.5px;color:var(--muted)">另外也可以只下載不含 stop codon 的 GAPDH CDS： <a href="hGAPDH_CDS_1005bp_no_stop.fasta" download>hGAPDH_CDS_1005bp_no_stop.fasta</a></p>
-  <h3 class="sub">5-5　用 Benchling 設計 primer</h3>
+  <h3 class="sub">3　用 Benchling 的工具設計 primer</h3>
   <p>前面的 primer 是手算出來的。Benchling 內建 primer 設計工具，可以把黏合區交給它算，你只要負責接上 tail。</p>
 
   <h4 style="font-size:15px;margin:18px 0 6px">開啟 primer 面板</h4>
@@ -741,8 +1035,7 @@ table.dt tr:last-child td{border-bottom:none}
     </table>
   </div>
   <p>勾選想要的那幾組後按 <span class="ui">Save Selected Primers</span> 存進序列，或 <span class="ui">Export as CSV</span> 匯出下單用。</p>
-  <div class="warnbox"><p><strong>Wizard 不會幫你加 tail。</strong>它算出來的是「能黏在模板上」的那一段，不含酶切位、保護鹼基與 Kozak。做 cloning 時，把 Wizard 算出的黏合區接上 <a href="#s5">5-3</a> 的 tail，或直接用 <span class="ui">Manual</span> 輸入完整序列。本課用的那對 primer 已經列在 5-4，可以直接用。</p></div>
-
+  <div class="warnbox"><p><strong>Wizard 不會幫你加 tail。</strong>它算出來的是「能黏在模板上」的那一段，不含酶切位、保護鹼基與 Kozak。做 cloning 時，把 Wizard 算出的黏合區接上 上面第 1 節 的 tail，或直接用 <span class="ui">Manual</span> 輸入完整序列。本課用的那對 primer 已經列在 5-4，可以直接用。</p></div>
 </section>
 
 <section id="routes">
@@ -792,7 +1085,7 @@ table.dt tr:last-child td{border-bottom:none}
       </div>
 
       <h3 class="sub">A-1　把 PCR 產物放進 Benchling</h3>
-      <p>這裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。 序列與 FASTA 檔見 <a href="#s5">5-4</a>，不用自己拼。</p>
+      <p>這裡直接把設計好的 PCR 產物當成一條序列上傳。用 <span class="ui">UPLOAD FILES</span> 分頁丟入 FASTA 檔即可。 序列與 FASTA 檔見 <a href="#primer">section 2 of the Primer design tab</a>，不用自己拼。</p>
       <figure>
         <img src="15-upload-pcr.jpg" alt="Benchling 上傳 FASTA 檔完成，顯示 GAPDH_PCR_product_EcoRI_AgeI_1030bp">
         <figcaption><b>上傳完成。</b>建立出 <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code>，型態是 linear DNA。注意這一列也有 <span class="ui">Auto-annotate</span> 按鈕可以自動標註。</figcaption>
@@ -1136,5 +1429,190 @@ table.dt tr:last-child td{border-bottom:none}
 })();
 </script>
 
+
+<script id="restructure">
+(function(){
+  var L = document.documentElement.lang === "en";
+  var T = L
+    ? {ui:"Interface", clone:"Cloning walkthrough", primer:"Primer design",
+       all:"Expand all", none:"Collapse all"}
+    : {ui:"Benchling 介面", clone:"Cloning 主軸", primer:"Primer 設計",
+       all:"全部展開", none:"全部收合"};
+
+  var GROUPS = [
+    {k:"ui",     label:T.ui,     ids:["ui"]},
+    {k:"clone",  label:T.clone,  ids:["goal","concept","s1","s2","s3","s4","s5","routes","s7","trouble","sources"]},
+    {k:"primer", label:T.primer, ids:["primer"]}
+  ];
+
+  var toc = document.querySelector("nav.toc");
+  if(!toc) return;
+  var host = document.createElement("div");
+  host.className = "wrap tabshost";
+  var bar = document.createElement("div");
+  bar.className = "maintabs"; bar.setAttribute("role","tablist");
+  toc.insertBefore(bar, toc.firstElementChild);
+
+  var panels = {}, order = [];
+  GROUPS.forEach(function(g){
+    var b = document.createElement("button");
+    b.type="button"; b.className="mtab"; b.id="mtab-"+g.k;
+    b.setAttribute("role","tab"); b.setAttribute("aria-controls","mp-"+g.k);
+    b.textContent = g.label;
+    b.addEventListener("click", function(){ select(g.k, true); });
+    bar.appendChild(b);
+
+    var p = document.createElement("div");
+    p.className="mpanel"; p.id="mp-"+g.k;
+    p.setAttribute("role","tabpanel"); p.setAttribute("aria-labelledby","mtab-"+g.k);
+    p.setAttribute("data-key", g.k);
+    host.appendChild(p);
+    panels[g.k]=p; order.push(g.k);
+    g.ids.forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) p.appendChild(s);
+    });
+  });
+
+  var xall = document.createElement("button");
+  xall.type="button"; xall.className="xall"; xall.textContent=T.all;
+  bar.appendChild(xall);
+
+  toc.parentNode.insertBefore(host, toc.nextSibling);
+  // 收掉搬空的容器
+  document.querySelectorAll(".wrap").forEach(function(w){
+    if(w!==host && !w.querySelector("section,style,h1,h2,p,div,svg")) w.style.display="none";
+  });
+
+  /* ---------- 手風琴 ---------- */
+  var accs = [];
+  Array.prototype.forEach.call(panels.clone.querySelectorAll("section[id]"), function(sec){
+    var h = sec.querySelector("h2.sec");
+    if(!h) return;
+    var body = document.createElement("div");
+    body.className = "accbody";
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    sec.appendChild(body);
+    sec.classList.add("acc");
+    h.setAttribute("role","button");
+    h.setAttribute("tabindex","0");
+    h.setAttribute("aria-expanded","false");
+    h.addEventListener("click", function(){ toggle(sec); });
+    h.addEventListener("keydown", function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(sec); }
+    });
+    accs.push(sec);
+  });
+
+  var expanded = false;
+  function setOpen(sec, on){
+    sec.classList.toggle("open", on);
+    var h = sec.querySelector("h2.sec");
+    if(h) h.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  function openOnly(sec){
+    accs.forEach(function(s){ setOpen(s, s===sec); });
+  }
+  function toggle(sec){
+    if(expanded){ setOpen(sec, !sec.classList.contains("open")); return; }
+    if(sec.classList.contains("open")) setOpen(sec,false);
+    else openOnly(sec);
+  }
+  xall.addEventListener("click", function(){
+    expanded = !expanded;
+    accs.forEach(function(s){ setOpen(s, expanded); });
+    xall.textContent = expanded ? T.none : T.all;
+  });
+  if(accs.length) setOpen(accs[0], true);
+
+  /* ---------- 目錄 ---------- */
+  function buildToc(k){
+    var p = panels[k], ul = toc.querySelector("ol,ul");
+    if(!ul) return;
+    var secs = p.querySelectorAll("section[id]");
+    var items = [];
+    if(secs.length > 1){
+      Array.prototype.forEach.call(secs, function(s){
+        var h = s.querySelector("h2.sec"); if(!h) return;
+        items.push([s.id, label(h)]);
+      });
+    } else {
+      Array.prototype.forEach.call(p.querySelectorAll("h3.sub"), function(h){
+        if(!h.id) h.id = "h-" + Math.random().toString(36).slice(2,8);
+        var tt = h.textContent.trim();
+        items.push([h.id, tt.length>15 ? tt.slice(0,14)+"\u2026" : tt]);
+      });
+    }
+    ul.innerHTML = "";
+    items.forEach(function(it){
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + it[0]; a.textContent = it[1];
+      a.addEventListener("click", function(e){ e.preventDefault(); go(it[0]); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  function label(h){
+    var n = h.querySelector(".num");
+    var t = h.textContent;
+    if(n) t = t.replace(n.textContent, "");
+    t = t.trim();
+    return t.length > 16 ? t.slice(0,15) + "…" : t;
+  }
+
+  /* ---------- 切換與定位 ---------- */
+  var current = null;
+  function select(k, scroll){
+    if(!panels[k]) return;
+    current = k;
+    order.forEach(function(o){
+      panels[o].hidden = (o !== k);
+      var b = document.getElementById("mtab-"+o);
+      if(b) b.setAttribute("aria-selected", o===k ? "true" : "false");
+    });
+    xall.style.display = (k === "clone") ? "" : "none";
+    buildToc(k);
+    if(scroll){
+      var y = host.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({top:y, behavior:"smooth"});
+    }
+  }
+  function go(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var p = el.closest(".mpanel");
+    if(p) select(p.getAttribute("data-key"), false);
+    var sec = el.closest(".acc");
+    if(sec && !expanded) openOnly(sec);
+    else if(sec) setOpen(sec, true);
+    var target = sec || el;
+    requestAnimationFrame(function(){
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({top:y, behavior:"smooth"});
+      try{ history.replaceState(null,"","#"+id); }catch(e){}
+    });
+  }
+  window.gotoSection = go;
+
+  // 頁內連結一律走 go()
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if(!id || !document.getElementById(id)) return;
+    if(a.closest("nav.toc")) return;
+    e.preventDefault(); go(id);
+  });
+
+  window.addEventListener("hashchange", function(){
+    var id = location.hash.slice(1);
+    if(id && document.getElementById(id)) go(id);
+  });
+
+  var h = location.hash.slice(1);
+  if(h && document.getElementById(h)) { select("ui", false); go(h); }
+  else select("ui", false);
+})();
+</script>
 </body>
 </html>

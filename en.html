@@ -38,6 +38,78 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style id="restyle">
+/* ---- 標註截圖 ---- */
+.shot{margin:18px 0}
+.pw{position:relative;background:var(--surface2)}
+.pw img{display:block;width:100%}
+.pw-top{padding-top:26px}
+.pw-left{padding-left:32px}
+.pin{position:absolute;left:var(--x,50%);top:var(--y,50%);width:20px;height:20px;
+ margin:-10px 0 0 -10px;border-radius:50%;background:var(--accent);color:#fff;
+ font:700 11.5px/20px var(--mono);text-align:center;box-shadow:0 0 0 2.5px #fff;z-index:3}
+.pw-top .pin{top:13px}
+.pw-left .pin{left:var(--lx,16px)}
+.pw{margin-left:auto;margin-right:auto}
+figure.shot.bare{border:none;background:none;margin:0}
+.railrow{display:flex;gap:22px;align-items:flex-start;margin:18px 0}
+.railrow>figure{flex:none}
+.railrow>div{flex:1;min-width:0}
+.railrow .scroller{margin:0}
+.railcap{font-size:13.5px;color:var(--muted);margin:10px 0 0;max-width:none}
+.railcap b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.railrow{display:block}.railrow>figure{margin-bottom:14px}}
+.pn{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--accent);
+ color:#fff;font:700 11.5px/20px var(--mono);text-align:center}
+table.pinlist td:first-child{width:30px;padding-right:0}
+h4.sub4{font-size:15.5px;margin:22px 0 7px;color:var(--ink)}
+
+/* ---- 主分頁 ---- */
+.tabshost{padding-top:4px}
+nav.toc{padding-top:0!important}
+.maintabs{display:flex;gap:3px;align-items:center;max-width:900px;margin:0 auto 7px;
+ padding:0 20px;border-bottom:1px solid var(--line)}
+.mtab{font-family:var(--body);font-size:14.5px;font-weight:700;color:var(--muted);
+ background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;
+ padding:11px 14px;cursor:pointer;white-space:nowrap;border-radius:6px 6px 0 0}
+.mtab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface)}
+.mtab:hover{color:var(--ink)}
+.mtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mpanel[hidden]{display:none}
+.xall{margin-left:auto;font:600 12px var(--body);color:var(--muted);background:none;
+ border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;align-self:center}
+.xall:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ---- 手風琴 ---- */
+.acc{padding-top:0!important;margin-top:10px;border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);overflow:hidden;scroll-margin-top:100px}
+.acc>h2.sec{margin:0;padding:17px 46px 17px 18px;cursor:pointer;position:relative;
+ font-size:clamp(17px,2.6vw,20px);gap:10px;background:var(--surface);
+ border-bottom:1px solid transparent;transition:border-color .12s}
+.acc>h2.sec:hover{background:var(--surface2)}
+.acc>h2.sec::after{content:"";position:absolute;right:19px;top:50%;width:9px;height:9px;
+ margin-top:-6px;border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);
+ transform:rotate(45deg);transition:transform .16s}
+.acc.open>h2.sec{border-bottom-color:var(--line)}
+.acc.open>h2.sec::after{transform:rotate(-135deg);margin-top:-2px}
+.acc>h2.sec:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.accbody{display:none;padding:4px 18px 22px}
+.acc.open>.accbody{display:block}
+.accbody>*:first-child{margin-top:12px}
+.accbody .lead{margin-top:10px}
+@media(max-width:640px){.acc>h2.sec{padding:15px 40px 15px 14px}.accbody{padding:2px 14px 18px}}
+
+@media print{
+ .maintabs,.xall{display:none!important}
+ .mpanel{display:block!important}
+ .mpanel[hidden]{display:block!important}
+ .acc{border:none;background:none;margin-top:0}
+ .acc>h2.sec{padding:0;background:none;border-bottom:none}
+ .acc>h2.sec::after{display:none}
+ .accbody{display:block!important;padding:0}
+}
+</style>
 </head>
 <body>
 
@@ -119,7 +191,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     <div><dt>Final construct</dt><dd>5,715 bp</dd></div>
   </dl>
   <div class="getpage">
-    <a class="dl" href="GAPDH-EGFP-Benchling-handout-en.pdf" download>Download the PDF handout <span>29 pages · A4</span></a>
+    <a class="dl" href="GAPDH-EGFP-Benchling-handout-en.pdf" download>Download the PDF handout <span>49 pages · A4</span></a>
     <div class="qrcard">
       <span class="qrimg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#111" d="M4 4.5h7m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m8 0h1m3 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m4 0h1m1 0h1m2 0h1m-23 1h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m-32 1h2m2 0h1m1 0h2m8 0h4m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h2m1 0h2m1 0h2m4 0h1m1 0h1m1 0h2m4 0h2m2 0h4m1 0h2m-33 1h1m7 0h2m3 0h3m4 0h1m1 0h4m1 0h1m1 0h1m1 0h1m-30 1h5m2 0h2m1 0h1m4 0h1m4 0h3m3 0h2m1 0h1m-32 1h3m2 0h1m1 0h3m3 0h1m2 0h1m1 0h2m4 0h1m2 0h1m1 0h3m-31 1h1m1 0h2m1 0h1m2 0h2m1 0h5m2 0h2m1 0h1m3 0h1m-27 1h6m3 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-29 1h1m3 0h2m2 0h3m2 0h1m2 0h1m1 0h2m3 0h2m1 0h3m-29 1h1m5 0h2m1 0h1m3 0h1m2 0h1m1 0h2m1 0h4m1 0h2m1 0h2m-33 1h2m1 0h4m2 0h4m1 0h3m4 0h1m3 0h4m1 0h2m-32 1h1m4 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m2 0h5m1 0h1m3 0h1m-32 1h3m2 0h2m1 0h2m1 0h1m2 0h4m2 0h1m7 0h3m-32 1h5m2 0h1m2 0h1m1 0h4m2 0h3m2 0h1m2 0h1m2 0h1m2 0h1m-30 1h1m2 0h3m1 0h2m2 0h1m2 0h2m4 0h2m1 0h3m2 0h2m-32 1h1m3 0h1m1 0h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m-30 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m4 0h5m3 0h1m-25 1h1m3 0h5m2 0h6m3 0h2m1 0h1m-32 1h7m1 0h1m3 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h2m3 0h1m4 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m3 0h3m2 0h1m1 0h9m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m5 0h1m4 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h2m4 0h2m1 0h2m-31 1h1m5 0h1m3 0h2m2 0h1m1 0h2m1 0h1m3 0h2m1 0h3m3 0h1m-33 1h7m1 0h1m1 0h3m1 0h4m1 0h5m1 0h2m1 0h1m1 0h1"/></g></svg></span>
       <div class="qrtxt"><b>Scan to open this page</b><span>chenyc0901.github.io/gapdh-egfp-benchling/en.html</span></div>
@@ -292,115 +364,332 @@ table.dt tr:last-child td{border-bottom:none}
 </section>
 
 <section id="ui">
-  <h2 class="sec"><span class="num">◆</span>Getting oriented in the Benchling interface</h2>
-  <p class="lead">The editor always splits into the same five regions. Learn them once and you will not have to hunt for anything later.</p>
-  <figure>
-    <img src="27-interface.jpg" alt="Layout diagram of the Benchling editor: far-left navigation rail, project panel, sequence editor, right panel, right toolbar, bottom status bar">
-    <figcaption><b>The editor as a whole.</b>All five regions are visible here, and every step that follows happens on this layout.</figcaption>
+  <h2 class="sec"><span class="num">◆</span>A full tour of the Benchling interface</h2>
+  <p class="lead">This page walks through every region and every button you can see in the editor. Learn where things are first, and you will not be hunting for a button while also trying to remember the next step. The screenshots come from the 5,715 bp fusion plasmid this course builds.</p>
+
+  <h3 class="sub">UI-1　The layout: seven regions</h3>
+  <p>Whichever sequence you open, the screen is always these seven regions. Remember the numbers — each section below zooms into one of them.</p>
+  <figure class="shot">
+    <div class="pw" data-img="34-ui-overview.jpg" style="max-width:1240px">
+      <img src="34-ui-overview.jpg" alt="The whole Benchling editor with its seven regions numbered">
+      <b class="pin" style="--x:2.2%;--y:30%">1</b><b class="pin" style="--x:13%;--y:62%">2</b><b class="pin" style="--x:70%;--y:7.5%">3</b><b class="pin" style="--x:62%;--y:13.5%">4</b><b class="pin" style="--x:55%;--y:56%">5</b><b class="pin" style="--x:97.8%;--y:30%">6</b><b class="pin" style="--x:79%;--y:97%">7</b>
+    </div>
+    <figcaption><b>The editor as a whole.</b>The numbers match the table below and the sections that follow.</figcaption>
   </figure>
-  <div class="diagram">
-    <svg viewBox="0 0 760 260" role="img" aria-label="Layout diagram of the Benchling editor: far-left navigation rail, project panel, sequence editor, right panel, right toolbar, bottom status bar">
-      <rect x="6" y="30" width="34" height="212" rx="5" fill="var(--accent)" opacity="0.88"/>
-      <text x="23" y="140" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700" transform="rotate(-90 23 140)">nav rail</text>
-      <rect x="46" y="30" width="150" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="121" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">project panel</text>
-      <g fill="var(--line)">
-        <rect x="58" y="62" width="126" height="13" rx="3"/><rect x="58" y="82" width="126" height="13" rx="3"/>
-        <rect x="58" y="102" width="126" height="13" rx="3"/><rect x="58" y="122" width="126" height="13" rx="3"/>
-      </g>
-      <rect x="202" y="30" width="316" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
-      <rect x="202" y="30" width="316" height="22" rx="5" fill="var(--surface2)"/>
-      <text x="360" y="45" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-weight="700">view tabs</text>
-      <text x="360" y="70" text-anchor="middle" font-size="10.5" fill="var(--muted)">toolbar</text>
-      <g stroke="var(--muted)" stroke-width="1.1" opacity=".55">
-        <line x1="216" y1="92" x2="504" y2="92"/><line x1="216" y1="104" x2="504" y2="104"/>
-      </g>
-      <rect x="216" y="118" width="190" height="11" rx="3" fill="var(--egfp)" opacity=".6"/>
-      <rect x="216" y="134" width="288" height="11" rx="3" fill="var(--accent)" opacity=".45"/>
-      <text x="360" y="176" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">sequence editor</text>
-      <rect x="524" y="30" width="186" height="212" rx="5" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="617" y="50" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-weight="700">right panel</text>
-      <text x="617" y="68" text-anchor="middle" font-size="10" fill="var(--muted)">follows the toolbar</text>
-      <rect x="716" y="30" width="38" height="212" rx="5" fill="#fff" stroke="var(--line)"/>
-      <g fill="var(--muted)"><circle cx="735" cy="52" r="5"/><circle cx="735" cy="78" r="5"/><circle cx="735" cy="104" r="5"/>
-         <circle cx="735" cy="130" r="5"/><circle cx="735" cy="156" r="5"/><circle cx="735" cy="182" r="5"/></g>
-      <text x="735" y="222" text-anchor="middle" font-size="10" fill="var(--ink)" font-weight="700" transform="rotate(-90 735 222)">toolbar</text>
-      <rect x="6" y="246" width="748" height="12" rx="3" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="380" y="256" text-anchor="middle" font-size="9.5" fill="var(--muted)">status bar</text>
-      <g font-size="10" font-family="var(--mono)" fill="var(--accent)" font-weight="700">
-        <text x="23" y="22" text-anchor="middle">1</text><text x="121" y="22" text-anchor="middle">2</text>
-        <text x="360" y="22" text-anchor="middle">3</text><text x="617" y="22" text-anchor="middle">4</text>
-        <text x="735" y="22" text-anchor="middle">5</text>
-      </g>
-    </svg>
-    <p class="dcap">Diagram A — where the five regions sit. The numbers match the table below.</p>
-  </div>
 
   <div class="scroller">
-    <table class="dt">
+    <table class="dt pinlist">
       <tbody>
-        <tr><td><b>1</b></td><td>Far-left nav rail</td><td>Home, Projects, Search, Create, Registries, Model Hub, External data, notifications. This spans all of Benchling, not just the sequence editor.</td></tr>
-        <tr><td><b>2</b></td><td>Project panel</td><td>Your projects and the sequences inside them. <span class="ui">+</span> at the top right adds something new; <span class="ui">&gt;</span> collapses the whole panel.</td></tr>
-        <tr><td><b>3</b></td><td>Sequence editor</td><td>The main working area: view tabs and toolbar on top, the sequence itself and its annotation tracks below.</td></tr>
-        <tr><td><b>4</b></td><td>Right panel</td><td>Shows whichever tool is selected in the right toolbar — digest results, primer lists and so on.</td></tr>
-        <tr><td><b>5</b></td><td>Right toolbar</td><td>Six icons that decide what the right panel displays.</td></tr>
-        <tr><td><b>6</b></td><td>Bottom status bar</td><td><span class="ui">BASES</span> on the left is the sequence length; on the right, <span class="ui">ASSEMBLY</span> opens the assembly wizard and <span class="ui">SPLIT WORKSPACE</span> splits the area into two columns.</td></tr>
+        <tr><td><b class="pn">1</b></td><td><b>Far-left nav rail</b></td><td>Spans all of Benchling, not just the sequence editor. Always on the left, fixed width.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>Project panel</b></td><td>Your projects and the sequences in them. Collapses entirely to give the sequence more room.</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>View tabs</b></td><td>Different views of the same sequence: bases, linear map, circular map, metadata and so on.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Editor toolbar</b></td><td>The buttons that act on the sequence: zoom, create, analyze, copy, export, visibility, search.</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>Sequence editor</b></td><td>The main working area — bases, annotation tracks, cut sites and the ruler.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Right toolbar</b></td><td>Six icons deciding which tool opens in the right panel. The panel only appears once you click one.</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>Bottom status bar</b></td><td>Length and selection figures on the left; assembly and split workspace on the right.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 class="sub">View tabs in the sequence editor</h3>
+
+  <h3 class="sub">UI-2　The far-left nav rail</h3>
+  <p>Nine items, top to bottom. This course only uses <b>Projects</b>; recognising the rest is enough.</p>
+  <div class="railrow">
+  <figure class="shot bare">
+    <div class="pw pw-left" data-img="47-ui-navrail.png" style="max-width:97px">
+      <img src="47-ui-navrail.png" alt="The nine icons of the Benchling far-left nav rail, numbered top to bottom">
+      <b class="pin" style="--y:4.7%">1</b><b class="pin" style="--y:15.4%">2</b><b class="pin" style="--y:26.8%">3</b><b class="pin" style="--y:38.1%">4</b><b class="pin" style="--y:49.4%">5</b><b class="pin" style="--y:60.8%">6</b><b class="pin" style="--y:72.1%">7</b><b class="pin" style="--y:83.5%">8</b><b class="pin" style="--y:94.7%">9</b>
+    </div>
+  </figure>
+    <div>
   <div class="scroller">
-    <table class="dt">
+    <table class="dt pinlist">
       <tbody>
-        <tr><td><span class="ui">SEQUENCE MAP</span></td><td>The sequence itself with annotations, cut sites and amino acid tracks. The default view.</td></tr>
-        <tr><td><span class="ui">LINEAR MAP</span></td><td>The whole sequence squashed onto one line, for seeing the overall layout.</td></tr>
-        <tr><td><span class="ui">PLASMID</span></td><td>The circular map. This tab only appears for sequences set to circular.</td></tr>
-        <tr><td><span class="ui">DESCRIPTION</span></td><td>Free text notes.</td></tr>
-        <tr><td><span class="ui">METADATA</span></td><td>Name, length, <b>circular vs linear</b>, folder. Topology is changed here.</td></tr>
-        <tr><td><span class="ui">ENTITY MAP</span></td><td>How this sequence relates to other items.</td></tr>
-        <tr><td><span class="ui">RELEVANT ITEMS</span></td><td>Other files that reference this sequence.</td></tr>
+        <tr><td><b class="pn">1</b></td><td><b>Home</b></td><td>The Benchling home page, showing what you opened recently.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>Projects</b></td><td>The project list. <b>This course lives here throughout.</b></td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>Search</b></td><td>Searches sequences, folders and entries across your whole account.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Create</b></td><td>New sequence, folder, notebook entry and so on.</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>Registries</b></td><td>A controlled registry of entities; labs keep their formally numbered plasmids here. Not needed in class.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Model Hub</b></td><td>Data model configuration — an administrator feature.</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>External data</b></td><td>Links to outside data sources.</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>Notifications</b></td><td>The bell.</td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>Account</b></td><td>The round avatar at the very bottom: sign out and personal settings.</td></tr>
+      </tbody>
+    </table>
+  </div>
+      <p class="railcap"><b>The nav rail.</b>Every name here is the tooltip that actually appears when you hover the icon.</p>
+    </div>
+  </div>
+
+
+  <h3 class="sub">UI-3　The project panel</h3>
+  <p>Finding sequences and making folders both happen here. Ten things you can click:</p>
+  <figure class="shot">
+    <div class="pw" data-img="39-ui-leftpanel.png" style="max-width:720px">
+      <img src="39-ui-leftpanel.png" alt="The Benchling project panel with ten clickable positions numbered">
+      <b class="pin" style="--x:28%;--y:8%">1</b><b class="pin" style="--x:64%;--y:8%">2</b><b class="pin" style="--x:84%;--y:8%">3</b><b class="pin" style="--x:93%;--y:8%">4</b><b class="pin" style="--x:25%;--y:23%">5</b><b class="pin" style="--x:57%;--y:37%">6</b><b class="pin" style="--x:31%;--y:47%">7</b><b class="pin" style="--x:59%;--y:47%">8</b><b class="pin" style="--x:93%;--y:47%">9</b><b class="pin" style="--x:40%;--y:62%">10</b>
+    </div>
+    <figcaption><b>The project panel.</b>The two buttons at the top right earn their keep: <span class='ui'>&gt;</span> collapses the panel so the sequence gets wider, <span class='ui'>+</span> adds something new.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>Projects &amp; Templates</b></td><td>The panel heading, telling you what is currently listed.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>▾</b></td><td>Switches what the panel lists (projects, templates and so on).</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>&gt;</b></td><td>Collapses the whole panel. <b>Press this when the sequence feels cramped</b> — the editor widens immediately.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>+</b></td><td>New project, folder, sequence or notebook entry. <b>This is the button step 1 uses.</b></td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>PROJECTS / TEMPLATE COLLECTIONS</b></td><td>Two tabs: your projects, and template collections.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Search</b></td><td>Searches within this panel only — not the same as the global Search in the nav rail.</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>My projects ▾</b></td><td>Switches between your own projects and everything you can see. Look here first when a shared project seems missing.</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>All active ▾</b></td><td>Filters out archived items.</td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>Filter icon</b></td><td>Finer sorting and filtering.</td></tr>
+        <tr><td><b class="pn">10</b></td><td><b>Project row</b></td><td>Click to expand; the sequence files are inside. The small text under each row is the owner.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 class="sub">The editor toolbar</h3>
+
+  <h3 class="sub">UI-4　View tabs</h3>
+  <p>Eight ways of looking at one sequence. Switching tabs <b>changes nothing in the sequence</b> — it only changes the view.</p>
+  <figure class="shot">
+    <div class="pw pw-top" data-img="35-ui-viewtabs.png" style="max-width:1240px">
+      <img src="35-ui-viewtabs.png" alt="The eight view tabs above the sequence editor, numbered">
+      <b class="pin" style="--x:6.6%">1</b><b class="pin" style="--x:19.1%">2</b><b class="pin" style="--x:29.2%">3</b><b class="pin" style="--x:41.7%">4</b><b class="pin" style="--x:57.0%">5</b><b class="pin" style="--x:69.7%">6</b><b class="pin" style="--x:80.4%">7</b><b class="pin" style="--x:91.5%">8</b>
+    </div>
+    <figcaption><b>The view tabs.</b>Which tabs appear depends on the sequence: <span class='ui'>PLASMID</span> only for circular ones, <span class='ui'>ASSEMBLY HISTORY</span> only for sequences built by the assembly wizard — this one happens to have both.</figcaption>
+  </figure>
+
   <div class="scroller">
-    <table class="dt">
+    <table class="dt pinlist">
       <tbody>
-        <tr><td><span class="ui">− ● +</span></td><td>Zoom the sequence display.</td></tr>
-        <tr><td><span class="ui">Create</span></td><td><b>Greyed out until you select bases.</b>Turns a selection into an annotation, a primer or a translation.</td></tr>
-        <tr><td><span class="ui">Analyze</span></td><td>Runs analyses on the selection.</td></tr>
-        <tr><td><span class="ui">Copy</span></td><td>Copies the selected sequence.</td></tr>
-        <tr><td><span class="ui">Create PDF</span></td><td>Exports the sequence and its annotations as a PDF.</td></tr>
-        <tr><td><span class="ui">⚙ Visibility options</span></td><td>Controls which tracks are drawn on the map.</td></tr>
-        <tr><td><span class="ui">🔍</span></td><td>Searches bases, annotations, translations and primers. This is what verifies the junction.</td></tr>
+        <tr><td><b class="pn">1</b></td><td><b>SEQUENCE MAP</b></td><td>The default. Bases laid out row by row with annotations, cut sites and a ruler. Most work happens here.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>LINEAR MAP</b></td><td>The whole sequence squashed onto one line, for overall layout and relative feature positions.</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>PLASMID</b></td><td>The circular map. <b>Only appears when topology is set to circular.</b>The final map is read here.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>ASSEMBLY HISTORY</b></td><td>How this sequence was built: which fragments, which assembly method. <b>Only on assembly products.</b></td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>RELEVANT ITEMS</b></td><td>Other files that reference this sequence.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>ENTITY MAP</b></td><td>How this sequence relates to other items.</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>METADATA</b></td><td>Name, length, <b>circular vs linear</b>, folder. <b>Topology is changed here</b> — come back when an imported fragment was left linear by mistake.</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>DESCRIPTION</b></td><td>Free text for whoever opens the file next.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 class="sub">The six icons in the right toolbar</h3>
+
+  <h3 class="sub">UI-5　The editor toolbar</h3>
+  <p>Nine controls: the left three handle display scale, the right six actually act on the sequence.</p>
+  <figure class="shot">
+    <div class="pw pw-top" data-img="36-ui-toolbar.png" style="max-width:1240px">
+      <img src="36-ui-toolbar.png" alt="The nine controls of the sequence editor toolbar, numbered">
+      <b class="pin" style="--x:1.6%">1</b><b class="pin" style="--x:5.5%">2</b><b class="pin" style="--x:9.5%">3</b><b class="pin" style="--x:71.2%">4</b><b class="pin" style="--x:77.7%">5</b><b class="pin" style="--x:83.3%">6</b><b class="pin" style="--x:89.2%">7</b><b class="pin" style="--x:94.2%">8</b><b class="pin" style="--x:98.0%">9</b>
+    </div>
+    <figcaption><b>The editor toolbar.</b>Note that <span class='ui'>Create</span>, <span class='ui'>Analyze</span> and <span class='ui'>Copy</span> are faded here — nothing is selected yet.</figcaption>
+  </figure>
+
   <div class="scroller">
-    <table class="dt">
+    <table class="dt pinlist">
       <tbody>
-        <tr><td style="font-size:17px">🔖</td><td><b>Features</b></td><td>Every annotation on the sequence, as a list.</td></tr>
-        <tr><td style="font-size:17px">✂</td><td><b>Digests</b></td><td>Restriction analysis and digests. Step 4 and route A both run on this.</td></tr>
-        <tr><td style="font-size:17px">⇄</td><td><b>Primers</b></td><td>The primer list and the design entry point. See 5-5.</td></tr>
-        <tr><td style="font-size:17px">🕐</td><td><b>Version history</b></td><td>Every edit, with the option to roll back.</td></tr>
-        <tr><td style="font-size:17px">☰</td><td><b>Sequence Alignments</b></td><td>Alignments, for checking sequencing reads against the design.</td></tr>
-        <tr><td style="font-size:17px">ⓘ</td><td><b>Sequence Info</b></td><td>Name, tags, author and other basics.</td></tr>
+        <tr><td><b class="pn">1</b></td><td><b>−</b></td><td>Zoom out: more bases per row, good for finding a distant feature.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>Slider</b></td><td>Drag to set the display scale directly.</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>+</b></td><td>Zoom in: larger text, fewer bases per row, good for reading a junction.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Create ▾</b></td><td>Turns <b>the selection</b> into an annotation, a primer, a translation or a new sequence.</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>Analyze ▾</b></td><td>Runs analyses on the selection: Primer3, BLAST, translation, codon optimization.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>Copy</b></td><td>Copies the selected bases.</td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>Create PDF</b></td><td>Exports the sequence and annotations as a PDF to print and take to the bench.</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>⚙ Visibility options</b></td><td>Controls which tracks are drawn. <b>Translations are switched on here.</b></td></tr>
+        <tr><td><b class="pn">9</b></td><td><b>🔍</b></td><td>Searches bases, annotations, translations and primers. <b>This is what verifies a junction.</b></td></tr>
       </tbody>
     </table>
   </div>
-  <figure>
-    <img src="28-rail-features.jpg" alt="Tooltip showing Features on the bookmark icon">
+
+
+  <h4 class="sub4">The first three need a selection</h4>
+  <p>On a freshly opened sequence <span class="ui">Create</span>, <span class="ui">Analyze</span> and <span class="ui">Copy</span> are all faded, and hovering tells you why:</p>
+  <figure style="max-width:420px">
+    <img src="42-ui-needselect.png" alt="Benchling tooltip: Select bases to create features, analyze, or copy">
+    <figcaption><b>Drag across a stretch of sequence and all three light up.</b></figcaption>
+  </figure>
+
+
+  <h4 class="sub4">What is inside Create ▾</h4>
+  <figure style="max-width:233px">
+    <img src="43-ui-createmenu.png" alt="The Create menu: Annotation, Primer, Translation, New AA sequence, New DNA, New RNA, New part">
+    <figcaption><b>The Create menu.</b>The two you will reach for are <span class='ui'>Annotation</span> (label the selection as a feature) and <span class='ui'>Primer</span>.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Annotation</b></td><td>Labels the selection as a named feature, drawn on the annotation track from then on.</td></tr>
+        <tr><td><b>Primer ▸</b></td><td>Saves the selection as a primer.</td></tr>
+        <tr><td><b>Translation ▸</b></td><td>Translates the selection in a chosen frame, showing amino acids under the bases. <b>Handy for checking frame.</b></td></tr>
+        <tr><td><b>New AA sequence ▸</b></td><td>Makes a new amino acid sequence file from the selection.</td></tr>
+        <tr><td><b>New DNA / New RNA ▸</b></td><td>Saves the selection as a new DNA or RNA sequence.</td></tr>
+        <tr><td><b>New part</b></td><td>Creates a reusable assembly part.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">What is inside Analyze ▾</h4>
+  <figure style="max-width:242px">
+    <img src="45-ui-analyzemenu.png" alt="The Analyze menu: Run Primer3, Submit to NCBI BLAST, Analyze as translation, Optimize codons">
+    <figcaption><b>The Analyze menu.</b>All four act on <b>the current selection</b>.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Run Primer3</b></td><td>Designs primers against the selection — the same engine as the Wizard in the Primers panel.</td></tr>
+        <tr><td><b>Submit to NCBI BLAST</b></td><td>Sends the selection to NCBI for a similarity search.</td></tr>
+        <tr><td><b>Analyze as translation</b></td><td>Treats the selection as a protein sequence.</td></tr>
+        <tr><td><b>Optimize codons ▸</b></td><td>Codon-optimizes for a chosen organism.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">⚙ Visibility options: what gets drawn</h4>
+  <p>This menu is easy to overlook, but it decides whether you can even see a problem. Ten switches:</p>
+  <figure style="max-width:386px">
+    <img src="41-ui-visibility.png" alt="The ten switches in the Visibility options menu">
+    <figcaption><b>Visibility options.</b>The number in brackets is how many the sequence currently has — <code>Annotations 5</code> means five annotations.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Annotations</b></td><td>The annotation tracks. Off gives a clean map but hides every feature.</td></tr>
+        <tr><td><b>Primers</b></td><td>Primers already attached to this sequence.</td></tr>
+        <tr><td><b>Primer Bases</b></td><td>Shows the primer bases themselves, not just the arrow.</td></tr>
+        <tr><td><b>Cut Sites</b></td><td>Restriction site labels. <b>Must be on for step 4.</b></td></tr>
+        <tr><td><b>Complement</b></td><td>The complementary strand. Off shows one strand only.</td></tr>
+        <tr><td><b>ORFs ⚙</b></td><td>Open reading frames; the gear sets minimum length and start codon.</td></tr>
+        <tr><td><b>Axis</b></td><td>The position ruler.</td></tr>
+        <tr><td><b>Translations ⚙</b></td><td>The amino acid track. <b>This is what proves GAPDH-EGFP is in frame.</b></td></tr>
+        <tr><td><b>Amino Acid Indices</b></td><td>Adds amino acid numbering to the translation track.</td></tr>
+        <tr><td><b>Show Cuts</b></td><td>Draws the actual cut positions on the sequence.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h4 class="sub4">🔍 Search: the tool that verifies a junction</h4>
+  <figure style="max-width:700px">
+    <img src="46-ui-search.png" alt="Benchling sequence search advanced settings: Bases/Amino Acids, ORF Region, Mismatches allowed">
+    <figcaption><b>The search box and its advanced settings.</b>The box itself states the current scope, e.g. <code>Search bases in selection (1763-1830)</code>.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>Bases / Amino Acids</b></td><td>Search DNA bases, or search an amino acid sequence directly.</td></tr>
+        <tr><td><b>Only show results in-frame with an ORF</b></td><td>Keeps only hits that share a frame with an ORF. <b>The quickest way to confirm a junction landed in the right frame.</b></td></tr>
+        <tr><td><b>Mismatches allowed</b></td><td>How many mismatches to tolerate. Zero means an exact match — use zero when checking a junction you built yourself.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">UI-6　What each row in the sequence editor means</h3>
+  <p>The editor looks dense, but it is a handful of row types repeating. Know these eight and nothing is ambiguous.</p>
+  <figure class="shot">
+    <div class="pw pw-left" data-img="40-ui-body.png" style="max-width:1312px">
+      <img src="40-ui-body.png" alt="The eight row types in the sequence editor: cut site label, top strand, bottom strand, feature arrows, gene track, CDS track, source track, ruler">
+      <b class="pin" style="--y:13%;--lx:18px">1</b><b class="pin" style="--y:34%;--lx:48px">2</b><b class="pin" style="--y:41.5%;--lx:18px">3</b><b class="pin" style="--y:48%;--lx:48px">4</b><b class="pin" style="--y:60%;--lx:18px">5</b><b class="pin" style="--y:69.5%;--lx:48px">6</b><b class="pin" style="--y:77%;--lx:18px">7</b><b class="pin" style="--y:94%;--lx:48px">8</b>
+    </div>
+    <figcaption><b>Rows in the sequence editor.</b>This stretch falls inside <code>egfp CDS</code>, so the gene and CDS annotations are drawn as two separate layers.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>Cut site label</b></td><td>The enzyme name, with a thin line to the actual cut position. <b>A green highlight means it cuts this sequence only once</b>; grey means more than once.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>Top strand (5&prime;→3&prime;)</b></td><td>The forward strand. Selections are dragged along this row.</td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>Bottom strand</b></td><td>The complement. Can be hidden with <span class='ui'>Complement</span>.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>Feature arrows</b></td><td>Green arrows are ORFs or primers; the arrowhead gives the direction.</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>gene track</b></td><td>The wide grey bar marking the whole gene, untranslated regions included.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>CDS track</b></td><td>The pink bar marking only what is actually translated. <b>For a fusion protein this is the track that matters, not gene.</b></td></tr>
+        <tr><td><b class="pn">7</b></td><td><b>source track</b></td><td>The pale green bar recording where the sequence came from; usually spans the full length.</td></tr>
+        <tr><td><b class="pn">8</b></td><td><b>Ruler</b></td><td>Base numbering. Quoting a position or filling in a Target range both read from here.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3 class="sub">UI-7　The right toolbar</h3>
+  <p>Six icons; the right panel only opens once you click one. The icons carry no labels, but hovering names them.</p>
+  <div class="railrow">
+  <figure class="shot bare">
+    <div class="pw pw-left" data-img="37-ui-rail.png" style="max-width:130px">
+      <img src="37-ui-rail.png" alt="The six icons of the right toolbar, numbered top to bottom">
+      <b class="pin" style="--y:6.8%">1</b><b class="pin" style="--y:21.2%">2</b><b class="pin" style="--y:35.6%">3</b><b class="pin" style="--y:50.0%">4</b><b class="pin" style="--y:64.4%">5</b><b class="pin" style="--y:93.2%">6</b>
+    </div>
+  </figure>
+    <div>
+  <div class="scroller">
+    <table class="dt pinlist">
+      <tbody>
+        <tr><td><b class="pn">1</b></td><td><b>🔖 Features</b></td><td>Every annotation on the sequence as a list; click one to jump to it.</td></tr>
+        <tr><td><b class="pn">2</b></td><td><b>✂ Digests</b></td><td>Restriction analysis and digests. <b>Step 4 and cutting the vector in route A both run on this.</b></td></tr>
+        <tr><td><b class="pn">3</b></td><td><b>⇄ Primers</b></td><td>The primer list and design entry point. See the <a href='#primer'>Primer design</a> tab.</td></tr>
+        <tr><td><b class="pn">4</b></td><td><b>🕐 Version history</b></td><td>Every edit, <b>with the option to roll back</b> when something goes wrong.</td></tr>
+        <tr><td><b class="pn">5</b></td><td><b>☰ Sequence Alignments</b></td><td>Alignments — for checking sequencing reads against the design.</td></tr>
+        <tr><td><b class="pn">6</b></td><td><b>ⓘ Sequence Info</b></td><td>Name, tags, author and other basics.</td></tr>
+      </tbody>
+    </table>
+  </div>
+      <p class="railcap"><b>The right toolbar.</b>The pink circular button between 5 and 6 <b>is not a Benchling feature</b> — it is a browser translation extension. See the note below.</p>
+    </div>
+  </div>
+
+  <figure style="max-width:676px">
+    <img src="28-rail-features.jpg" alt="Hovering the bookmark icon shows Features">
     <figcaption><b>Hovering an icon names it.</b>The bookmark at the top is <code>Features</code>.</figcaption>
   </figure>
-  <figure>
-    <img src="29-rail-primers.jpg" alt="Tooltip showing Primers on the arrows icon">
-    <figcaption><b>⇄ is <code>Primers</code>, not an alignment tool.</b>This is where primer design starts.</figcaption>
+
+  <figure style="max-width:676px">
+    <img src="29-rail-primers.jpg" alt="Hovering the arrows icon shows Primers">
+    <figcaption><b>⇄ is <code>Primers</code>, not an alignment tool.</b></figcaption>
   </figure>
-  <div class="note"><p><strong>Watch out:</strong>if your browser has a translation extension installed, a coloured circular button may appear in the middle of this icon strip. That is the extension, not a Benchling feature. Disable it before taking screenshots or projecting — it also overlays text on the interface.</p></div>
+
+  <div class="note"><p><strong>About that pink button:</strong>if your browser has a translation extension installed, it inserts its own button into this icon strip, where it looks like a seventh Benchling tool. It is not. Worse, it overlays the interface text so you cannot read the button names — <b>disable it before you start.</b></p></div>
+
+  <h3 class="sub">UI-8　The bottom status bar</h3>
+  <p>With nothing selected, the bar shows the length and two entry points:</p>
+  <figure style="max-width:510px">
+    <img src="38-ui-statusbar.png" alt="ASSEMBLY and SPLIT WORKSPACE at the right of the bottom status bar">
+    <figcaption><b>The two entry points on the right.</b></figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>ASSEMBLY ▴</b></td><td>Opens the assembly wizard. <b>Both route A and route B start here.</b></td></tr>
+        <tr><td><b>SPLIT WORKSPACE</b></td><td>Splits the area into two columns — sequence on the left and circular map on the right, or two sequences side by side.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>Select a stretch of sequence and five numbers appear on the left:</b></p>
+  <figure style="max-width:1100px">
+    <img src="44-ui-selstats.png" alt="With a selection, the status bar shows BASES, START, END, LENGTH, GC and MELTING TEMP">
+    <figcaption><b>The status bar with a selection.</b>These five are computed live; no separate tool needed.</figcaption>
+  </figure>
+
+  <div class="scroller">
+    <table class="dt">
+      <tbody>
+        <tr><td><b>BASES</b></td><td>Total length of the sequence; does not change with the selection.</td></tr>
+        <tr><td><b>START / END</b></td><td>Where the selection starts and ends.</td></tr>
+        <tr><td><b>LENGTH</b></td><td>How many bases are selected.</td></tr>
+        <tr><td><b>GC</b></td><td>GC content of the selection.</td></tr>
+        <tr><td><b>MELTING TEMP</b></td><td>Melting temperature of the selection. <b>Designing a primer by hand, select it and read Tm and GC% straight off — no separate calculation.</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><p>That is the whole interface. From here, work through the <a href="#goal">Cloning walkthrough</a> tab, or read the <a href="#primer">Primer design</a> tab first.</p></div>
 </section>
 
 <section id="s2">
@@ -613,8 +902,13 @@ table.dt tr:last-child td{border-bottom:none}
     </svg>
     <p class="dcap">Diagram 4 — codon alignment across the junction. Those five residues in the middle (Ala-Pro-Val-Ala-Thr) are the scar left behind by restriction cloning.</p>
   </div>
+</section>
 
-  <h3 class="sub">5-3　What the primers look like</h3>
+<section id="primer">
+  <h2 class="sec"><span class="num">◆</span>Primer design</h2>
+  <p class="lead">This tab covers primers end to end: why a cloning primer needs a tail, the exact sequences this course uses, and how Benchling&rsquo;s built-in designer works. Read <a href="#s5">step 5 of the cloning walkthrough</a> first — that is where reading frame is explained.</p>
+
+<h3 class="sub">1　What a cloning primer looks like</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 180" role="img" aria-label="Anatomy of the forward and reverse primers">
       <text x="8" y="20" font-size="13" font-weight="700" fill="var(--ink)">Forward primer (38 nt)</text>
@@ -649,7 +943,7 @@ table.dt tr:last-child td{border-bottom:none}
   </div>
 
   <p>These primers give a PCR product of <b>1,030 bp</b>: a 14 bp 5′ tail, 1,005 bp of GAPDH, and an 11 bp 3′ tail.</p>
-  <h3 class="sub">5-4　The finished PCR product sequence</h3>
+  <h3 class="sub">2　The finished PCR product sequence (ready to copy)</h3>
   <p>Here is the 1,030 bp product the primers in 5-3 would give you, with the stop codon already removed and the Kozak and frame-filler bases in place. Copy it straight out, or download the FASTA and upload it to Benchling — no need to piece it together yourself.</p>
   <div class="seqbox">
     <div class="head">
@@ -696,7 +990,7 @@ table.dt tr:last-child td{border-bottom:none}
     </table>
   </div>
   <p style="font-size:14.5px;color:var(--muted)">You can also download the GAPDH CDS on its own, already without the stop codon: <a href="hGAPDH_CDS_1005bp_no_stop.fasta" download>hGAPDH_CDS_1005bp_no_stop.fasta</a></p>
-  <h3 class="sub">5-5　Designing primers inside Benchling</h3>
+  <h3 class="sub">3　Designing primers with Benchling&rsquo;s own tools</h3>
   <p>The primers above were worked out by hand. Benchling has a built-in designer that can calculate the annealing region for you, leaving you only the tails to add.</p>
 
   <h4 style="font-size:15px;margin:18px 0 6px">Open the primer panel</h4>
@@ -751,8 +1045,7 @@ table.dt tr:last-child td{border-bottom:none}
     </table>
   </div>
   <p>Tick the pairs you want and press <span class="ui">Save Selected Primers</span> to attach them to the sequence, or <span class="ui">Export as CSV</span> for ordering.</p>
-  <div class="warnbox"><p><strong>The Wizard does not add your tails.</strong>What it returns is the part that anneals to the template — no restriction site, no guard bases, no Kozak. For cloning, bolt the tails from <a href="#s5">5-3</a> onto the annealing region it gives you, or use <span class="ui">Manual</span> and type the full sequence. The pair used in this walkthrough is already listed in 5-4, ready to use.</p></div>
-
+  <div class="warnbox"><p><strong>The Wizard does not add your tails.</strong>What it returns is the part that anneals to the template — no restriction site, no guard bases, no Kozak. For cloning, bolt the tails from section 1 above onto the annealing region it gives you, or use <span class="ui">Manual</span> and type the full sequence. The pair used in this walkthrough is already listed in 5-4, ready to use.</p></div>
 </section>
 
 <section id="routes">
@@ -802,7 +1095,7 @@ table.dt tr:last-child td{border-bottom:none}
       </div>
 
       <h3 class="sub">A-1　Get the PCR product into Benchling</h3>
-      <p>Here the designed PCR product is uploaded as a sequence in its own right. Drop the FASTA file into the <span class="ui">UPLOAD FILES</span> tab. The sequence and the FASTA file are in <a href="#s5">5-4</a>, so there is nothing to piece together.</p>
+      <p>Here the designed PCR product is uploaded as a sequence in its own right. Drop the FASTA file into the <span class="ui">UPLOAD FILES</span> tab. The sequence and the FASTA file are in <a href="#primer">section 2 of the Primer design tab</a>, so there is nothing to piece together.</p>
       <figure>
         <img src="15-upload-pcr.jpg" alt="A completed FASTA upload in Benchling showing GAPDH_PCR_product_EcoRI_AgeI_1030bp">
         <figcaption><b>Uploaded.</b>This creates <code>GAPDH_PCR_product_EcoRI_AgeI_1030bp</code> as linear DNA. Note the <span class="ui">Auto-annotate</span> button on the same row.</figcaption>
@@ -1128,5 +1421,190 @@ table.dt tr:last-child td{border-bottom:none}
 })();
 </script>
 
+
+<script id="restructure">
+(function(){
+  var L = document.documentElement.lang === "en";
+  var T = L
+    ? {ui:"Interface", clone:"Cloning walkthrough", primer:"Primer design",
+       all:"Expand all", none:"Collapse all"}
+    : {ui:"Benchling 介面", clone:"Cloning 主軸", primer:"Primer 設計",
+       all:"全部展開", none:"全部收合"};
+
+  var GROUPS = [
+    {k:"ui",     label:T.ui,     ids:["ui"]},
+    {k:"clone",  label:T.clone,  ids:["goal","concept","s1","s2","s3","s4","s5","routes","s7","trouble","sources"]},
+    {k:"primer", label:T.primer, ids:["primer"]}
+  ];
+
+  var toc = document.querySelector("nav.toc");
+  if(!toc) return;
+  var host = document.createElement("div");
+  host.className = "wrap tabshost";
+  var bar = document.createElement("div");
+  bar.className = "maintabs"; bar.setAttribute("role","tablist");
+  toc.insertBefore(bar, toc.firstElementChild);
+
+  var panels = {}, order = [];
+  GROUPS.forEach(function(g){
+    var b = document.createElement("button");
+    b.type="button"; b.className="mtab"; b.id="mtab-"+g.k;
+    b.setAttribute("role","tab"); b.setAttribute("aria-controls","mp-"+g.k);
+    b.textContent = g.label;
+    b.addEventListener("click", function(){ select(g.k, true); });
+    bar.appendChild(b);
+
+    var p = document.createElement("div");
+    p.className="mpanel"; p.id="mp-"+g.k;
+    p.setAttribute("role","tabpanel"); p.setAttribute("aria-labelledby","mtab-"+g.k);
+    p.setAttribute("data-key", g.k);
+    host.appendChild(p);
+    panels[g.k]=p; order.push(g.k);
+    g.ids.forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) p.appendChild(s);
+    });
+  });
+
+  var xall = document.createElement("button");
+  xall.type="button"; xall.className="xall"; xall.textContent=T.all;
+  bar.appendChild(xall);
+
+  toc.parentNode.insertBefore(host, toc.nextSibling);
+  // 收掉搬空的容器
+  document.querySelectorAll(".wrap").forEach(function(w){
+    if(w!==host && !w.querySelector("section,style,h1,h2,p,div,svg")) w.style.display="none";
+  });
+
+  /* ---------- 手風琴 ---------- */
+  var accs = [];
+  Array.prototype.forEach.call(panels.clone.querySelectorAll("section[id]"), function(sec){
+    var h = sec.querySelector("h2.sec");
+    if(!h) return;
+    var body = document.createElement("div");
+    body.className = "accbody";
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    sec.appendChild(body);
+    sec.classList.add("acc");
+    h.setAttribute("role","button");
+    h.setAttribute("tabindex","0");
+    h.setAttribute("aria-expanded","false");
+    h.addEventListener("click", function(){ toggle(sec); });
+    h.addEventListener("keydown", function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(sec); }
+    });
+    accs.push(sec);
+  });
+
+  var expanded = false;
+  function setOpen(sec, on){
+    sec.classList.toggle("open", on);
+    var h = sec.querySelector("h2.sec");
+    if(h) h.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  function openOnly(sec){
+    accs.forEach(function(s){ setOpen(s, s===sec); });
+  }
+  function toggle(sec){
+    if(expanded){ setOpen(sec, !sec.classList.contains("open")); return; }
+    if(sec.classList.contains("open")) setOpen(sec,false);
+    else openOnly(sec);
+  }
+  xall.addEventListener("click", function(){
+    expanded = !expanded;
+    accs.forEach(function(s){ setOpen(s, expanded); });
+    xall.textContent = expanded ? T.none : T.all;
+  });
+  if(accs.length) setOpen(accs[0], true);
+
+  /* ---------- 目錄 ---------- */
+  function buildToc(k){
+    var p = panels[k], ul = toc.querySelector("ol,ul");
+    if(!ul) return;
+    var secs = p.querySelectorAll("section[id]");
+    var items = [];
+    if(secs.length > 1){
+      Array.prototype.forEach.call(secs, function(s){
+        var h = s.querySelector("h2.sec"); if(!h) return;
+        items.push([s.id, label(h)]);
+      });
+    } else {
+      Array.prototype.forEach.call(p.querySelectorAll("h3.sub"), function(h){
+        if(!h.id) h.id = "h-" + Math.random().toString(36).slice(2,8);
+        var tt = h.textContent.trim();
+        items.push([h.id, tt.length>15 ? tt.slice(0,14)+"\u2026" : tt]);
+      });
+    }
+    ul.innerHTML = "";
+    items.forEach(function(it){
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + it[0]; a.textContent = it[1];
+      a.addEventListener("click", function(e){ e.preventDefault(); go(it[0]); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  function label(h){
+    var n = h.querySelector(".num");
+    var t = h.textContent;
+    if(n) t = t.replace(n.textContent, "");
+    t = t.trim();
+    return t.length > 16 ? t.slice(0,15) + "…" : t;
+  }
+
+  /* ---------- 切換與定位 ---------- */
+  var current = null;
+  function select(k, scroll){
+    if(!panels[k]) return;
+    current = k;
+    order.forEach(function(o){
+      panels[o].hidden = (o !== k);
+      var b = document.getElementById("mtab-"+o);
+      if(b) b.setAttribute("aria-selected", o===k ? "true" : "false");
+    });
+    xall.style.display = (k === "clone") ? "" : "none";
+    buildToc(k);
+    if(scroll){
+      var y = host.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({top:y, behavior:"smooth"});
+    }
+  }
+  function go(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var p = el.closest(".mpanel");
+    if(p) select(p.getAttribute("data-key"), false);
+    var sec = el.closest(".acc");
+    if(sec && !expanded) openOnly(sec);
+    else if(sec) setOpen(sec, true);
+    var target = sec || el;
+    requestAnimationFrame(function(){
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({top:y, behavior:"smooth"});
+      try{ history.replaceState(null,"","#"+id); }catch(e){}
+    });
+  }
+  window.gotoSection = go;
+
+  // 頁內連結一律走 go()
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if(!id || !document.getElementById(id)) return;
+    if(a.closest("nav.toc")) return;
+    e.preventDefault(); go(id);
+  });
+
+  window.addEventListener("hashchange", function(){
+    var id = location.hash.slice(1);
+    if(id && document.getElementById(id)) go(id);
+  });
+
+  var h = location.hash.slice(1);
+  if(h && document.getElementById(h)) { select("ui", false); go(h); }
+  else select("ui", false);
+})();
+</script>
 </body>
 </html>
